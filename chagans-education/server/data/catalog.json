@@ -1,0 +1,4552 @@
+{
+  "colleges": [
+    {
+      "id": "aravali-school-of-technology",
+      "name": "Aravali School of Technology",
+      "city": "Faridabad",
+      "state": "Haryana",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "btech",
+          "fee": 95000,
+          "seats": 60
+        },
+        {
+          "id": "bca",
+          "fee": 102500,
+          "seats": 90
+        },
+        {
+          "id": "mca",
+          "fee": 110000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.4,
+      "reviews": 28,
+      "established": 2012,
+      "color": "#116c78",
+      "description": "Aravali School of Technology is a fictional sample institution in Faridabad, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Library",
+        "Career guidance",
+        "Computer labs",
+        "Student clubs"
+      ],
+      "featured": true,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "capital-institute-of-management",
+      "name": "Capital Institute of Management",
+      "city": "Delhi",
+      "state": "Delhi",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bba",
+          "fee": 120000,
+          "seats": 60
+        },
+        {
+          "id": "mba",
+          "fee": 127500,
+          "seats": 90
+        },
+        {
+          "id": "bcom",
+          "fee": 135000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.6,
+      "reviews": 35,
+      "established": 2008,
+      "color": "#635996",
+      "description": "Capital Institute of Management is a fictional sample institution in Delhi, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Library",
+        "Career guidance",
+        "Computer labs",
+        "Student clubs"
+      ],
+      "featured": true,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "yamuna-valley-university",
+      "name": "Yamuna Valley University",
+      "city": "Noida",
+      "state": "Uttar Pradesh",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "btech",
+          "fee": 135000,
+          "seats": 60
+        },
+        {
+          "id": "mba",
+          "fee": 142500,
+          "seats": 90
+        },
+        {
+          "id": "bca",
+          "fee": 150000,
+          "seats": 60
+        },
+        {
+          "id": "bdes",
+          "fee": 157500,
+          "seats": 90
+        }
+      ],
+      "rating": 4.3,
+      "reviews": 42,
+      "established": 2010,
+      "color": "#b87b3d",
+      "description": "Yamuna Valley University is a fictional sample institution in Noida, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Library",
+        "Career guidance",
+        "Computer labs",
+        "Student clubs"
+      ],
+      "featured": true,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "northgate-college-of-science",
+      "name": "Northgate College of Science",
+      "city": "Delhi",
+      "state": "Delhi",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bsc",
+          "fee": 28000,
+          "seats": 60
+        },
+        {
+          "id": "bcom",
+          "fee": 35500,
+          "seats": 90
+        },
+        {
+          "id": "bca",
+          "fee": 43000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.7,
+      "reviews": 49,
+      "established": 1998,
+      "color": "#116c78",
+      "description": "Northgate College of Science is a fictional sample institution in Delhi, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Library",
+        "Career guidance",
+        "Computer labs",
+        "Student clubs"
+      ],
+      "featured": true,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "meridian-school-of-computing",
+      "name": "Meridian School of Computing",
+      "city": "Gurugram",
+      "state": "Haryana",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bca",
+          "fee": 110000,
+          "seats": 60
+        },
+        {
+          "id": "mca",
+          "fee": 117500,
+          "seats": 90
+        },
+        {
+          "id": "btech",
+          "fee": 125000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.5,
+      "reviews": 56,
+      "established": 2014,
+      "color": "#2561a5",
+      "description": "Meridian School of Computing is a fictional sample institution in Gurugram, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Library",
+        "Career guidance",
+        "Computer labs",
+        "Student clubs"
+      ],
+      "featured": true,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "saffron-school-of-design",
+      "name": "Saffron School of Design",
+      "city": "Delhi",
+      "state": "Delhi",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bdes",
+          "fee": 170000,
+          "seats": 60
+        },
+        {
+          "id": "bba",
+          "fee": 177500,
+          "seats": 90
+        }
+      ],
+      "rating": 4.4,
+      "reviews": 63,
+      "established": 2016,
+      "color": "#b96d42",
+      "description": "Saffron School of Design is a fictional sample institution in Delhi, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Library",
+        "Career guidance",
+        "Computer labs",
+        "Student clubs"
+      ],
+      "featured": true,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "crescent-institute-of-technology",
+      "name": "Crescent Institute of Technology",
+      "city": "Delhi",
+      "state": "Delhi",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "btech",
+          "fee": 42000,
+          "seats": 60
+        },
+        {
+          "id": "bsc",
+          "fee": 49500,
+          "seats": 90
+        },
+        {
+          "id": "mca",
+          "fee": 57000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.6,
+      "reviews": 70,
+      "established": 2001,
+      "color": "#456c5e",
+      "description": "Crescent Institute of Technology is a fictional sample institution in Delhi, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Library",
+        "Career guidance",
+        "Computer labs",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "horizon-business-academy",
+      "name": "Horizon Business Academy",
+      "city": "Noida",
+      "state": "Uttar Pradesh",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bba",
+          "fee": 92000,
+          "seats": 60
+        },
+        {
+          "id": "mba",
+          "fee": 99500,
+          "seats": 90
+        },
+        {
+          "id": "bcom",
+          "fee": 107000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.2,
+      "reviews": 77,
+      "established": 2015,
+      "color": "#536d9d",
+      "description": "Horizon Business Academy is a fictional sample institution in Noida, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Library",
+        "Career guidance",
+        "Computer labs",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "prism-college-of-legal-studies",
+      "name": "Prism College of Legal Studies",
+      "city": "Delhi",
+      "state": "Delhi",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "llb",
+          "fee": 85000,
+          "seats": 60
+        },
+        {
+          "id": "bcom",
+          "fee": 92500,
+          "seats": 90
+        }
+      ],
+      "rating": 4.3,
+      "reviews": 84,
+      "established": 2011,
+      "color": "#735783",
+      "description": "Prism College of Legal Studies is a fictional sample institution in Delhi, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Library",
+        "Career guidance",
+        "Computer labs",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "oakridge-college-of-pharmacy",
+      "name": "Oakridge College of Pharmacy",
+      "city": "Faridabad",
+      "state": "Haryana",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bpharm",
+          "fee": 98000,
+          "seats": 60
+        },
+        {
+          "id": "bsc",
+          "fee": 105500,
+          "seats": 90
+        }
+      ],
+      "rating": 4.1,
+      "reviews": 91,
+      "established": 2018,
+      "color": "#377f72",
+      "description": "Oakridge College of Pharmacy is a fictional sample institution in Faridabad, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Library",
+        "Career guidance",
+        "Computer labs",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "riverstone-institute-of-engineering",
+      "name": "Riverstone Institute of Engineering",
+      "city": "Gurugram",
+      "state": "Haryana",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "btech",
+          "fee": 155000,
+          "seats": 60
+        },
+        {
+          "id": "mba",
+          "fee": 162500,
+          "seats": 90
+        },
+        {
+          "id": "bca",
+          "fee": 170000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.5,
+      "reviews": 98,
+      "established": 2009,
+      "color": "#35698e",
+      "description": "Riverstone Institute of Engineering is a fictional sample institution in Gurugram, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Library",
+        "Career guidance",
+        "Computer labs",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "pink-city-school-of-business",
+      "name": "Pink City School of Business",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bba",
+          "fee": 88000,
+          "seats": 60
+        },
+        {
+          "id": "mba",
+          "fee": 95500,
+          "seats": 90
+        },
+        {
+          "id": "bcom",
+          "fee": 103000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.3,
+      "reviews": 105,
+      "established": 2013,
+      "color": "#b87557",
+      "description": "Pink City School of Business is a fictional sample institution in Jaipur, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Library",
+        "Career guidance",
+        "Computer labs",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "deccan-digital-university",
+      "name": "Deccan Digital University",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "btech",
+          "fee": 160000,
+          "seats": 60
+        },
+        {
+          "id": "bca",
+          "fee": 167500,
+          "seats": 90
+        },
+        {
+          "id": "mca",
+          "fee": 175000,
+          "seats": 60
+        },
+        {
+          "id": "bdes",
+          "fee": 182500,
+          "seats": 90
+        }
+      ],
+      "rating": 4.6,
+      "reviews": 112,
+      "established": 2007,
+      "color": "#386fa1",
+      "description": "Deccan Digital University is a fictional sample institution in Bengaluru, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Library",
+        "Career guidance",
+        "Computer labs",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "westfield-college-of-commerce",
+      "name": "Westfield College of Commerce",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bcom",
+          "fee": 35000,
+          "seats": 60
+        },
+        {
+          "id": "bba",
+          "fee": 42500,
+          "seats": 90
+        }
+      ],
+      "rating": 4.5,
+      "reviews": 119,
+      "established": 2000,
+      "color": "#626d97",
+      "description": "Westfield College of Commerce is a fictional sample institution in Mumbai, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Library",
+        "Career guidance",
+        "Computer labs",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "pinnacle-institute-of-applied-science",
+      "name": "Pinnacle Institute of Applied Science",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bsc",
+          "fee": 105000,
+          "seats": 60
+        },
+        {
+          "id": "btech",
+          "fee": 112500,
+          "seats": 90
+        },
+        {
+          "id": "bpharm",
+          "fee": 120000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.4,
+      "reviews": 126,
+      "established": 2009,
+      "color": "#208172",
+      "description": "Pinnacle Institute of Applied Science is a fictional sample institution in Pune, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Library",
+        "Career guidance",
+        "Computer labs",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "shivalik-college-of-management",
+      "name": "Shivalik College of Management",
+      "city": "Dehradun",
+      "state": "Uttarakhand",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "mba",
+          "fee": 89000,
+          "seats": 60
+        },
+        {
+          "id": "bba",
+          "fee": 96500,
+          "seats": 90
+        },
+        {
+          "id": "bca",
+          "fee": 104000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.2,
+      "reviews": 133,
+      "established": 2017,
+      "color": "#567f67",
+      "description": "Shivalik College of Management is a fictional sample institution in Dehradun, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Library",
+        "Career guidance",
+        "Computer labs",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "lotus-school-of-technology",
+      "name": "Lotus School of Technology",
+      "city": "Chandigarh",
+      "state": "Chandigarh",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "btech",
+          "fee": 48000,
+          "seats": 60
+        },
+        {
+          "id": "bca",
+          "fee": 55500,
+          "seats": 90
+        },
+        {
+          "id": "bsc",
+          "fee": 63000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.6,
+      "reviews": 140,
+      "established": 2003,
+      "color": "#a4754a",
+      "description": "Lotus School of Technology is a fictional sample institution in Chandigarh, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Library",
+        "Career guidance",
+        "Computer labs",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "harbour-college-of-design",
+      "name": "Harbour College of Design",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bdes",
+          "fee": 180000,
+          "seats": 60
+        },
+        {
+          "id": "bba",
+          "fee": 187500,
+          "seats": 90
+        }
+      ],
+      "rating": 4.3,
+      "reviews": 147,
+      "established": 2014,
+      "color": "#9a5881",
+      "description": "Harbour College of Design is a fictional sample institution in Mumbai, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Library",
+        "Career guidance",
+        "Computer labs",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "eastern-heights-college",
+      "name": "Eastern Heights College",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bsc",
+          "fee": 32000,
+          "seats": 60
+        },
+        {
+          "id": "bcom",
+          "fee": 39500,
+          "seats": 90
+        },
+        {
+          "id": "llb",
+          "fee": 47000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.4,
+      "reviews": 154,
+      "established": 2002,
+      "color": "#6a7d54",
+      "description": "Eastern Heights College is a fictional sample institution in Kolkata, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Library",
+        "Career guidance",
+        "Computer labs",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "coral-institute-of-computing",
+      "name": "Coral Institute of Computing",
+      "city": "Delhi",
+      "state": "Delhi",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bca",
+          "fee": 115000,
+          "seats": 60
+        },
+        {
+          "id": "mca",
+          "fee": 122500,
+          "seats": 90
+        },
+        {
+          "id": "btech",
+          "fee": 130000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.4,
+      "reviews": 161,
+      "established": 2019,
+      "color": "#327c9d",
+      "description": "Coral Institute of Computing is a fictional sample institution in Delhi, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Library",
+        "Career guidance",
+        "Computer labs",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "suncrest-distance-learning",
+      "name": "Suncrest Distance Learning",
+      "city": "Delhi",
+      "state": "Delhi",
+      "type": "private",
+      "mode": "Online",
+      "courses": [
+        {
+          "id": "bca",
+          "fee": 45000,
+          "seats": 60
+        },
+        {
+          "id": "bba",
+          "fee": 52500,
+          "seats": 90
+        },
+        {
+          "id": "mba",
+          "fee": 60000,
+          "seats": 60
+        },
+        {
+          "id": "mca",
+          "fee": 67500,
+          "seats": 90
+        },
+        {
+          "id": "bcom",
+          "fee": 75000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.2,
+      "reviews": 168,
+      "established": 2014,
+      "color": "#6768a8",
+      "description": "Suncrest Distance Learning is a fictional sample institution in Delhi, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Virtual classrooms",
+        "Digital library",
+        "Online mentoring"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "bluepeak-online-college",
+      "name": "Bluepeak Online College",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "type": "private",
+      "mode": "Online",
+      "courses": [
+        {
+          "id": "bba",
+          "fee": 58000,
+          "seats": 60
+        },
+        {
+          "id": "mba",
+          "fee": 65500,
+          "seats": 90
+        },
+        {
+          "id": "bca",
+          "fee": 73000,
+          "seats": 60
+        },
+        {
+          "id": "mca",
+          "fee": 80500,
+          "seats": 90
+        }
+      ],
+      "rating": 4.4,
+      "reviews": 175,
+      "established": 2018,
+      "color": "#388f80",
+      "description": "Bluepeak Online College is a fictional sample institution in Bengaluru, included to demonstrate the Chagan's Education college discovery and application experience. Explore its sample programmes, eligibility and annual fee estimates.",
+      "facilities": [
+        "Virtual classrooms",
+        "Digital library",
+        "Online mentoring"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "agra-cedarbridge-institute",
+      "name": "Agra Cedarbridge Institute",
+      "city": "Agra",
+      "state": "Uttar Pradesh",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "btech",
+          "fee": 44500,
+          "seats": 60
+        },
+        {
+          "id": "bca",
+          "fee": 49000,
+          "seats": 90
+        },
+        {
+          "id": "bba",
+          "fee": 53500,
+          "seats": 60
+        }
+      ],
+      "rating": 4.2,
+      "reviews": 19,
+      "established": 2005,
+      "color": "#705a96",
+      "description": "Agra Cedarbridge Institute is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "agra-silvercrest-academy",
+      "name": "Agra Silvercrest Academy",
+      "city": "Agra",
+      "state": "Uttar Pradesh",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "mba",
+          "fee": 54000,
+          "seats": 60
+        },
+        {
+          "id": "mca",
+          "fee": 58500,
+          "seats": 90
+        },
+        {
+          "id": "bcom",
+          "fee": 63000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.3,
+      "reviews": 23,
+      "established": 2006,
+      "color": "#2c8175",
+      "description": "Agra Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "mohali-cedarbridge-institute",
+      "name": "Mohali Cedarbridge Institute",
+      "city": "Mohali",
+      "state": "Punjab",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bdes",
+          "fee": 63500,
+          "seats": 60
+        },
+        {
+          "id": "llb",
+          "fee": 68000,
+          "seats": 90
+        },
+        {
+          "id": "bsc",
+          "fee": 72500,
+          "seats": 60
+        }
+      ],
+      "rating": 4.4,
+      "reviews": 27,
+      "established": 2007,
+      "color": "#9b6c43",
+      "description": "Mohali Cedarbridge Institute is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "mohali-silvercrest-academy",
+      "name": "Mohali Silvercrest Academy",
+      "city": "Mohali",
+      "state": "Punjab",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bpharm",
+          "fee": 73000,
+          "seats": 60
+        },
+        {
+          "id": "mtech",
+          "fee": 77500,
+          "seats": 90
+        },
+        {
+          "id": "mbbs",
+          "fee": 82000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.5,
+      "reviews": 31,
+      "established": 2008,
+      "color": "#4b6d59",
+      "description": "Mohali Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "chandigarh-silvercrest-academy",
+      "name": "Chandigarh Silvercrest Academy",
+      "city": "Chandigarh",
+      "state": "Chandigarh",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "md",
+          "fee": 82500,
+          "seats": 60
+        },
+        {
+          "id": "bds",
+          "fee": 87000,
+          "seats": 90
+        },
+        {
+          "id": "bpt",
+          "fee": 91500,
+          "seats": 60
+        }
+      ],
+      "rating": 4.6,
+      "reviews": 35,
+      "established": 2009,
+      "color": "#245b80",
+      "description": "Chandigarh Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "kota-cedarbridge-institute",
+      "name": "Kota Cedarbridge Institute",
+      "city": "Kota",
+      "state": "Rajasthan",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "mpt",
+          "fee": 92000,
+          "seats": 60
+        },
+        {
+          "id": "bmlt",
+          "fee": 96500,
+          "seats": 90
+        },
+        {
+          "id": "mmlt",
+          "fee": 101000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.7,
+      "reviews": 39,
+      "established": 2010,
+      "color": "#705a96",
+      "description": "Kota Cedarbridge Institute is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "kota-silvercrest-academy",
+      "name": "Kota Silvercrest Academy",
+      "city": "Kota",
+      "state": "Rajasthan",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "mdes",
+          "fee": 101500,
+          "seats": 60
+        },
+        {
+          "id": "mcom",
+          "fee": 106000,
+          "seats": 90
+        },
+        {
+          "id": "bhm",
+          "fee": 110500,
+          "seats": 60
+        }
+      ],
+      "rating": 4.1,
+      "reviews": 43,
+      "established": 2011,
+      "color": "#2c8175",
+      "description": "Kota Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "lucknow-cedarbridge-institute",
+      "name": "Lucknow Cedarbridge Institute",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "mhm",
+          "fee": 111000,
+          "seats": 60
+        },
+        {
+          "id": "ba",
+          "fee": 115500,
+          "seats": 90
+        },
+        {
+          "id": "ma",
+          "fee": 120000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.2,
+      "reviews": 47,
+      "established": 2012,
+      "color": "#9b6c43",
+      "description": "Lucknow Cedarbridge Institute is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "lucknow-silvercrest-academy",
+      "name": "Lucknow Silvercrest Academy",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "journalism",
+          "fee": 120500,
+          "seats": 60
+        },
+        {
+          "id": "mpharm",
+          "fee": 125000,
+          "seats": 90
+        },
+        {
+          "id": "bed",
+          "fee": 129500,
+          "seats": 60
+        }
+      ],
+      "rating": 4.3,
+      "reviews": 51,
+      "established": 2013,
+      "color": "#4b6d59",
+      "description": "Lucknow Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "kanpur-cedarbridge-institute",
+      "name": "Kanpur Cedarbridge Institute",
+      "city": "Kanpur",
+      "state": "Uttar Pradesh",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "med",
+          "fee": 130000,
+          "seats": 60
+        },
+        {
+          "id": "barch",
+          "fee": 134500,
+          "seats": 90
+        },
+        {
+          "id": "march",
+          "fee": 139000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.4,
+      "reviews": 55,
+      "established": 2014,
+      "color": "#245b80",
+      "description": "Kanpur Cedarbridge Institute is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "kanpur-silvercrest-academy",
+      "name": "Kanpur Silvercrest Academy",
+      "city": "Kanpur",
+      "state": "Uttar Pradesh",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bcs",
+          "fee": 139500,
+          "seats": 60
+        },
+        {
+          "id": "mcs",
+          "fee": 144000,
+          "seats": 90
+        },
+        {
+          "id": "bfa",
+          "fee": 148500,
+          "seats": 60
+        }
+      ],
+      "rating": 4.5,
+      "reviews": 59,
+      "established": 2015,
+      "color": "#705a96",
+      "description": "Kanpur Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "prayagraj-cedarbridge-institute",
+      "name": "Prayagraj Cedarbridge Institute",
+      "city": "Prayagraj",
+      "state": "Uttar Pradesh",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "mfa",
+          "fee": 35000,
+          "seats": 60
+        },
+        {
+          "id": "msc",
+          "fee": 39500,
+          "seats": 90
+        },
+        {
+          "id": "bvoc",
+          "fee": 44000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.6,
+      "reviews": 63,
+      "established": 2016,
+      "color": "#2c8175",
+      "description": "Prayagraj Cedarbridge Institute is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "prayagraj-silvercrest-academy",
+      "name": "Prayagraj Silvercrest Academy",
+      "city": "Prayagraj",
+      "state": "Uttar Pradesh",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "mvoc",
+          "fee": 44500,
+          "seats": 60
+        },
+        {
+          "id": "bballb",
+          "fee": 49000,
+          "seats": 90
+        },
+        {
+          "id": "llm",
+          "fee": 53500,
+          "seats": 60
+        }
+      ],
+      "rating": 4.7,
+      "reviews": 67,
+      "established": 2017,
+      "color": "#9b6c43",
+      "description": "Prayagraj Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "patna-cedarbridge-institute",
+      "name": "Patna Cedarbridge Institute",
+      "city": "Patna",
+      "state": "Bihar",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "ca",
+          "fee": 54000,
+          "seats": 60
+        },
+        {
+          "id": "cs",
+          "fee": 58500,
+          "seats": 90
+        },
+        {
+          "id": "bsc-biotech",
+          "fee": 63000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.1,
+      "reviews": 71,
+      "established": 2018,
+      "color": "#4b6d59",
+      "description": "Patna Cedarbridge Institute is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "patna-silvercrest-academy",
+      "name": "Patna Silvercrest Academy",
+      "city": "Patna",
+      "state": "Bihar",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bsc-agriculture",
+          "fee": 63500,
+          "seats": 60
+        },
+        {
+          "id": "bjmc",
+          "fee": 68000,
+          "seats": 90
+        },
+        {
+          "id": "bba-aviation",
+          "fee": 72500,
+          "seats": 60
+        }
+      ],
+      "rating": 4.2,
+      "reviews": 75,
+      "established": 2019,
+      "color": "#245b80",
+      "description": "Patna Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "hyderabad-cedarbridge-institute",
+      "name": "Hyderabad Cedarbridge Institute",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bsc-environment",
+          "fee": 73000,
+          "seats": 60
+        },
+        {
+          "id": "bsc-animation",
+          "fee": 77500,
+          "seats": 90
+        },
+        {
+          "id": "bsc-nursing",
+          "fee": 82000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.3,
+      "reviews": 79,
+      "established": 2020,
+      "color": "#705a96",
+      "description": "Hyderabad Cedarbridge Institute is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "hyderabad-silvercrest-academy",
+      "name": "Hyderabad Silvercrest Academy",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bttm",
+          "fee": 82500,
+          "seats": 60
+        },
+        {
+          "id": "phd",
+          "fee": 87000,
+          "seats": 90
+        },
+        {
+          "id": "mphil",
+          "fee": 91500,
+          "seats": 60
+        }
+      ],
+      "rating": 4.4,
+      "reviews": 83,
+      "established": 2004,
+      "color": "#2c8175",
+      "description": "Hyderabad Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "chennai-cedarbridge-institute",
+      "name": "Chennai Cedarbridge Institute",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "diploma",
+          "fee": 92000,
+          "seats": 60
+        },
+        {
+          "id": "mph",
+          "fee": 96500,
+          "seats": 90
+        },
+        {
+          "id": "msw",
+          "fee": 101000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.5,
+      "reviews": 87,
+      "established": 2005,
+      "color": "#9b6c43",
+      "description": "Chennai Cedarbridge Institute is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "chennai-silvercrest-academy",
+      "name": "Chennai Silvercrest Academy",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "btech-mtech",
+          "fee": 101500,
+          "seats": 60
+        },
+        {
+          "id": "bsc-msc",
+          "fee": 106000,
+          "seats": 90
+        },
+        {
+          "id": "pg-diploma",
+          "fee": 110500,
+          "seats": 60
+        }
+      ],
+      "rating": 4.6,
+      "reviews": 91,
+      "established": 2006,
+      "color": "#4b6d59",
+      "description": "Chennai Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "jaipur-silvercrest-academy",
+      "name": "Jaipur Silvercrest Academy",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bvsc",
+          "fee": 111000,
+          "seats": 60
+        },
+        {
+          "id": "mvsc",
+          "fee": 115500,
+          "seats": 90
+        },
+        {
+          "id": "bped",
+          "fee": 120000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.7,
+      "reviews": 95,
+      "established": 2007,
+      "color": "#245b80",
+      "description": "Jaipur Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "kolkata-silvercrest-academy",
+      "name": "Kolkata Silvercrest Academy",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "mped",
+          "fee": 120500,
+          "seats": 60
+        },
+        {
+          "id": "blib",
+          "fee": 125000,
+          "seats": 90
+        },
+        {
+          "id": "mlib",
+          "fee": 129500,
+          "seats": 60
+        }
+      ],
+      "rating": 4.1,
+      "reviews": 99,
+      "established": 2008,
+      "color": "#705a96",
+      "description": "Kolkata Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "bhopal-cedarbridge-institute",
+      "name": "Bhopal Cedarbridge Institute",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "btech",
+          "fee": 130000,
+          "seats": 60
+        },
+        {
+          "id": "bca",
+          "fee": 134500,
+          "seats": 90
+        },
+        {
+          "id": "bba",
+          "fee": 139000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.2,
+      "reviews": 103,
+      "established": 2009,
+      "color": "#2c8175",
+      "description": "Bhopal Cedarbridge Institute is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "bhopal-silvercrest-academy",
+      "name": "Bhopal Silvercrest Academy",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "mba",
+          "fee": 139500,
+          "seats": 60
+        },
+        {
+          "id": "mca",
+          "fee": 144000,
+          "seats": 90
+        },
+        {
+          "id": "bcom",
+          "fee": 148500,
+          "seats": 60
+        }
+      ],
+      "rating": 4.3,
+      "reviews": 107,
+      "established": 2010,
+      "color": "#9b6c43",
+      "description": "Bhopal Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "surat-cedarbridge-institute",
+      "name": "Surat Cedarbridge Institute",
+      "city": "Surat",
+      "state": "Gujarat",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bdes",
+          "fee": 35000,
+          "seats": 60
+        },
+        {
+          "id": "llb",
+          "fee": 39500,
+          "seats": 90
+        },
+        {
+          "id": "bsc",
+          "fee": 44000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.4,
+      "reviews": 111,
+      "established": 2011,
+      "color": "#4b6d59",
+      "description": "Surat Cedarbridge Institute is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "surat-silvercrest-academy",
+      "name": "Surat Silvercrest Academy",
+      "city": "Surat",
+      "state": "Gujarat",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bpharm",
+          "fee": 44500,
+          "seats": 60
+        },
+        {
+          "id": "mtech",
+          "fee": 49000,
+          "seats": 90
+        },
+        {
+          "id": "mbbs",
+          "fee": 53500,
+          "seats": 60
+        }
+      ],
+      "rating": 4.5,
+      "reviews": 115,
+      "established": 2012,
+      "color": "#245b80",
+      "description": "Surat Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "varanasi-cedarbridge-institute",
+      "name": "Varanasi Cedarbridge Institute",
+      "city": "Varanasi",
+      "state": "Uttar Pradesh",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "md",
+          "fee": 54000,
+          "seats": 60
+        },
+        {
+          "id": "bds",
+          "fee": 58500,
+          "seats": 90
+        },
+        {
+          "id": "bpt",
+          "fee": 63000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.6,
+      "reviews": 119,
+      "established": 2013,
+      "color": "#705a96",
+      "description": "Varanasi Cedarbridge Institute is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "varanasi-silvercrest-academy",
+      "name": "Varanasi Silvercrest Academy",
+      "city": "Varanasi",
+      "state": "Uttar Pradesh",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "mpt",
+          "fee": 63500,
+          "seats": 60
+        },
+        {
+          "id": "bmlt",
+          "fee": 68000,
+          "seats": 90
+        },
+        {
+          "id": "mmlt",
+          "fee": 72500,
+          "seats": 60
+        }
+      ],
+      "rating": 4.7,
+      "reviews": 123,
+      "established": 2014,
+      "color": "#2c8175",
+      "description": "Varanasi Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "nagpur-cedarbridge-institute",
+      "name": "Nagpur Cedarbridge Institute",
+      "city": "Nagpur",
+      "state": "Maharashtra",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "mdes",
+          "fee": 73000,
+          "seats": 60
+        },
+        {
+          "id": "mcom",
+          "fee": 77500,
+          "seats": 90
+        },
+        {
+          "id": "bhm",
+          "fee": 82000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.1,
+      "reviews": 127,
+      "established": 2015,
+      "color": "#9b6c43",
+      "description": "Nagpur Cedarbridge Institute is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "nagpur-silvercrest-academy",
+      "name": "Nagpur Silvercrest Academy",
+      "city": "Nagpur",
+      "state": "Maharashtra",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "mhm",
+          "fee": 82500,
+          "seats": 60
+        },
+        {
+          "id": "ba",
+          "fee": 87000,
+          "seats": 90
+        },
+        {
+          "id": "ma",
+          "fee": 91500,
+          "seats": 60
+        }
+      ],
+      "rating": 4.2,
+      "reviews": 131,
+      "established": 2016,
+      "color": "#4b6d59",
+      "description": "Nagpur Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "indore-cedarbridge-institute",
+      "name": "Indore Cedarbridge Institute",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "journalism",
+          "fee": 92000,
+          "seats": 60
+        },
+        {
+          "id": "mpharm",
+          "fee": 96500,
+          "seats": 90
+        },
+        {
+          "id": "bed",
+          "fee": 101000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.3,
+      "reviews": 135,
+      "established": 2017,
+      "color": "#245b80",
+      "description": "Indore Cedarbridge Institute is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "indore-silvercrest-academy",
+      "name": "Indore Silvercrest Academy",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "med",
+          "fee": 101500,
+          "seats": 60
+        },
+        {
+          "id": "barch",
+          "fee": 106000,
+          "seats": 90
+        },
+        {
+          "id": "march",
+          "fee": 110500,
+          "seats": 60
+        }
+      ],
+      "rating": 4.4,
+      "reviews": 139,
+      "established": 2018,
+      "color": "#705a96",
+      "description": "Indore Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "pune-silvercrest-academy",
+      "name": "Pune Silvercrest Academy",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bcs",
+          "fee": 111000,
+          "seats": 60
+        },
+        {
+          "id": "mcs",
+          "fee": 115500,
+          "seats": 90
+        },
+        {
+          "id": "bfa",
+          "fee": 120000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.5,
+      "reviews": 143,
+      "established": 2019,
+      "color": "#2c8175",
+      "description": "Pune Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "bhubaneswar-cedarbridge-institute",
+      "name": "Bhubaneswar Cedarbridge Institute",
+      "city": "Bhubaneswar",
+      "state": "Odisha",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "mfa",
+          "fee": 120500,
+          "seats": 60
+        },
+        {
+          "id": "msc",
+          "fee": 125000,
+          "seats": 90
+        },
+        {
+          "id": "bvoc",
+          "fee": 129500,
+          "seats": 60
+        }
+      ],
+      "rating": 4.6,
+      "reviews": 147,
+      "established": 2020,
+      "color": "#9b6c43",
+      "description": "Bhubaneswar Cedarbridge Institute is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "bhubaneswar-silvercrest-academy",
+      "name": "Bhubaneswar Silvercrest Academy",
+      "city": "Bhubaneswar",
+      "state": "Odisha",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "mvoc",
+          "fee": 130000,
+          "seats": 60
+        },
+        {
+          "id": "bballb",
+          "fee": 134500,
+          "seats": 90
+        },
+        {
+          "id": "llm",
+          "fee": 139000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.7,
+      "reviews": 151,
+      "established": 2004,
+      "color": "#4b6d59",
+      "description": "Bhubaneswar Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "thiruvananthapuram-cedarbridge-institute",
+      "name": "Thiruvananthapuram Cedarbridge Institute",
+      "city": "Thiruvananthapuram",
+      "state": "Kerala",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "ca",
+          "fee": 139500,
+          "seats": 60
+        },
+        {
+          "id": "cs",
+          "fee": 144000,
+          "seats": 90
+        },
+        {
+          "id": "bsc-biotech",
+          "fee": 148500,
+          "seats": 60
+        }
+      ],
+      "rating": 4.1,
+      "reviews": 155,
+      "established": 2005,
+      "color": "#245b80",
+      "description": "Thiruvananthapuram Cedarbridge Institute is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "thiruvananthapuram-silvercrest-academy",
+      "name": "Thiruvananthapuram Silvercrest Academy",
+      "city": "Thiruvananthapuram",
+      "state": "Kerala",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bsc-agriculture",
+          "fee": 35000,
+          "seats": 60
+        },
+        {
+          "id": "bjmc",
+          "fee": 39500,
+          "seats": 90
+        },
+        {
+          "id": "bba-aviation",
+          "fee": 44000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.2,
+      "reviews": 159,
+      "established": 2006,
+      "color": "#705a96",
+      "description": "Thiruvananthapuram Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "dehradun-silvercrest-academy",
+      "name": "Dehradun Silvercrest Academy",
+      "city": "Dehradun",
+      "state": "Uttarakhand",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bsc-environment",
+          "fee": 44500,
+          "seats": 60
+        },
+        {
+          "id": "bsc-animation",
+          "fee": 49000,
+          "seats": 90
+        },
+        {
+          "id": "bsc-nursing",
+          "fee": 53500,
+          "seats": 60
+        }
+      ],
+      "rating": 4.3,
+      "reviews": 163,
+      "established": 2007,
+      "color": "#2c8175",
+      "description": "Dehradun Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "ahmedabad-cedarbridge-institute",
+      "name": "Ahmedabad Cedarbridge Institute",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bttm",
+          "fee": 54000,
+          "seats": 60
+        },
+        {
+          "id": "phd",
+          "fee": 58500,
+          "seats": 90
+        },
+        {
+          "id": "mphil",
+          "fee": 63000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.4,
+      "reviews": 167,
+      "established": 2008,
+      "color": "#9b6c43",
+      "description": "Ahmedabad Cedarbridge Institute is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "ahmedabad-silvercrest-academy",
+      "name": "Ahmedabad Silvercrest Academy",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "diploma",
+          "fee": 63500,
+          "seats": 60
+        },
+        {
+          "id": "mph",
+          "fee": 68000,
+          "seats": 90
+        },
+        {
+          "id": "msw",
+          "fee": 72500,
+          "seats": 60
+        }
+      ],
+      "rating": 4.5,
+      "reviews": 171,
+      "established": 2009,
+      "color": "#4b6d59",
+      "description": "Ahmedabad Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "ghaziabad-cedarbridge-institute",
+      "name": "Ghaziabad Cedarbridge Institute",
+      "city": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "type": "government",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "btech-mtech",
+          "fee": 73000,
+          "seats": 60
+        },
+        {
+          "id": "bsc-msc",
+          "fee": 77500,
+          "seats": 90
+        },
+        {
+          "id": "pg-diploma",
+          "fee": 82000,
+          "seats": 60
+        }
+      ],
+      "rating": 4.6,
+      "reviews": 175,
+      "established": 2010,
+      "color": "#245b80",
+      "description": "Ghaziabad Cedarbridge Institute is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    },
+    {
+      "id": "ghaziabad-silvercrest-academy",
+      "name": "Ghaziabad Silvercrest Academy",
+      "city": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "type": "private",
+      "mode": "Regular",
+      "courses": [
+        {
+          "id": "bvsc",
+          "fee": 82500,
+          "seats": 60
+        },
+        {
+          "id": "mvsc",
+          "fee": 87000,
+          "seats": 90
+        },
+        {
+          "id": "bped",
+          "fee": 91500,
+          "seats": 60
+        }
+      ],
+      "rating": 4.7,
+      "reviews": 179,
+      "established": 2011,
+      "color": "#705a96",
+      "description": "Ghaziabad Silvercrest Academy is a fictional example institution included in the Chagan's Education demonstration catalog. Review its sample programmes, fee estimates and application workflow.",
+      "facilities": [
+        "Library",
+        "Career support",
+        "Learning studios",
+        "Student clubs"
+      ],
+      "featured": false,
+      "gallery": [
+        "/assets/campus.webp",
+        "/assets/hero.webp"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "id": "btech",
+      "name": "B.Tech",
+      "stream": "Engineering",
+      "level": "UG",
+      "duration": 4,
+      "description": "Build practical solutions in computing, electronics and engineering.",
+      "eligibility": "Mathematics and Physics in Class 12",
+      "exam": "JEE Main, University entrance",
+      "category": "engineering"
+    },
+    {
+      "id": "bca",
+      "name": "BCA",
+      "stream": "Computer Applications",
+      "level": "UG",
+      "duration": 3,
+      "description": "Develop software, data and computer application skills.",
+      "eligibility": "Class 12 or equivalent",
+      "exam": "University entrance, Merit",
+      "category": "computer"
+    },
+    {
+      "id": "bba",
+      "name": "BBA",
+      "stream": "Management",
+      "level": "UG",
+      "duration": 3,
+      "description": "Learn business fundamentals, marketing and entrepreneurship.",
+      "eligibility": "Class 12 or equivalent",
+      "exam": "CUET, Merit",
+      "category": "management"
+    },
+    {
+      "id": "mba",
+      "name": "MBA",
+      "stream": "Management",
+      "level": "PG",
+      "duration": 2,
+      "description": "Advance your leadership, strategy and management capabilities.",
+      "eligibility": "Recognized bachelor’s degree",
+      "exam": "CAT, MAT, CMAT",
+      "category": "management"
+    },
+    {
+      "id": "mca",
+      "name": "MCA",
+      "stream": "Computer Applications",
+      "level": "PG",
+      "duration": 2,
+      "description": "Explore advanced computing, applications and software systems.",
+      "eligibility": "Bachelor’s degree with relevant mathematics",
+      "exam": "University entrance",
+      "category": "computer"
+    },
+    {
+      "id": "bcom",
+      "name": "B.Com",
+      "stream": "Commerce",
+      "level": "UG",
+      "duration": 3,
+      "description": "Study accounting, finance and business economics.",
+      "eligibility": "Class 12 or equivalent",
+      "exam": "CUET, Merit",
+      "category": "commerce"
+    },
+    {
+      "id": "bdes",
+      "name": "B.Des",
+      "stream": "Design",
+      "level": "UG",
+      "duration": 4,
+      "description": "Explore visual communication, product design and creative practice.",
+      "eligibility": "Class 12 or equivalent",
+      "exam": "Portfolio, Design entrance",
+      "category": "design"
+    },
+    {
+      "id": "llb",
+      "name": "LL.B",
+      "stream": "Law",
+      "level": "PG",
+      "duration": 3,
+      "description": "Study legal principles, research and professional advocacy.",
+      "eligibility": "Recognized bachelor’s degree",
+      "exam": "University entrance",
+      "category": "law"
+    },
+    {
+      "id": "bsc",
+      "name": "B.Sc",
+      "stream": "Science",
+      "level": "UG",
+      "duration": 3,
+      "description": "Build a foundation in scientific methods and quantitative reasoning.",
+      "eligibility": "Class 12 science or equivalent",
+      "exam": "CUET, Merit",
+      "category": "science"
+    },
+    {
+      "id": "bpharm",
+      "name": "B.Pharm",
+      "stream": "Pharmacy",
+      "level": "UG",
+      "duration": 4,
+      "description": "Learn about medicines, pharmaceutical science and laboratory practice.",
+      "eligibility": "Class 12 with science",
+      "exam": "University entrance",
+      "category": "pharmacy"
+    },
+    {
+      "id": "mtech",
+      "name": "M.Tech",
+      "category": "engineering",
+      "stream": "Engineering",
+      "level": "PG",
+      "duration": 2,
+      "description": "Explore engineering through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "mbbs",
+      "name": "MBBS",
+      "category": "medical",
+      "stream": "Medical",
+      "level": "UG",
+      "duration": 5.5,
+      "description": "Explore medical through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "md",
+      "name": "MD",
+      "category": "medical",
+      "stream": "Medical",
+      "level": "PG",
+      "duration": 3,
+      "description": "Explore medical through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "bds",
+      "name": "BDS",
+      "category": "medical",
+      "stream": "Medical",
+      "level": "UG",
+      "duration": 5,
+      "description": "Explore medical through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "bpt",
+      "name": "BPT",
+      "category": "medical",
+      "stream": "Medical",
+      "level": "UG",
+      "duration": 4.5,
+      "description": "Explore medical through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "mpt",
+      "name": "MPT",
+      "category": "medical",
+      "stream": "Medical",
+      "level": "PG",
+      "duration": 2,
+      "description": "Explore medical through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "bmlt",
+      "name": "BMLT",
+      "category": "medical",
+      "stream": "Medical",
+      "level": "UG",
+      "duration": 3,
+      "description": "Explore medical through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "mmlt",
+      "name": "MMLT",
+      "category": "medical",
+      "stream": "Medical",
+      "level": "PG",
+      "duration": 2,
+      "description": "Explore medical through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "mdes",
+      "name": "M.Des",
+      "category": "design",
+      "stream": "Design",
+      "level": "PG",
+      "duration": 2,
+      "description": "Explore design through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "mcom",
+      "name": "M.Com",
+      "category": "commerce",
+      "stream": "Commerce",
+      "level": "PG",
+      "duration": 2,
+      "description": "Explore commerce through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "bhm",
+      "name": "BHM",
+      "category": "hotel-management",
+      "stream": "Hotel Management",
+      "level": "UG",
+      "duration": 4,
+      "description": "Explore hotel management through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "mhm",
+      "name": "MHM",
+      "category": "hotel-management",
+      "stream": "Hotel Management",
+      "level": "PG",
+      "duration": 2,
+      "description": "Explore hotel management through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "ba",
+      "name": "BA",
+      "category": "arts",
+      "stream": "Arts",
+      "level": "UG",
+      "duration": 3,
+      "description": "Explore arts through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "ma",
+      "name": "MA",
+      "category": "arts",
+      "stream": "Arts",
+      "level": "PG",
+      "duration": 2,
+      "description": "Explore arts through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "journalism",
+      "name": "Journalism",
+      "category": "journalism",
+      "stream": "Journalism",
+      "level": "UG",
+      "duration": 3,
+      "description": "Explore journalism through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "mpharm",
+      "name": "M.Pharm",
+      "category": "pharmacy",
+      "stream": "Pharmacy",
+      "level": "PG",
+      "duration": 2,
+      "description": "Explore pharmacy through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "bed",
+      "name": "B.Ed",
+      "category": "education",
+      "stream": "Education",
+      "level": "UG",
+      "duration": 2,
+      "description": "Explore education through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "med",
+      "name": "M.Ed",
+      "category": "education",
+      "stream": "Education",
+      "level": "PG",
+      "duration": 2,
+      "description": "Explore education through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "barch",
+      "name": "B.Arch",
+      "category": "architecture",
+      "stream": "Architecture",
+      "level": "UG",
+      "duration": 5,
+      "description": "Explore architecture through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "march",
+      "name": "M.Arch",
+      "category": "architecture",
+      "stream": "Architecture",
+      "level": "PG",
+      "duration": 2,
+      "description": "Explore architecture through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "bcs",
+      "name": "BCS",
+      "category": "computer",
+      "stream": "Computer Applications",
+      "level": "UG",
+      "duration": 3,
+      "description": "Explore computer applications through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "mcs",
+      "name": "MCS",
+      "category": "computer",
+      "stream": "Computer Applications",
+      "level": "PG",
+      "duration": 2,
+      "description": "Explore computer applications through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "bfa",
+      "name": "BFA",
+      "category": "arts",
+      "stream": "Arts",
+      "level": "UG",
+      "duration": 4,
+      "description": "Explore arts through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "mfa",
+      "name": "MFA",
+      "category": "arts",
+      "stream": "Arts",
+      "level": "PG",
+      "duration": 2,
+      "description": "Explore arts through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "msc",
+      "name": "M.Sc",
+      "category": "science",
+      "stream": "Science",
+      "level": "PG",
+      "duration": 2,
+      "description": "Explore science through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "bvoc",
+      "name": "B.Voc",
+      "category": "other",
+      "stream": "Other programmes",
+      "level": "UG",
+      "duration": 3,
+      "description": "Explore other programmes through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "mvoc",
+      "name": "M.Voc",
+      "category": "other",
+      "stream": "Other programmes",
+      "level": "PG",
+      "duration": 2,
+      "description": "Explore other programmes through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "bballb",
+      "name": "BBA LL.B",
+      "category": "law",
+      "stream": "Law",
+      "level": "UG",
+      "duration": 5,
+      "description": "Explore law through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "llm",
+      "name": "LL.M",
+      "category": "law",
+      "stream": "Law",
+      "level": "PG",
+      "duration": 2,
+      "description": "Explore law through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "ca",
+      "name": "CA",
+      "category": "finance",
+      "stream": "Finance",
+      "level": "Professional",
+      "duration": 4,
+      "description": "Explore finance through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "cs",
+      "name": "CS",
+      "category": "finance",
+      "stream": "Finance",
+      "level": "Professional",
+      "duration": 3,
+      "description": "Explore finance through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "bsc-biotech",
+      "name": "B.Sc Biotechnology",
+      "category": "biotechnology",
+      "stream": "Biotechnology",
+      "level": "UG",
+      "duration": 3,
+      "description": "Explore biotechnology through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "bsc-agriculture",
+      "name": "B.Sc Agriculture",
+      "category": "agriculture",
+      "stream": "Agriculture",
+      "level": "UG",
+      "duration": 4,
+      "description": "Explore agriculture through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "bjmc",
+      "name": "BJMC",
+      "category": "mass-communication",
+      "stream": "Mass Communication",
+      "level": "UG",
+      "duration": 3,
+      "description": "Explore mass communication through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "bba-aviation",
+      "name": "BBA Aviation",
+      "category": "aviation",
+      "stream": "Aviation",
+      "level": "UG",
+      "duration": 3,
+      "description": "Explore aviation through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "bsc-environment",
+      "name": "B.Sc Environmental Science",
+      "category": "environment",
+      "stream": "Environment",
+      "level": "UG",
+      "duration": 3,
+      "description": "Explore environment through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "bsc-animation",
+      "name": "B.Sc Animation",
+      "category": "animation",
+      "stream": "Animation",
+      "level": "UG",
+      "duration": 3,
+      "description": "Explore animation through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "bsc-nursing",
+      "name": "B.Sc Nursing",
+      "category": "nursing",
+      "stream": "Nursing",
+      "level": "UG",
+      "duration": 4,
+      "description": "Explore nursing through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "bttm",
+      "name": "BTTM",
+      "category": "tourism",
+      "stream": "Tourism",
+      "level": "UG",
+      "duration": 4,
+      "description": "Explore tourism through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "phd",
+      "name": "Ph.D.",
+      "category": "science",
+      "stream": "Science",
+      "level": "Doctoral",
+      "duration": 3,
+      "description": "Explore science through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized postgraduate degree; check research eligibility.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "mphil",
+      "name": "M.Phil (historical programme)",
+      "category": "other",
+      "stream": "Other programmes",
+      "level": "PG",
+      "duration": 2,
+      "description": "Explore other programmes through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "diploma",
+      "name": "Diploma",
+      "category": "other",
+      "stream": "Other programmes",
+      "level": "Diploma",
+      "duration": 2,
+      "description": "Explore other programmes through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "mph",
+      "name": "MPH",
+      "category": "medical",
+      "stream": "Medical",
+      "level": "PG",
+      "duration": 2,
+      "description": "Explore medical through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "msw",
+      "name": "MSW",
+      "category": "arts",
+      "stream": "Arts",
+      "level": "PG",
+      "duration": 2,
+      "description": "Explore arts through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "btech-mtech",
+      "name": "B.Tech + M.Tech",
+      "category": "engineering",
+      "stream": "Engineering",
+      "level": "Integrated",
+      "duration": 5,
+      "description": "Explore engineering through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "bsc-msc",
+      "name": "B.Sc + M.Sc",
+      "category": "science",
+      "stream": "Science",
+      "level": "Integrated",
+      "duration": 5,
+      "description": "Explore science through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "pg-diploma",
+      "name": "PG Diploma",
+      "category": "other",
+      "stream": "Other programmes",
+      "level": "PG",
+      "duration": 1,
+      "description": "Explore other programmes through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "bvsc",
+      "name": "B.V.Sc",
+      "category": "agriculture",
+      "stream": "Agriculture",
+      "level": "UG",
+      "duration": 5.5,
+      "description": "Explore agriculture through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "mvsc",
+      "name": "M.V.Sc",
+      "category": "agriculture",
+      "stream": "Agriculture",
+      "level": "PG",
+      "duration": 2,
+      "description": "Explore agriculture through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "bped",
+      "name": "B.P.Ed",
+      "category": "education",
+      "stream": "Education",
+      "level": "UG",
+      "duration": 2,
+      "description": "Explore education through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "mped",
+      "name": "M.P.Ed",
+      "category": "education",
+      "stream": "Education",
+      "level": "PG",
+      "duration": 2,
+      "description": "Explore education through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "blib",
+      "name": "B.Lib",
+      "category": "other",
+      "stream": "Other programmes",
+      "level": "UG",
+      "duration": 1,
+      "description": "Explore other programmes through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Check the institution’s official entry criteria and subject requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    },
+    {
+      "id": "mlib",
+      "name": "M.Lib",
+      "category": "other",
+      "stream": "Other programmes",
+      "level": "PG",
+      "duration": 1,
+      "description": "Explore other programmes through structured study, practical assignments and guided learning. This is a sample programme guide; actual curriculum varies.",
+      "eligibility": "Relevant recognized bachelor’s degree; verify institution requirements.",
+      "exam": "Institution-specific admissions; confirm current requirements",
+      "feeRange": "Indicative fees vary by institution",
+      "career": "Explore relevant entry-level roles, further study and professional qualifications."
+    }
+  ],
+  "exams": [
+    {
+      "name": "JEE Main",
+      "stream": "Engineering",
+      "description": "Entrance examination for engineering admissions. Review official eligibility, dates and examination format before applying.",
+      "site": "https://jeemain.nta.nic.in/",
+      "id": "jee-main",
+      "eligibility": "Check current eligibility from the official notice.",
+      "pattern": "Review the official test pattern and syllabus.",
+      "preparation": [
+        "Review the syllabus",
+        "Create a study plan",
+        "Practise with sample questions"
+      ]
+    },
+    {
+      "name": "CUET UG",
+      "stream": "Undergraduate",
+      "description": "Common entrance test for participating undergraduate universities.",
+      "site": "https://cuet.nta.nic.in/",
+      "id": "cuet-ug",
+      "eligibility": "Check current eligibility from the official notice.",
+      "pattern": "Review the official test pattern and syllabus.",
+      "preparation": [
+        "Review the syllabus",
+        "Create a study plan",
+        "Practise with sample questions"
+      ]
+    },
+    {
+      "name": "CAT",
+      "stream": "Management",
+      "description": "Entrance examination used by participating management institutes.",
+      "site": "https://iimcat.ac.in/",
+      "id": "cat",
+      "eligibility": "Check current eligibility from the official notice.",
+      "pattern": "Review the official test pattern and syllabus.",
+      "preparation": [
+        "Review the syllabus",
+        "Create a study plan",
+        "Practise with sample questions"
+      ]
+    },
+    {
+      "name": "CLAT",
+      "stream": "Law",
+      "description": "Common Law Admission Test for participating law universities.",
+      "site": "https://consortiumofnlus.ac.in/",
+      "id": "clat",
+      "eligibility": "Check current eligibility from the official notice.",
+      "pattern": "Review the official test pattern and syllabus.",
+      "preparation": [
+        "Review the syllabus",
+        "Create a study plan",
+        "Practise with sample questions"
+      ]
+    },
+    {
+      "name": "NEET UG",
+      "stream": "Medical",
+      "description": "Entrance examination for eligible undergraduate medical programmes.",
+      "site": "https://neet.nta.nic.in/",
+      "id": "neet-ug",
+      "eligibility": "Check current eligibility from the official notice.",
+      "pattern": "Review the official test pattern and syllabus.",
+      "preparation": [
+        "Review the syllabus",
+        "Create a study plan",
+        "Practise with sample questions"
+      ]
+    },
+    {
+      "name": "NIFT Entrance",
+      "stream": "Design",
+      "description": "Entrance process for eligible design-related programmes at NIFT.",
+      "site": "https://www.nift.ac.in/",
+      "id": "nift-entrance",
+      "eligibility": "Check current eligibility from the official notice.",
+      "pattern": "Review the official test pattern and syllabus.",
+      "preparation": [
+        "Review the syllabus",
+        "Create a study plan",
+        "Practise with sample questions"
+      ]
+    },
+    {
+      "id": "jee-advanced",
+      "name": "JEE Advanced",
+      "stream": "Engineering",
+      "description": "An entrance assessment used for selected programmes. Verify the current examination details with the organizer.",
+      "eligibility": "Institution and year-specific; verify the official notice.",
+      "pattern": "Consult the latest official syllabus.",
+      "preparation": [
+        "Research official requirements",
+        "Plan revision",
+        "Practise sample tests"
+      ]
+    },
+    {
+      "id": "bitsat",
+      "name": "BITSAT",
+      "stream": "Engineering",
+      "description": "An entrance assessment used for selected programmes. Verify the current examination details with the organizer.",
+      "eligibility": "Institution and year-specific; verify the official notice.",
+      "pattern": "Consult the latest official syllabus.",
+      "preparation": [
+        "Research official requirements",
+        "Plan revision",
+        "Practise sample tests"
+      ]
+    },
+    {
+      "id": "mat",
+      "name": "MAT",
+      "stream": "Management",
+      "description": "An entrance assessment used for selected programmes. Verify the current examination details with the organizer.",
+      "eligibility": "Institution and year-specific; verify the official notice.",
+      "pattern": "Consult the latest official syllabus.",
+      "preparation": [
+        "Research official requirements",
+        "Plan revision",
+        "Practise sample tests"
+      ]
+    },
+    {
+      "id": "cmat",
+      "name": "CMAT",
+      "stream": "Management",
+      "description": "An entrance assessment used for selected programmes. Verify the current examination details with the organizer.",
+      "eligibility": "Institution and year-specific; verify the official notice.",
+      "pattern": "Consult the latest official syllabus.",
+      "preparation": [
+        "Research official requirements",
+        "Plan revision",
+        "Practise sample tests"
+      ]
+    },
+    {
+      "id": "gate",
+      "name": "GATE",
+      "stream": "Engineering",
+      "description": "An entrance assessment used for selected programmes. Verify the current examination details with the organizer.",
+      "eligibility": "Institution and year-specific; verify the official notice.",
+      "pattern": "Consult the latest official syllabus.",
+      "preparation": [
+        "Research official requirements",
+        "Plan revision",
+        "Practise sample tests"
+      ]
+    },
+    {
+      "id": "npat",
+      "name": "NPAT",
+      "stream": "Undergraduate",
+      "description": "An entrance assessment used for selected programmes. Verify the current examination details with the organizer.",
+      "eligibility": "Institution and year-specific; verify the official notice.",
+      "pattern": "Consult the latest official syllabus.",
+      "preparation": [
+        "Research official requirements",
+        "Plan revision",
+        "Practise sample tests"
+      ]
+    }
+  ],
+  "scholarships": [
+    {
+      "name": "Merit Achievement Grant",
+      "amount": "Up to 25% of sample tuition",
+      "eligibility": "Strong academic performance",
+      "description": "Demo award for students with consistent academic achievements.",
+      "id": "merit-achievement-grant",
+      "documents": [
+        "Sample academic record",
+        "Statement of interest"
+      ],
+      "status": "Illustrative"
+    },
+    {
+      "name": "Access to Education Grant",
+      "amount": "Up to 40% of sample tuition",
+      "eligibility": "Demonstrated financial need",
+      "description": "Illustrative need-based support pathway.",
+      "id": "access-to-education-grant",
+      "documents": [
+        "Sample academic record",
+        "Statement of interest"
+      ],
+      "status": "Illustrative"
+    },
+    {
+      "name": "Women in Technology Grant",
+      "amount": "Up to 20% of sample tuition",
+      "eligibility": "Eligible technology applicants",
+      "description": "Example of support for students pursuing technical programmes.",
+      "id": "women-in-technology-grant",
+      "documents": [
+        "Sample academic record",
+        "Statement of interest"
+      ],
+      "status": "Illustrative"
+    },
+    {
+      "name": "First-Generation Learner Grant",
+      "amount": "Up to 15% of sample tuition",
+      "eligibility": "First in family to pursue higher education",
+      "description": "Illustrative support for new higher-education journeys.",
+      "id": "first-generation-learner-grant",
+      "documents": [
+        "Sample academic record",
+        "Statement of interest"
+      ],
+      "status": "Illustrative"
+    }
+  ],
+  "articles": [
+    {
+      "id": "choose-right-college",
+      "title": "How to choose the right college after Class 12",
+      "category": "College guidance",
+      "read": "5 min read",
+      "intro": "Make a confident choice by comparing courses, costs and career goals.",
+      "sections": [
+        [
+          "Start with your interests",
+          "List subjects you enjoy and roles you are curious about. Explore course content before picking a college name."
+        ],
+        [
+          "Compare the important details",
+          "Check accreditation, curriculum, total cost, location and admission requirements from official university websites."
+        ],
+        [
+          "Build a balanced shortlist",
+          "Include options that match your goals and budget. Keep alternative choices and track deadlines."
+        ]
+      ]
+    },
+    {
+      "id": "mba-or-bba",
+      "title": "BBA or MBA: which programme fits your goals?",
+      "category": "Course guide",
+      "read": "4 min read",
+      "intro": "Understand the difference between undergraduate business study and postgraduate management.",
+      "sections": [
+        [
+          "Understand the level",
+          "BBA is generally an undergraduate programme. MBA normally follows a bachelor’s degree."
+        ],
+        [
+          "Consider your experience",
+          "Compare learning outcomes, internships, faculty and career support."
+        ],
+        [
+          "Plan the investment",
+          "Evaluate total tuition, living expenses and realistic employment outcomes."
+        ]
+      ]
+    },
+    {
+      "id": "admission-checklist",
+      "title": "Your college application checklist",
+      "category": "Admissions",
+      "read": "6 min read",
+      "intro": "Stay organized as you prepare your next academic application.",
+      "sections": [
+        [
+          "Check eligibility",
+          "Confirm each institution’s official eligibility and admission route."
+        ],
+        [
+          "Prepare documents",
+          "Keep copies of academic records and permitted identity documents secure. Do not share them with unverified services."
+        ],
+        [
+          "Track applications",
+          "Record deadlines, receipts, status and follow-up dates. Confirm admission offers directly with the institution."
+        ]
+      ]
+    },
+    {
+      "id": "scholarship-guide",
+      "title": "Finding scholarships and financial support",
+      "category": "Funding",
+      "read": "4 min read",
+      "intro": "Learn how to prepare a scholarship application without missing important details.",
+      "sections": [
+        [
+          "Find verified awards",
+          "Start with official university websites and government scholarship portals."
+        ],
+        [
+          "Review criteria",
+          "Check eligibility, documents, deadlines and award conditions."
+        ],
+        [
+          "Avoid misleading offers",
+          "Verify the provider and never pay unexpected fees for a supposed guaranteed scholarship."
+        ]
+      ]
+    },
+    {
+      "id": "career-map",
+      "title": "Build a career roadmap while studying",
+      "category": "Career planning",
+      "read": "4 min read",
+      "intro": "Set realistic milestones and explore careers using projects, conversations and research.",
+      "sections": [
+        [
+          "Map your strengths",
+          "Start by identifying your personal goals and researching reliable information. Set realistic milestones and explore careers using projects, conversations and research."
+        ],
+        [
+          "Find practical experiences",
+          "Make a short checklist and use available college or community resources. Ask advisers for guidance when needed."
+        ],
+        [
+          "Review your plan each semester",
+          "Track what you learn, review your options and adjust your next steps based on evidence."
+        ]
+      ]
+    },
+    {
+      "id": "campus-budget",
+      "title": "Planning your first college budget",
+      "category": "Student life",
+      "read": "4 min read",
+      "intro": "Plan tuition, transport, meals, devices and other costs before accepting an offer.",
+      "sections": [
+        [
+          "Calculate total costs",
+          "Start by identifying your personal goals and researching reliable information. Plan tuition, transport, meals, devices and other costs before accepting an offer."
+        ],
+        [
+          "Track monthly expenses",
+          "Make a short checklist and use available college or community resources. Ask advisers for guidance when needed."
+        ],
+        [
+          "Keep a contingency fund",
+          "Track what you learn, review your options and adjust your next steps based on evidence."
+        ]
+      ]
+    },
+    {
+      "id": "college-interview",
+      "title": "Prepare for a college admission interview",
+      "category": "Admissions",
+      "read": "4 min read",
+      "intro": "Understand your chosen programme and prepare clear, authentic examples.",
+      "sections": [
+        [
+          "Research the programme",
+          "Start by identifying your personal goals and researching reliable information. Understand your chosen programme and prepare clear, authentic examples."
+        ],
+        [
+          "Practise concise answers",
+          "Make a short checklist and use available college or community resources. Ask advisers for guidance when needed."
+        ],
+        [
+          "Prepare your questions",
+          "Track what you learn, review your options and adjust your next steps based on evidence."
+        ]
+      ]
+    },
+    {
+      "id": "online-learning",
+      "title": "How to succeed in an online degree",
+      "category": "Learning",
+      "read": "4 min read",
+      "intro": "Create routines that make digital learning more consistent and meaningful.",
+      "sections": [
+        [
+          "Set a weekly schedule",
+          "Start by identifying your personal goals and researching reliable information. Create routines that make digital learning more consistent and meaningful."
+        ],
+        [
+          "Use active practice",
+          "Make a short checklist and use available college or community resources. Ask advisers for guidance when needed."
+        ],
+        [
+          "Connect with peers",
+          "Track what you learn, review your options and adjust your next steps based on evidence."
+        ]
+      ]
+    },
+    {
+      "id": "portfolio",
+      "title": "Build a portfolio for creative courses",
+      "category": "Design",
+      "read": "4 min read",
+      "intro": "Use a small collection of original projects to show your thinking and improvement.",
+      "sections": [
+        [
+          "Choose meaningful work",
+          "Start by identifying your personal goals and researching reliable information. Use a small collection of original projects to show your thinking and improvement."
+        ],
+        [
+          "Explain your process",
+          "Make a short checklist and use available college or community resources. Ask advisers for guidance when needed."
+        ],
+        [
+          "Review your presentation",
+          "Track what you learn, review your options and adjust your next steps based on evidence."
+        ]
+      ]
+    },
+    {
+      "id": "exam-planning",
+      "title": "A practical entrance exam study plan",
+      "category": "Exams",
+      "read": "4 min read",
+      "intro": "Break revision into manageable topics and use feedback to improve.",
+      "sections": [
+        [
+          "Review the syllabus",
+          "Start by identifying your personal goals and researching reliable information. Break revision into manageable topics and use feedback to improve."
+        ],
+        [
+          "Use timed practice",
+          "Make a short checklist and use available college or community resources. Ask advisers for guidance when needed."
+        ],
+        [
+          "Reflect and revise",
+          "Track what you learn, review your options and adjust your next steps based on evidence."
+        ]
+      ]
+    },
+    {
+      "id": "college-life",
+      "title": "Make the most of your first semester",
+      "category": "Student life",
+      "read": "4 min read",
+      "intro": "Find study support, participate in campus life and build healthy routines.",
+      "sections": [
+        [
+          "Explore student services",
+          "Start by identifying your personal goals and researching reliable information. Find study support, participate in campus life and build healthy routines."
+        ],
+        [
+          "Build a support network",
+          "Make a short checklist and use available college or community resources. Ask advisers for guidance when needed."
+        ],
+        [
+          "Set manageable goals",
+          "Track what you learn, review your options and adjust your next steps based on evidence."
+        ]
+      ]
+    },
+    {
+      "id": "internship",
+      "title": "Finding your first internship",
+      "category": "Career planning",
+      "read": "4 min read",
+      "intro": "Identify the skills you want to learn and build a focused application.",
+      "sections": [
+        [
+          "Research roles",
+          "Start by identifying your personal goals and researching reliable information. Identify the skills you want to learn and build a focused application."
+        ],
+        [
+          "Create a clear resume",
+          "Make a short checklist and use available college or community resources. Ask advisers for guidance when needed."
+        ],
+        [
+          "Practise explaining projects",
+          "Track what you learn, review your options and adjust your next steps based on evidence."
+        ]
+      ]
+    },
+    {
+      "id": "compare-degrees",
+      "title": "Compare degree pathways beyond their names",
+      "category": "Course guide",
+      "read": "4 min read",
+      "intro": "Look at actual modules, assessment, duration and future study options.",
+      "sections": [
+        [
+          "Review curriculum",
+          "Start by identifying your personal goals and researching reliable information. Look at actual modules, assessment, duration and future study options."
+        ],
+        [
+          "Check recognition",
+          "Make a short checklist and use available college or community resources. Ask advisers for guidance when needed."
+        ],
+        [
+          "Compare practical training",
+          "Track what you learn, review your options and adjust your next steps based on evidence."
+        ]
+      ]
+    },
+    {
+      "id": "research",
+      "title": "Start your first research project",
+      "category": "Learning",
+      "read": "4 min read",
+      "intro": "Begin with a focused question, credible sources and a manageable plan.",
+      "sections": [
+        [
+          "Narrow the question",
+          "Start by identifying your personal goals and researching reliable information. Begin with a focused question, credible sources and a manageable plan."
+        ],
+        [
+          "Organize references",
+          "Make a short checklist and use available college or community resources. Ask advisers for guidance when needed."
+        ],
+        [
+          "Share findings responsibly",
+          "Track what you learn, review your options and adjust your next steps based on evidence."
+        ]
+      ]
+    },
+    {
+      "id": "study-tech",
+      "title": "Use study technology thoughtfully",
+      "category": "Learning",
+      "read": "4 min read",
+      "intro": "Choose tools that support understanding without becoming distractions.",
+      "sections": [
+        [
+          "Choose the right tool",
+          "Start by identifying your personal goals and researching reliable information. Choose tools that support understanding without becoming distractions."
+        ],
+        [
+          "Protect your privacy",
+          "Make a short checklist and use available college or community resources. Ask advisers for guidance when needed."
+        ],
+        [
+          "Measure progress",
+          "Track what you learn, review your options and adjust your next steps based on evidence."
+        ]
+      ]
+    },
+    {
+      "id": "student-support",
+      "title": "Find support on a new campus",
+      "category": "Student life",
+      "read": "4 min read",
+      "intro": "Understand where to get academic, accessibility and community support.",
+      "sections": [
+        [
+          "Locate student resources",
+          "Start by identifying your personal goals and researching reliable information. Understand where to get academic, accessibility and community support."
+        ],
+        [
+          "Ask early",
+          "Make a short checklist and use available college or community resources. Ask advisers for guidance when needed."
+        ],
+        [
+          "Check official contacts",
+          "Track what you learn, review your options and adjust your next steps based on evidence."
+        ]
+      ]
+    },
+    {
+      "id": "career-interviews",
+      "title": "Learn from informational interviews",
+      "category": "Career planning",
+      "read": "4 min read",
+      "intro": "Explore possible paths by having respectful conversations with professionals.",
+      "sections": [
+        [
+          "Prepare questions",
+          "Start by identifying your personal goals and researching reliable information. Explore possible paths by having respectful conversations with professionals."
+        ],
+        [
+          "Keep notes",
+          "Make a short checklist and use available college or community resources. Ask advisers for guidance when needed."
+        ],
+        [
+          "Reflect on what you learned",
+          "Track what you learn, review your options and adjust your next steps based on evidence."
+        ]
+      ]
+    },
+    {
+      "id": "sustainability",
+      "title": "Sustainable habits on campus",
+      "category": "Student life",
+      "read": "4 min read",
+      "intro": "Make small practical changes that reduce waste and save resources.",
+      "sections": [
+        [
+          "Reuse essentials",
+          "Start by identifying your personal goals and researching reliable information. Make small practical changes that reduce waste and save resources."
+        ],
+        [
+          "Plan transport",
+          "Make a short checklist and use available college or community resources. Ask advisers for guidance when needed."
+        ],
+        [
+          "Join campus initiatives",
+          "Track what you learn, review your options and adjust your next steps based on evidence."
+        ]
+      ]
+    }
+  ],
+  "cities": [
+    {
+      "id": "delhi",
+      "name": "Delhi",
+      "state": "Delhi",
+      "description": "Discover fictional sample institutions located in Delhi, Delhi. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "faridabad",
+      "name": "Faridabad",
+      "state": "Haryana",
+      "description": "Discover fictional sample institutions located in Faridabad, Haryana. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "gurugram",
+      "name": "Gurugram",
+      "state": "Haryana",
+      "description": "Discover fictional sample institutions located in Gurugram, Haryana. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "noida",
+      "name": "Noida",
+      "state": "Uttar Pradesh",
+      "description": "Discover fictional sample institutions located in Noida, Uttar Pradesh. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "agra",
+      "name": "Agra",
+      "state": "Uttar Pradesh",
+      "description": "Discover fictional sample institutions located in Agra, Uttar Pradesh. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "mohali",
+      "name": "Mohali",
+      "state": "Punjab",
+      "description": "Discover fictional sample institutions located in Mohali, Punjab. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "chandigarh",
+      "name": "Chandigarh",
+      "state": "Chandigarh",
+      "description": "Discover fictional sample institutions located in Chandigarh, Chandigarh. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "kota",
+      "name": "Kota",
+      "state": "Rajasthan",
+      "description": "Discover fictional sample institutions located in Kota, Rajasthan. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "lucknow",
+      "name": "Lucknow",
+      "state": "Uttar Pradesh",
+      "description": "Discover fictional sample institutions located in Lucknow, Uttar Pradesh. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "kanpur",
+      "name": "Kanpur",
+      "state": "Uttar Pradesh",
+      "description": "Discover fictional sample institutions located in Kanpur, Uttar Pradesh. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "prayagraj",
+      "name": "Prayagraj",
+      "state": "Uttar Pradesh",
+      "description": "Discover fictional sample institutions located in Prayagraj, Uttar Pradesh. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "patna",
+      "name": "Patna",
+      "state": "Bihar",
+      "description": "Discover fictional sample institutions located in Patna, Bihar. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "mumbai",
+      "name": "Mumbai",
+      "state": "Maharashtra",
+      "description": "Discover fictional sample institutions located in Mumbai, Maharashtra. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "bengaluru",
+      "name": "Bengaluru",
+      "state": "Karnataka",
+      "description": "Discover fictional sample institutions located in Bengaluru, Karnataka. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "hyderabad",
+      "name": "Hyderabad",
+      "state": "Telangana",
+      "description": "Discover fictional sample institutions located in Hyderabad, Telangana. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "chennai",
+      "name": "Chennai",
+      "state": "Tamil Nadu",
+      "description": "Discover fictional sample institutions located in Chennai, Tamil Nadu. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "jaipur",
+      "name": "Jaipur",
+      "state": "Rajasthan",
+      "description": "Discover fictional sample institutions located in Jaipur, Rajasthan. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "kolkata",
+      "name": "Kolkata",
+      "state": "West Bengal",
+      "description": "Discover fictional sample institutions located in Kolkata, West Bengal. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "bhopal",
+      "name": "Bhopal",
+      "state": "Madhya Pradesh",
+      "description": "Discover fictional sample institutions located in Bhopal, Madhya Pradesh. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "surat",
+      "name": "Surat",
+      "state": "Gujarat",
+      "description": "Discover fictional sample institutions located in Surat, Gujarat. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "varanasi",
+      "name": "Varanasi",
+      "state": "Uttar Pradesh",
+      "description": "Discover fictional sample institutions located in Varanasi, Uttar Pradesh. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "nagpur",
+      "name": "Nagpur",
+      "state": "Maharashtra",
+      "description": "Discover fictional sample institutions located in Nagpur, Maharashtra. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "indore",
+      "name": "Indore",
+      "state": "Madhya Pradesh",
+      "description": "Discover fictional sample institutions located in Indore, Madhya Pradesh. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "pune",
+      "name": "Pune",
+      "state": "Maharashtra",
+      "description": "Discover fictional sample institutions located in Pune, Maharashtra. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "bhubaneswar",
+      "name": "Bhubaneswar",
+      "state": "Odisha",
+      "description": "Discover fictional sample institutions located in Bhubaneswar, Odisha. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "thiruvananthapuram",
+      "name": "Thiruvananthapuram",
+      "state": "Kerala",
+      "description": "Discover fictional sample institutions located in Thiruvananthapuram, Kerala. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "dehradun",
+      "name": "Dehradun",
+      "state": "Uttarakhand",
+      "description": "Discover fictional sample institutions located in Dehradun, Uttarakhand. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "ahmedabad",
+      "name": "Ahmedabad",
+      "state": "Gujarat",
+      "description": "Discover fictional sample institutions located in Ahmedabad, Gujarat. Compare programmes, study modes, tuition estimates and application options in one place."
+    },
+    {
+      "id": "ghaziabad",
+      "name": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "description": "Discover fictional sample institutions located in Ghaziabad, Uttar Pradesh. Compare programmes, study modes, tuition estimates and application options in one place."
+    }
+  ],
+  "categories": [
+    {
+      "id": "medical",
+      "name": "Medical",
+      "description": "Health, clinical science and patient care"
+    },
+    {
+      "id": "engineering",
+      "name": "Engineering",
+      "description": "Technology, design and problem-solving"
+    },
+    {
+      "id": "management",
+      "name": "Management",
+      "description": "Business, leadership and strategy"
+    },
+    {
+      "id": "computer",
+      "name": "Computer Applications",
+      "description": "Programming, computing and data"
+    },
+    {
+      "id": "law",
+      "name": "Law",
+      "description": "Legal research and justice"
+    },
+    {
+      "id": "finance",
+      "name": "Finance",
+      "description": "Investment, accounting and financial planning"
+    },
+    {
+      "id": "design",
+      "name": "Design",
+      "description": "Creative problem-solving and visual communication"
+    },
+    {
+      "id": "arts",
+      "name": "Arts",
+      "description": "Humanities, culture and creative practice"
+    },
+    {
+      "id": "commerce",
+      "name": "Commerce",
+      "description": "Business accounting and economics"
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture",
+      "description": "Buildings and sustainable spaces"
+    },
+    {
+      "id": "biotechnology",
+      "name": "Biotechnology",
+      "description": "Life science and laboratory innovation"
+    },
+    {
+      "id": "agriculture",
+      "name": "Agriculture",
+      "description": "Food systems and sustainable farming"
+    },
+    {
+      "id": "hotel-management",
+      "name": "Hotel Management",
+      "description": "Hospitality, operations and guest experience"
+    },
+    {
+      "id": "mass-communication",
+      "name": "Mass Communication",
+      "description": "Media production and communication"
+    },
+    {
+      "id": "education",
+      "name": "Education",
+      "description": "Teaching and learning"
+    },
+    {
+      "id": "pharmacy",
+      "name": "Pharmacy",
+      "description": "Pharmaceutical science and medicines"
+    },
+    {
+      "id": "aviation",
+      "name": "Aviation",
+      "description": "Aviation operations and services"
+    },
+    {
+      "id": "environment",
+      "name": "Environment",
+      "description": "Sustainability and environmental science"
+    },
+    {
+      "id": "journalism",
+      "name": "Journalism",
+      "description": "Reporting, media and storytelling"
+    },
+    {
+      "id": "animation",
+      "name": "Animation",
+      "description": "Digital art and visual effects"
+    },
+    {
+      "id": "nursing",
+      "name": "Nursing",
+      "description": "Clinical care and healthcare practice"
+    },
+    {
+      "id": "tourism",
+      "name": "Tourism",
+      "description": "Travel and destination management"
+    },
+    {
+      "id": "science",
+      "name": "Science",
+      "description": "Research, mathematics and scientific discovery"
+    },
+    {
+      "id": "other",
+      "name": "Other programmes",
+      "description": "Interdisciplinary and professional skills"
+    }
+  ],
+  "learning": [
+    {
+      "id": "online-bba",
+      "name": "Online BBA",
+      "kind": "online",
+      "description": "Business fundamentals, marketing and leadership",
+      "lessons": [
+        "Introduction",
+        "Core concepts",
+        "Practical exercise",
+        "Knowledge check"
+      ],
+      "duration": "Varies by programme"
+    },
+    {
+      "id": "online-bca",
+      "name": "Online BCA",
+      "kind": "online",
+      "description": "Programming, software and databases",
+      "lessons": [
+        "Introduction",
+        "Core concepts",
+        "Practical exercise",
+        "Knowledge check"
+      ],
+      "duration": "Varies by programme"
+    },
+    {
+      "id": "online-mba",
+      "name": "Online MBA",
+      "kind": "online",
+      "description": "Strategy, finance and management",
+      "lessons": [
+        "Introduction",
+        "Core concepts",
+        "Practical exercise",
+        "Knowledge check"
+      ],
+      "duration": "Varies by programme"
+    },
+    {
+      "id": "online-mca",
+      "name": "Online MCA",
+      "kind": "online",
+      "description": "Advanced computing and software systems",
+      "lessons": [
+        "Introduction",
+        "Core concepts",
+        "Practical exercise",
+        "Knowledge check"
+      ],
+      "duration": "Varies by programme"
+    },
+    {
+      "id": "online-mcom",
+      "name": "Online M.Com",
+      "kind": "online",
+      "description": "Commerce and financial analysis",
+      "lessons": [
+        "Introduction",
+        "Core concepts",
+        "Practical exercise",
+        "Knowledge check"
+      ],
+      "duration": "Varies by programme"
+    },
+    {
+      "id": "online-msc",
+      "name": "Online M.Sc",
+      "kind": "online",
+      "description": "Science and analytical study",
+      "lessons": [
+        "Introduction",
+        "Core concepts",
+        "Practical exercise",
+        "Knowledge check"
+      ],
+      "duration": "Varies by programme"
+    },
+    {
+      "id": "online-ma-english",
+      "name": "Online MA English",
+      "kind": "online",
+      "description": "Language, literature and communication",
+      "lessons": [
+        "Introduction",
+        "Core concepts",
+        "Practical exercise",
+        "Knowledge check"
+      ],
+      "duration": "Varies by programme"
+    },
+    {
+      "id": "online-ma-journalism",
+      "name": "Online MA Journalism",
+      "kind": "online",
+      "description": "Media and storytelling",
+      "lessons": [
+        "Introduction",
+        "Core concepts",
+        "Practical exercise",
+        "Knowledge check"
+      ],
+      "duration": "Varies by programme"
+    },
+    {
+      "id": "online-ma-psychology",
+      "name": "Online MA Psychology",
+      "kind": "online",
+      "description": "Foundations of psychological study",
+      "lessons": [
+        "Introduction",
+        "Core concepts",
+        "Practical exercise",
+        "Knowledge check"
+      ],
+      "duration": "Varies by programme"
+    },
+    {
+      "id": "online-msw",
+      "name": "Online MSW",
+      "kind": "online",
+      "description": "Social work and community practice",
+      "lessons": [
+        "Introduction",
+        "Core concepts",
+        "Practical exercise",
+        "Knowledge check"
+      ],
+      "duration": "Varies by programme"
+    },
+    {
+      "id": "dual-digital-marketing",
+      "name": "Digital Marketing Diploma",
+      "kind": "dual",
+      "description": "Digital campaigns and customer research",
+      "lessons": [
+        "Introduction",
+        "Core concepts",
+        "Practical exercise",
+        "Knowledge check"
+      ],
+      "duration": "Varies by programme"
+    },
+    {
+      "id": "dual-finance",
+      "name": "Financial Services Diploma",
+      "kind": "dual",
+      "description": "Financial literacy and investment concepts",
+      "lessons": [
+        "Introduction",
+        "Core concepts",
+        "Practical exercise",
+        "Knowledge check"
+      ],
+      "duration": "Varies by programme"
+    },
+    {
+      "id": "dual-computing",
+      "name": "Computing & Business Diploma",
+      "kind": "dual",
+      "description": "Technology and management fundamentals",
+      "lessons": [
+        "Introduction",
+        "Core concepts",
+        "Practical exercise",
+        "Knowledge check"
+      ],
+      "duration": "Varies by programme"
+    },
+    {
+      "id": "free-ai",
+      "name": "Responsible AI Essentials",
+      "kind": "free",
+      "description": "Learn how to use AI tools critically",
+      "lessons": [
+        "Introduction",
+        "Core concepts",
+        "Practical exercise",
+        "Knowledge check"
+      ],
+      "duration": "Self-paced"
+    },
+    {
+      "id": "free-hospitality",
+      "name": "Hospitality Essentials",
+      "kind": "free",
+      "description": "Guest service and tourism basics",
+      "lessons": [
+        "Introduction",
+        "Core concepts",
+        "Practical exercise",
+        "Knowledge check"
+      ],
+      "duration": "Self-paced"
+    },
+    {
+      "id": "free-marketing",
+      "name": "Email & Mobile Marketing",
+      "kind": "free",
+      "description": "Learn campaign fundamentals",
+      "lessons": [
+        "Introduction",
+        "Core concepts",
+        "Practical exercise",
+        "Knowledge check"
+      ],
+      "duration": "Self-paced"
+    },
+    {
+      "id": "free-gst",
+      "name": "GST Basics",
+      "kind": "free",
+      "description": "Introductory tax literacy; not financial advice",
+      "lessons": [
+        "Introduction",
+        "Core concepts",
+        "Practical exercise",
+        "Knowledge check"
+      ],
+      "duration": "Self-paced"
+    },
+    {
+      "id": "free-excel",
+      "name": "Spreadsheet Skills",
+      "kind": "free",
+      "description": "Organize data with formulas and tables",
+      "lessons": [
+        "Introduction",
+        "Core concepts",
+        "Practical exercise",
+        "Knowledge check"
+      ],
+      "duration": "Self-paced"
+    }
+  ],
+  "videos": [
+    {
+      "id": "college-checklist",
+      "title": "Your college shortlist checklist",
+      "description": "Five checks before you shortlist a college.",
+      "steps": [
+        "Confirm the programme and eligibility",
+        "Compare the full cost",
+        "Check recognition and official sources",
+        "Consider location and support",
+        "Track the application deadline"
+      ]
+    },
+    {
+      "id": "application-guide",
+      "title": "How to submit a demo application",
+      "description": "A guided walkthrough of the Chagan’s Education form.",
+      "steps": [
+        "Open Common Application",
+        "Enter test details",
+        "Select up to five colleges",
+        "Choose a programme for each",
+        "Submit and save the reference"
+      ]
+    },
+    {
+      "id": "compare-colleges",
+      "title": "How to compare colleges",
+      "description": "Make an informed shortlist using the comparison tool.",
+      "steps": [
+        "Open the college directory",
+        "Filter by your needs",
+        "Select up to three colleges",
+        "Review fees, mode and courses",
+        "Save your selection"
+      ]
+    }
+  ]
+}

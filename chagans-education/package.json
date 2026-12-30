@@ -1,0 +1,6 @@
+{
+  "name":"chagans-education","version":"2.0.0","private":true,
+  "workspaces":["client","server"],
+  "scripts":{"build":"npm run build -w client","start":"npm run build && npm run start -w server","serve":"npm run start -w server","dev":"node scripts/dev.cjs","test":"npm run test -w server","check":"npm run build && npm run test"},
+  "engines":{"node":">=20"}
+}
