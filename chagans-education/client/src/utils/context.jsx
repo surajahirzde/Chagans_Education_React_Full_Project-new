@@ -1,3 +1,4 @@
+import { rememberStudent } from "./studentProfiles.js";
 import React, {
   createContext,
   useContext,
@@ -12,7 +13,9 @@ export function DataProvider({ initial, children }) {
     [user, setUser] = useState(initial?.user || null),
     [saved, setSaved] = useState(initial?.saved || []),
     [compared, setCompared] = useState([]),
+    [shortlist, setShortlist] = useState([]),
     [toast, setToast] = useState("");
+  useEffect(() => rememberStudent(user), [user]);
   useEffect(() => {
     if (!catalog)
       request("/api/catalog")
@@ -30,6 +33,17 @@ export function DataProvider({ initial, children }) {
       );
     } catch {}
   }, []);
+  useEffect(() => {
+    try {
+      const ids = JSON.parse(localStorage.getItem("campus-comparison") || "[]");
+      if (Array.isArray(ids)) setShortlist([...new Set(ids.filter(id => typeof id === "string"))].slice(0, 3));
+    } catch {}
+  }, []);
+  function chooseInstitutes(ids) {
+    const next = [...new Set(ids.filter(Boolean))].slice(0, 3);
+    setShortlist(next);
+    try { localStorage.setItem("campus-comparison", JSON.stringify(next)); } catch {}
+  }
   const notify = useCallback((text) => {
     setToast(text);
   }, []);
@@ -81,6 +95,8 @@ export function DataProvider({ initial, children }) {
         setUser,
         saved,
         setSaved,
+        shortlist,
+        chooseInstitutes,
         compared,
         compare,
         setComparison,

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import crypto from "node:crypto";
 import {
   read,
@@ -35,6 +36,9 @@ const ok = (res, data = {}, status = 200) =>
   json(res, status, { ok: true, ...data });
 const fail = (res, status, message) =>
   json(res, status, { ok: false, message });
+const instituteIds = new Set(JSON.parse(readFileSync(
+  new URL("../../client/src/institutes.json", import.meta.url), "utf8"
+)).map(x => x.id));
 const rate = new Map();
 function limit(req, route) {
   let key = req.socket.remoteAddress + ":" + route,
@@ -77,6 +81,22 @@ const contact = (b) => {
 const ref = (prefix) =>
   prefix + "-" + crypto.randomBytes(4).toString("hex").toUpperCase();
 const owned = (a, u) => u?.role === "admin" || (u && a.userId === u.id);
+function mobile(value) {
+  if (typeof value !== "string") return "";
+  const digits = value.replace(/[ ()-]/g, "").replace(/^\+91/, "");
+  return /^\d{10}$/.test(digits) ? digits : "";
+}
+
+function allowedOrigin(req, configured) {
+  const { origin, host } = req.headers;
+  if (!origin || origin === configured) return true;
+  if (process.env.NODE_ENV === "production") return !process.env.PUBLIC_URL && origin === "https://" + host;
+  if (origin === "http://" + host || origin === "https://" + host) return true;
+  // Local frontend and API can use different loopback hostnames.
+  const local = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\]):(\d+)$/.exec(origin);
+  return !!local && [5173, 5174, 5175, req.socket.localPort].includes(Number(local[2]));
+}
+
 export async function api(req, res, url, origin) {
   const route = url.pathname;
   let db = read(),
@@ -150,23 +170,7 @@ export async function api(req, res, url, origin) {
     return fail(res, 404, "API route not found.");
   }
   if (req.method !== "POST") return fail(res, 405, "Method not allowed.");
-  if (
-    req.headers.origin &&
-    req.headers.origin !== origin &&
-    req.headers.origin !==
-      (process.env.NODE_ENV === "production" ? "https" : "http") +
-        "://" +
-        req.headers.host &&
-    !(
-      process.env.NODE_ENV !== "production" &&
-      req.headers.origin === "http://127.0.0.1:5173"
-    ) &&
-    !(
-      process.env.NODE_ENV !== "production" &&
-      req.headers.origin === "http://localhost:5173"
-    )
-  )
-    return fail(res, 403, "Invalid request origin.");
+  if (!allowedOrigin(req, origin)) return fail(res, 403, "Invalid request origin.");
   if (!(req.headers["content-type"] || "").includes("application/json"))
     return fail(res, 415, "Use JSON.");
   if (!limit(req, route))
@@ -183,59 +187,66 @@ export async function api(req, res, url, origin) {
   if (route === "/api/register") {
     const name = clean(b.name, 100),
       em = email(b.email),
+      phone = mobile(b.phone),
       pw = b.password;
     if (
       name.length < 2 ||
       !validEmail(em) ||
       typeof pw !== "string" ||
-      pw.length < 10 ||
+      !phone ||
+      pw.length < 6 ||
       pw.length > 128 ||
       b.consent !== true
     )
       return fail(
         res,
         400,
-        "Enter valid details, a password of 10–128 characters and accept demo terms.",
+        "Enter a 10-digit mobile number, a password of 6 to 128 characters and accept the demo terms.",
       );
     if (db.users.some((x) => x.email === em))
       return fail(res, 409, "Email already registered.");
+    if (db.users.some((x) => mobile(x.phone) === phone))
+      return fail(res, 409, "Mobile number already registered. Sign in instead.");
     const v = {
       id: id(),
       name,
       email: em,
       password: hash(pw),
-      phone: clean(b.phone, 15),
+      phone,
       role: "student",
       created: now(),
     };
     db.users.push(v);
-    session(req, res, db, v);
+    if (u) endSession(req, res, db);
     write(db);
     return ok(
       res,
       {
-        user: safeUser(v),
-        message: "Account created.",
-        redirect: "/user-dashboard/dashboard",
+        profile: { id: v.id, name: v.name, phone: v.phone, role: v.role },
+        message: "Account created. Sign in with your password.",
+        redirect: "/login",
       },
       201,
     );
   }
   if (route === "/api/login") {
-    let a = db.users.find((x) => x.email === email(b.email));
+    const phone = mobile(b.phone);
+    const a = b.phone !== undefined
+      ? phone && db.users.find((x) => x.role === "student" && mobile(x.phone) === phone)
+      : db.users.find((x) => x.email === email(b.email));
     if (
       !a ||
       typeof b.password !== "string" ||
       b.password.length > 128 ||
       !verify(b.password, a.password)
     )
-      return fail(res, 401, "Invalid email or password.");
+      return fail(res, 401, "Invalid login details. Check your mobile or email and password.");
     session(req, res, db, a);
     write(db);
     return ok(res, {
       user: safeUser(a),
       message: "Signed in.",
-      redirect: a.role === "admin" ? "/admin" : "/user-dashboard/dashboard",
+      redirect: a.role === "admin" ? "/admin" : "/",
     });
   }
   if (route === "/api/logout") {
@@ -246,9 +257,11 @@ export async function api(req, res, url, origin) {
   if (route === "/api/profile") {
     if (!u) return fail(res, 401, "Sign in first.");
     const name = clean(b.name, 100),
-      phone = clean(b.phone, 15),
+      phone = mobile(b.phone),
       city = clean(b.city, 80);
-    if (name.length < 2 || (phone && !validPhone(phone)))
+    if (phone && db.users.some((x) => x.id !== u.id && mobile(x.phone) === phone))
+      return fail(res, 409, "Mobile number already registered.");
+    if (name.length < 2 || (!phone && (u.role === "student" || b.phone)))
       return fail(res, 400, "Check your name and phone.");
     u.name = name;
     u.phone = phone;
@@ -273,7 +286,7 @@ export async function api(req, res, url, origin) {
       b.current.length > 128 ||
       !verify(b.current, u.password) ||
       typeof b.password !== "string" ||
-      b.password.length < 10 ||
+      b.password.length < 6 ||
       b.password.length > 128 ||
       b.password !== b.confirm
     )
@@ -445,7 +458,7 @@ export async function api(req, res, url, origin) {
   }
   if (route === "/api/save") {
     if (!u) return fail(res, 401, "Sign in to save colleges.");
-    if (!cat.colleges.some((x) => x.id === b.college))
+    if (!instituteIds.has(b.college) && !cat.colleges.some((x) => x.id === b.college))
       return fail(res, 400, "Unknown college.");
     let index = db.saved.findIndex(
         (x) => x.userId === u.id && x.college === b.college,

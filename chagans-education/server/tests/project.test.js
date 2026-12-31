@@ -1,7 +1,7 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { mkdtempSync, rmSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -77,13 +77,15 @@ test("Every public route resolves and renders; internal anchors point to impleme
     assert.equal(resolveRoute(p, catalog).status, 200, p);
     const h = render(p, { catalog, user: null, saved: [] });
     assert.ok(h.includes("<h1"), p);
-    if (count++ % 20 === 0) {
-      for (const m of h.matchAll(/href="(\/[^"#?]*)(?:\?[^"]*)?"/g)) {
+    count++;
+    for (const asset of h.matchAll(/src="(\/assets\/[^"]+)"/g)) {
+      assert.ok(existsSync(path.join(dir, "../../client/dist", asset[1])), p + " missing " + asset[1]);
+    }
+    for (const m of h.matchAll(/href="(\/[^"#?]*)(?:\?[^"]*)?"/g)) {
         let url = m[1];
         if (url.startsWith("/assets/") || url.startsWith("/brochure/"))
           continue;
         assert.equal(resolveRoute(url, catalog).status, 200, p + " → " + url);
-      }
     }
   }
   for (let [id] of portalPages)
@@ -146,8 +148,14 @@ test("Catalog filters, advisor, authorization", async () => {
 test("Register, save, profile, review and progress", async () => {
   const a = await api("register", { ...sample, password: "TestStudent2026!" });
   assert.equal(a.status, 201);
-  student = a.cookie;
+  assert.equal(a.cookie, undefined);
+  assert.equal(a.body.user, undefined);
+  student = (await api("login", { phone: sample.phone, password: "TestStudent2026!" })).cookie;
   assert.ok(student);
+  const real = "campus-iitd";
+  assert.equal((await api("save", {college: real}, student)).body.saved, true);
+  assert.ok((await api("portal", undefined, student)).body.saved.includes(real));
+  assert.equal((await api("save", {college: real}, student)).body.saved, false);
   assert.equal(
     (await api("me", undefined, student)).body.user.email,
     sample.email,
@@ -357,4 +365,65 @@ test("Admin role, status update, catalogue create and edit, student logout/passw
     ).status,
     200,
   );
+});
+
+test("mobile signup, logout and re-login with a six-character password", async () => {
+  const signup = { ...sample, email: "mobile@example.test", phone: "9000000001", password: "123456" };
+  const post = (body, origin) => fetch(base + "/api/register", {
+    method: "POST", headers: { "Content-Type": "application/json", Origin: origin },
+    body: JSON.stringify(body)
+  });
+  assert.equal((await post(signup, "https://unrelated.example")).status, 403);
+  assert.equal((await api("register", { ...signup, phone: "" })).status, 400);
+  assert.equal((await api("register", { ...signup, password: "12345" })).status, 400);
+  const created = await post(signup, "http://localhost:5175");
+  assert.equal(created.status, 201);
+  const result = await created.json();
+  assert.equal(result.redirect, "/login");
+  assert.equal(result.profile.phone, signup.phone);
+  assert.equal(result.user, undefined);
+  assert.equal(created.headers.get("set-cookie"), null);
+  assert.equal((await api("portal")).status, 401);
+  assert.equal((await api("register", { ...signup, email: "second@example.test" })).status, 409);
+  assert.equal((await api("login", {phone: signup.phone, password: "654321"})).status, 401);
+  const login = await api("login", {phone: signup.phone, password: signup.password});
+  assert.equal(login.status, 200);
+  assert.equal(login.body.redirect, "/");
+  const me = await api("me", undefined, login.cookie);
+  assert.equal(me.body.user.name, signup.name);
+  assert.ok(render("/", {catalog, user: me.body.user}).includes('title="Demo Student"'));
+  const profile = {name: "New Name", city: "Pune", phone: "9000000002",
+    avatar: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="};
+  assert.equal((await api("profile", {...profile, phone: sample.phone}, login.cookie)).status, 409);
+  assert.equal((await api("profile", profile, login.cookie)).status, 200);
+  const persisted = (await api("me", undefined, login.cookie)).body.user;
+  for (const key of Object.keys(profile)) assert.equal(persisted[key], profile[key]);
+  assert.equal((await api("profile", {...profile, avatar: ""}, login.cookie)).body.user.avatar, "");
+  assert.equal((await api("logout", {}, login.cookie)).status, 200);
+  assert.equal((await api("login", {phone: signup.phone, password: signup.password})).status, 401);
+  const again = await api("login", {phone: profile.phone, password: signup.password});
+  assert.equal(again.body.user.name, profile.name);
+  assert.equal(again.body.user.avatar, "");
+});
+
+test("remembered student names are local display hints only", async () => {
+  const { rememberStudent, rememberedName } = await import("../../client/src/utils/studentProfiles.js");
+  const previous = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  const data = new Map();
+  Object.defineProperty(globalThis, "localStorage", {configurable: true, value: {
+    getItem: key => data.get(key), setItem: (key, value) => data.set(key, value)
+  }});
+  try {
+    const user = {...sample, role:"student", id:"student", password:"private"};
+    rememberStudent(user);
+    assert.equal(rememberedName(user.phone), user.name);
+    assert.equal(rememberedName("9999999999"), "");
+    assert.ok(![...data.values()].join("").includes("private"));
+    rememberStudent({...user, phone:"9999999999",name:"Updated"});
+    assert.equal(rememberedName(user.phone), "");
+    assert.equal(rememberedName("9999999999"), "Updated");
+  } finally {
+    if (previous) Object.defineProperty(globalThis, "localStorage", previous);
+    else delete globalThis.localStorage;
+  }
 });

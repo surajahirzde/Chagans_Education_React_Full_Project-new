@@ -1,5 +1,7 @@
+import { DirectoryAdvisor } from "../components/Institutes.jsx";
+import { rememberStudent, rememberedName } from "../utils/studentProfiles.js";
 import React, { useState, useEffect } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useData } from "../utils/context.jsx";
 import { fields, request, money, date } from "../utils/api.js";
 import {
@@ -284,7 +286,18 @@ export function Auth({ route }) {
   const { setUser, setSaved } = useData(),
     nav = useNavigate(),
     f = useForm(),
-    register = route.kind === "register";
+    register = route.kind === "register",
+    createdPhone = useLocation().state?.createdPhone,
+    [phone, setPhone] = useState(register ? "" : createdPhone || ""),
+    [emailLogin, setEmailLogin] = useState(false),
+    [verified, setVerified] = useState(null);
+  const ready = register || emailLogin || phone.length === 10;
+  const name = !register && !emailLogin ? rememberedName(phone) : "";
+  useEffect(() => {
+    if (!verified) return;
+    const timer = setTimeout(() => nav(verified.redirect, { replace: true }), 950);
+    return () => clearTimeout(timer);
+  }, [verified, nav]);
   return (
     <section className="auth-section">
       <div className="wrap auth-grid">
@@ -299,8 +312,9 @@ export function Auth({ route }) {
           className="panel auth-form"
           onSubmit={async (e) => {
             e.preventDefault();
-            let values = fields(e.target);
-            if (register && values.password !== values.confirm) {
+            if (!ready || f.busy || verified) return;
+            const { confirm, ...values } = fields(e.currentTarget);
+            if (register && values.password !== confirm) {
               f.setMessage("Passwords do not match.");
               return;
             }
@@ -308,19 +322,35 @@ export function Auth({ route }) {
               register ? "/api/register" : "/api/login",
               { ...values, consent: register },
             );
+            if (r && register) {
+              rememberStudent(r.profile);
+              setUser(null);
+              setSaved([]);
+              nav("/login", { replace: true, state: { createdPhone: r.profile.phone } });
+              return;
+            }
             if (r) {
               setUser(r.user);
-              request("/api/me").then((x) => setSaved(x.saved || []));
-              nav(r.redirect);
+              setSaved([]);
+              request("/api/me").then((x) => setSaved(x.saved || [])).catch(() => {});
+              setVerified(r);
             }
           }}
         >
+          {verified ? (
+            <div className="auth-verified" role="status">
+              <span aria-hidden="true">&#10003;</span>
+              <h2>Password verified</h2>
+              <p>Welcome, {verified.user.name}</p>
+            </div>
+          ) : <>
           <span className="eyebrow">CHAGAN'S EDUCATION</span>
-          <h1>{register ? "Create an account" : "Welcome back"}</h1>
+          <h1>{register ? "Create an account" : createdPhone ? "Sign in" : "Welcome back"}</h1>
           <p>
             {register
-              ? "Create a local test student account."
-              : "Sign in to your student or admin account."}
+              ? "Your name and mobile number will be remembered on this browser."
+              : createdPhone && !emailLogin && phone === createdPhone ? "Account created. Enter your password to sign in."
+              : emailLogin ? "Sign in with your registered email." : "Enter your registered mobile number."}
           </p>
           {register && (
             <label>
@@ -328,39 +358,50 @@ export function Auth({ route }) {
               <input name="name" required minLength="2" />
             </label>
           )}
-          <label>
-            Email address
-            <input type="email" name="email" required autoComplete="email" />
-          </label>
-          {register && (
+          {(register || emailLogin) && (
             <label>
-              Phone (optional)
-              <input type="tel" name="phone" />
+              Email address
+              <input type="email" name="email" required autoComplete={register ? "email" : "username"} />
             </label>
           )}
-          <label>
-            Password
-            <input
-              name="password"
-              type="password"
-              minLength={register ? 10 : undefined}
-              required
-              autoComplete={register ? "new-password" : "current-password"}
-            />
-          </label>
+          {!emailLogin && (
+            <label>
+              Mobile number
+              <input type="tel" name="phone" inputMode="numeric" required pattern="[0-9]{10}" title="Enter your 10-digit mobile number"
+                placeholder="10-digit mobile number" autoComplete={register ? "tel-national" : "username"}
+                readOnly={f.busy} value={phone}
+                onChange={(e) => {
+                  const digits = e.target.value.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
+                  setPhone(digits);
+                  f.setMessage("");
+                }} />
+            </label>
+          )}
+          {name && <div className="auth-welcome" role="status">Welcome, <strong>{name}</strong></div>}
+          {ready && (
+            <label key={register ? "signup" : emailLogin ? "email" : phone}>
+              Password {register && "(minimum 6 characters)"}
+              <input name="password" type="password" minLength={6} maxLength={128}
+                required autoComplete={register ? "new-password" : "current-password"} />
+            </label>
+          )}
           {register && (
             <>
               <label>
                 Confirm password
-                <input name="confirm" type="password" required minLength="10" />
+                <input name="confirm" type="password" autoComplete="new-password" required minLength={6} maxLength={128} />
               </label>
               <Consent />
             </>
           )}
-          <Btn disabled={f.busy}>
-            {register ? "Create account" : "Sign in"} →
+          <Btn disabled={f.busy || !ready}>
+            {f.busy ? "Please wait..." : register ? "Create account" : "Sign in"} &rarr;
           </Btn>
           <FormMessage state={f} />
+          {!register && <button type="button" className="text-link" disabled={f.busy}
+            onClick={() => { setEmailLogin(!emailLogin); f.setMessage(""); }}>
+            {emailLogin ? "Use mobile number" : "Use email instead"}
+          </button>}
           {register ? (
             <p>
               Already registered? <Link to="/login">Sign in</Link>
@@ -375,12 +416,17 @@ export function Auth({ route }) {
               </p>
             </>
           )}
+          </>}
         </form>
       </div>
     </section>
   );
 }
 export function Advisor() {
+  const [params] = useSearchParams();
+  return params.get("demo") === "1" ? <DemoAdvisor /> : <DirectoryAdvisor />;
+}
+function DemoAdvisor() {
   const { catalog: c } = useData(),
     f = useForm(),
     [step, setStep] = useState(0),

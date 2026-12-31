@@ -1,7 +1,9 @@
-import React, { useState } from "react";
+import { lessons } from "../utils/lessons.js";
+import { Checklist } from "../components/StudyTools.jsx";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useData } from "../utils/context.jsx";
-import { fields } from "../utils/api.js";
+import { fields, request } from "../utils/api.js";
 import { allPublicPaths, resolveRoute } from "../utils/routes.js";
 import {
   Btn,
@@ -51,8 +53,10 @@ export function Blogs({ route }) {
             </article>
             <aside className="panel">
               <h2>Related guides</h2>
+              <div className="resource-list"><Link to="/course">Explore degree guides</Link><Link to="/exam">Plan an entrance exam</Link><Link to="/compare">Compare colleges</Link></div>
               {c.articles
                 .filter((x) => x.id !== a.id)
+                .sort((x,y) => Number(y.category === a.category) - Number(x.category === a.category))
                 .slice(0, 4)
                 .map((x) => (
                   <p key={x.id}>
@@ -102,7 +106,8 @@ export function Blogs({ route }) {
 }
 export function Videos({ route }) {
   const { catalog: c } = useData(),
-    v = route.video;
+    v = route.video,
+    [playing, setPlaying] = useState(null);
   return (
     <>
       <Intro title={route.title} description={route.description} />
@@ -114,7 +119,7 @@ export function Videos({ route }) {
                 controls
                 playsInline
                 preload="metadata"
-                poster="/assets/campus.webp"
+                poster={"/assets/covers/" + v.id + ".jpg"}
                 src={"/assets/videos/" + v.id + ".mp4"}
                 aria-label={v.title}
               />
@@ -126,6 +131,8 @@ export function Videos({ route }) {
               </ol>
             </article>
             <aside className="panel">
+              <h2>Try it yourself</h2>
+              <div className="resource-list"><Link to={v.id === "compare-colleges" ? "/compare" : v.id === "application-guide" ? "/blogs/admission-checklist" : "/colleges"}>Open the matching tool &rarr;</Link></div>
               <h2>Other video guides</h2>
               {c.videos
                 .filter((x) => x.id !== v.id)
@@ -138,20 +145,27 @@ export function Videos({ route }) {
           </div>
         ) : (
           <div className="article-grid">
-            {c.videos.map((x, i) => (
+            {c.videos.map((x) => (
               <article className="article-card" key={x.id}>
-                <Link
-                  className={"article-art tint-" + i}
-                  to={"/videos/" + x.id}
-                >
-                  <span className="play-symbol">▶</span>
-                  <span>Video guide</span>
-                </Link>
+                <div className="video-preview">
+                  {playing === x.id ? (
+                    <video controls playsInline autoPlay
+                      aria-label={x.title}
+                      src={"/assets/videos/" + x.id + ".mp4"}
+                      onEnded={() => setPlaying(null)} />
+                  ) : (
+                    <button type="button" onClick={() => setPlaying(x.id)} aria-label={"Play " + x.title}>
+                      <img src={"/assets/covers/" + x.id + ".jpg"} alt="" width="960" height="540" />
+                      <span className="preview-play" aria-hidden="true">&#9654;</span>
+                      <span className="preview-time">0:15</span>
+                    </button>
+                  )}
+                </div>
                 <div className="article-body">
                   <h3>{x.title}</h3>
                   <p>{x.description}</p>
                   <Btn to={"/videos/" + x.id} variant="secondary">
-                    Watch guide →
+                    View guide →
                   </Btn>
                 </div>
               </article>
@@ -166,7 +180,17 @@ export function Learning({ route }) {
   const { catalog: c, user, notify } = useData(),
     l = route.learning,
     i = route.lesson,
+    material = lessons[l?.id],
+    [completed, setCompleted] = useState([]),
     f = useForm();
+  useEffect(() => {
+    if (!l || !user) return;
+    let active = true;
+    request("/api/portal").then(data => {
+      if (active) setCompleted(data.learning.find(row => row.course === l.id)?.completed || []);
+    }).catch(() => notify("Unable to load lesson progress."));
+    return () => { active = false; };
+  }, [l, user, notify]);
   const kind =
     route.path === "/dual-degree"
       ? "dual"
@@ -186,25 +210,19 @@ export function Learning({ route }) {
                     Lesson {i + 1} of {l.lessons.length}
                   </span>
                   <h2>{l.lessons[i]}</h2>
-                  <p>
-                    Explore the fundamentals of {l.name.toLowerCase()}.{" "}
-                    {l.description}.
-                  </p>
-                  <h3>Practice activity</h3>
-                  <p>
-                    Write down three concepts you want to investigate, look for
-                    reputable learning material, and describe how each concept
-                    applies to your goals.
-                  </p>
+                  <p>{material?.[i] || l.description}</p>
+                  {i === 3 && material && <details className="notice"><summary>Check your answer</summary><p>{material[4]}</p></details>}
+                  {i > 0 && <Link className="text-link" to={"/learning/" + l.id + "/lesson/" + (i-1)}>&larr; Previous lesson</Link>}
                   <div className="intro-actions">
                     {user ? (
                       <Btn
-                        disabled={f.busy}
-                        onClick={() =>
-                          f.submit("/api/learning", { id: l.id, lesson: i })
-                        }
+                        disabled={f.busy || completed.includes(i)}
+                        onClick={async () => {
+                          const result = await f.submit("/api/learning", { id: l.id, lesson: i });
+                          if (result) setCompleted(result.completed);
+                        }}
                       >
-                        Mark complete
+                        {completed.includes(i) ? "Completed" : "Mark complete"}
                       </Btn>
                     ) : (
                       <Btn to="/login">Sign in to save progress</Btn>
@@ -240,7 +258,7 @@ export function Learning({ route }) {
                 {l.lessons.map((x, k) => (
                   <Link key={k} to={"/learning/" + l.id + "/lesson/" + k}>
                     <span>
-                      {k + 1}. {x}
+                      {k + 1}. {x} {completed.includes(k) && " (complete)"}
                     </span>{" "}
                     →
                   </Link>
@@ -249,7 +267,11 @@ export function Learning({ route }) {
             </div>
             <aside className="panel">
               <h2>Your progress</h2>
-              <p>Sign in to keep track of completed demo lessons.</p>
+              {user ? <div className="study-plan">
+                <progress value={completed.length} max={l.lessons.length} aria-label="Lessons completed" />
+                <p>{completed.length} of {l.lessons.length} complete</p>
+                {completed.length === l.lessons.length && <Link to="/free-courses">Explore another pathway</Link>}
+              </div> : <p>Sign in to keep track of completed lessons.</p>}
               <Btn to="/user-dashboard/learning" variant="secondary">
                 My learning
               </Btn>
@@ -274,12 +296,15 @@ export function Learning({ route }) {
                 ))}
               </div>
             </div>
-            <div className="course-grid">
+            <div className="guide-grid learning-cards">
               {c.learning
                 .filter((x) => x.kind === kind)
                 .map((x) => (
-                  <article className="panel" key={x.id}>
-                    <span className="eyebrow">{x.kind}</span>
+                  <article className="guide-card" key={x.id}>
+                    <Link className="guide-photo" to={"/learning/" + x.id} aria-label={"Explore " + x.name}>
+                      <img loading="lazy" src={"/assets/covers/" + x.id + ".jpg"} alt="" width="960" height="540" />
+                      <span>{x.kind === "dual" ? "Dual degree" : x.kind}</span>
+                    </Link>
                     <h3>{x.name}</h3>
                     <p>{x.description}</p>
                     <p className="muted">
@@ -361,9 +386,11 @@ export function Scholarships({ route }) {
         tag="Illustrative funding options"
       />
       <section className="wrap section">
+        <div className="panel funding-links"><div><h2>National Scholarship Portal</h2><p>Check available schemes, student registration and renewal on the government portal. The grants below are practice examples.</p></div><a className="btn" href="https://scholarships.gov.in/Students" target="_blank" rel="noreferrer">Visit official portal &nearr;</a></div>
         {s ? (
           <div className="detail-layout">
             <div className="panel">
+              <img className="guide-cover" alt="" src={"/assets/guides/" + s.id + ".jpg"} />
               <h2>{s.name}</h2>
               <p>{s.description}</p>
               <h3>Sample award</h3>
@@ -371,11 +398,7 @@ export function Scholarships({ route }) {
               <h3>Eligibility</h3>
               <p>{s.eligibility}</p>
               <h3>Suggested documents</h3>
-              <ul>
-                {s.documents.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
+              <Checklist id={s.id} items={s.documents} />
               {route.kind !== "scholarship-apply" && (
                 <Btn to={"/scholarship/" + s.id + "/apply"}>
                   Request details →
@@ -402,14 +425,17 @@ export function Scholarships({ route }) {
             )}
           </div>
         ) : (
-          <div className="course-grid">
+          <div className="guide-grid scholarships">
             {c.scholarships.map((x) => (
-              <article className="panel scholarship-card" key={x.id}>
-                <span className="category-icon tint-2">✦</span>
+              <article className="guide-card" key={x.id}>
+                <div className="guide-photo">
+                  <img src={"/assets/guides/" + x.id + ".jpg"} width="960" height="540" loading="lazy" alt="" />
+                  <span>Sample grant</span>
+                </div>
                 <h3>{x.name}</h3>
                 <strong>{x.amount}</strong>
                 <p>{x.description}</p>
-                <Btn to={"/scholarship/" + x.id} variant="secondary">
+                <Btn to={"/scholarship/" + x.id}>
                   View details →
                 </Btn>
               </article>
@@ -435,7 +461,7 @@ const helpFaq = [
   ],
   [
     "Are the institutions and fees real?",
-    "No, the catalogue is fictional. Verify actual admission information with official institutions.",
+    "The directory links to real institutions. Practice applications and sample fees are fictional. Confirm fees on the official website.",
   ],
   [
     "Will my money be charged?",
@@ -454,7 +480,7 @@ const policies = {
     ],
     [
       "Sessions",
-      "A local HTTP-only cookie records authentication. The comparison list is stored in browser local storage.",
+      "A local HTTP-only cookie records authentication. This browser remembers student names and mobile numbers for sign-in, plus comparisons and checklist progress. Clear site data to remove these local details.",
     ],
     [
       "External services",
@@ -494,7 +520,7 @@ const policies = {
   "/image-credits": [
     [
       "Image sources",
-      "Campus and student imagery is generated for this project, not documentation of a real listed institution. Video guides use original text and silent visuals.",
+      "Institution profiles link to their original photographs on institute websites. Course and guide photos from Unsplash illustrate subjects. Demo imagery does not identify specific campuses.",
     ],
   ],
 };
@@ -522,8 +548,7 @@ export function Info({ route }) {
             />
             <aside className="panel">
               <h2>Support information</h2>
-              <p>hello@chagans-education.example</p>
-              <p>+91 00000 00000 (dummy)</p>
+              <div className="resource-list"><Link to="/user-dashboard/update">Edit your profile</Link><Link to="/user-dashboard/change-password">Change password</Link><Link to="/user-dashboard/enquiry">My enquiries</Link></div>
               <p>
                 Requests are saved in the local admin panel. No message is sent
                 externally.

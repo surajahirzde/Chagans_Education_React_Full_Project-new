@@ -1,0 +1,641 @@
+[
+  {
+    "name": "Indian Institute of Technology Delhi",
+    "city": "New Delhi",
+    "group": "IIT",
+    "url": "https://home.iitd.ac.in/",
+    "image": "/assets/institutes/home-iitd-ac.webp",
+    "source": "https://home.iitd.ac.in/images/gallery/gallery-1.jpg",
+    "id": "campus-iitd"
+  },
+  {
+    "name": "Indian Institute of Technology Madras",
+    "city": "Chennai",
+    "group": "IIT",
+    "url": "https://www.iitm.ac.in/",
+    "image": "/assets/institutes/www-iitm-ac.webp",
+    "source": "https://www.iitm.ac.in/sites/default/files/styles/image_m7/public/instigram/202006/9635020772_Library%20inside%20%282%29.jpeg",
+    "id": "campus-iitm"
+  },
+  {
+    "name": "Indian Institute of Technology Kanpur",
+    "city": "Kanpur",
+    "group": "IIT",
+    "url": "https://www.iitk.ac.in/",
+    "academicUrl": "https://www.iitk.ac.in/academics-at-iit-kanpur",
+    "image": "/assets/institutes/www-iitk-ac.webp",
+    "source": "https://www.iitk.ac.in/data/media/landing_pages/iitk-building-overlay.jpg",
+    "id": "campus-iitk"
+  },
+  {
+    "name": "Indian Institute of Technology Roorkee",
+    "city": "Roorkee",
+    "group": "IIT",
+    "url": "https://iitr.ac.in/",
+    "academicUrl": "https://iitr.ac.in/Academics/Admission.html",
+    "image": "/assets/institutes/iitr-ac.webp",
+    "source": "https://iitr.ac.in/assets/56f4da26ed956730309fa1488611ee0f13b0ac95ebb1bc9b5d210e31ff70e79c_SRECampus1.png",
+    "id": "campus-iitr"
+  },
+  {
+    "name": "Indian Institute of Technology Guwahati",
+    "city": "Guwahati",
+    "group": "IIT",
+    "url": "https://www.iitg.ac.in/",
+    "image": "/assets/institutes/www-iitg-ac.webp",
+    "source": "https://www.iitg.ac.in/storage/gallery/1/1205088503.jpg",
+    "id": "campus-iitg"
+  },
+  {
+    "name": "Indian Institute of Technology Hyderabad",
+    "city": "Hyderabad",
+    "group": "IIT",
+    "url": "https://www.iith.ac.in/",
+    "academicUrl": "https://www.iith.ac.in/academics/",
+    "image": "/assets/institutes/www-iith-ac.webp",
+    "source": "https://www.iith.ac.in/assets/images/campus/library.jpg",
+    "id": "campus-iith"
+  },
+  {
+    "name": "Indian Institute of Technology Indore",
+    "city": "Indore",
+    "group": "IIT",
+    "url": "https://www.iiti.ac.in/",
+    "academicUrl": "https://www.iiti.ac.in/academics",
+    "image": "/assets/institutes/www-iiti-ac.webp",
+    "source": "https://iiti.ac.in/images/Podbuilding.png",
+    "id": "campus-iiti"
+  },
+  {
+    "name": "Indian Institute of Technology Patna",
+    "city": "Patna",
+    "group": "IIT",
+    "url": "https://www.iitp.ac.in/",
+    "academicUrl": "https://www.iitp.ac.in/admissions",
+    "image": "/assets/institutes/www-iitp-ac.webp",
+    "source": "https://www.iitp.ac.in/images/hostel-1.jpg",
+    "id": "campus-iitp"
+  },
+  {
+    "name": "Indian Institute of Technology Bhubaneswar",
+    "city": "Bhubaneswar",
+    "group": "IIT",
+    "url": "https://www.iitbbs.ac.in/",
+    "image": "/assets/institutes/www-iitbbs-ac.webp",
+    "source": "https://www.iitbbs.ac.in/wp-content/uploads/2025/03/IITBBS-Building.png",
+    "id": "campus-iitbbs"
+  },
+  {
+    "name": "Indian Institute of Technology Ropar",
+    "city": "Ropar",
+    "group": "IIT",
+    "url": "https://www.iitrpr.ac.in/",
+    "image": "/assets/institutes/www-iitrpr-ac.webp",
+    "source": "https://www.iitrpr.ac.in/img/banner/home2.jpg",
+    "id": "campus-iitrpr"
+  },
+  {
+    "name": "Indian Institute of Technology Jodhpur",
+    "city": "Jodhpur",
+    "group": "IIT",
+    "url": "https://iitj.ac.in/",
+    "academicUrl": "https://iitj.ac.in/m/Index/main-programs?lg=en",
+    "image": "/assets/institutes/iitj-ac.webp",
+    "source": "https://iitj.ac.in/PageImages/Department/10-2025/Indian-Institute-of-Technology-Jodhpur-638960593564614482.jpg",
+    "id": "campus-iitj"
+  },
+  {
+    "name": "Indian Institute of Technology Mandi",
+    "city": "Mandi",
+    "group": "IIT",
+    "url": "https://www.iitmandi.ac.in/",
+    "image": "/assets/institutes/www-iitmandi-ac.webp",
+    "source": "https://iitmandi.ac.in/images/slider/2slider2.jpg",
+    "id": "campus-iitmandi"
+  },
+  {
+    "name": "Indian Institute of Technology (BHU) Varanasi",
+    "city": "Varanasi",
+    "group": "IIT",
+    "url": "https://www.iitbhu.ac.in/",
+    "image": "/assets/institutes/31.jpg",
+    "source": "https://www.iitbhu.ac.in/sites/default/files/iitbhu/images/other/campus_01.jpg",
+    "id": "campus-iitbhu"
+  },
+  {
+    "name": "Indian Institute of Technology (Indian School of Mines) Dhanbad",
+    "city": "Dhanbad",
+    "group": "IIT",
+    "url": "https://www.iitism.ac.in/",
+    "academicUrl": "https://academics.iitism.ac.in/",
+    "image": "/assets/institutes/www-iitism-ac.webp",
+    "source": "https://www.iitism.ac.in/images/memory_lane/P040_01_New_Entrance_Gate.jpg",
+    "id": "campus-iitism"
+  },
+  {
+    "name": "Indian Institute of Technology Tirupati",
+    "city": "Tirupati",
+    "group": "IIT",
+    "url": "https://iittp.ac.in/",
+    "image": "/assets/institutes/iittp-ac.webp",
+    "source": "https://files.iittp.ac.in/pics/slider/MainGate.png",
+    "id": "campus-iittp"
+  },
+  {
+    "name": "Indian Institute of Technology Palakkad",
+    "city": "Palakkad",
+    "group": "IIT",
+    "url": "https://iitpkd.ac.in/",
+    "image": "/assets/institutes/iitpkd-ac.webp",
+    "source": "https://iitpkd.ac.in/sites/default/files/styles/width_scale/public/2018-06/1webtopview.jpg",
+    "id": "campus-iitpkd"
+  },
+  {
+    "name": "Indian Institute of Technology Bhilai",
+    "city": "Bhilai",
+    "group": "IIT",
+    "url": "https://www.iitbhilai.ac.in/",
+    "academicUrl": "https://www.iitbhilai.ac.in/index.php?pid=nav_academic",
+    "image": "/assets/institutes/www-iitbhilai-ac.webp",
+    "source": "https://www.iitbhilai.ac.in/index.php?pid=img_campus03",
+    "id": "campus-iitbhilai"
+  },
+  {
+    "name": "Indian Institute of Technology Goa",
+    "city": "Goa",
+    "group": "IIT",
+    "url": "https://www.iitgoa.ac.in/",
+    "image": "/assets/institutes/34.jpg",
+    "source": "https://iitgoa.ac.in/wp-content/uploads/Academic-block.jpg",
+    "id": "campus-iitgoa"
+  },
+  {
+    "name": "Indian Institute of Technology Jammu",
+    "city": "Jammu",
+    "group": "IIT",
+    "url": "https://iitjammu.ac.in/",
+    "image": "/assets/institutes/iitjammu-ac.webp",
+    "source": "https://iitjammu.ac.in/images/campus_banner.jpg",
+    "id": "campus-iitjammu"
+  },
+  {
+    "name": "Indian Institute of Technology Dharwad",
+    "city": "Dharwad",
+    "group": "IIT",
+    "url": "https://www.iitdh.ac.in/",
+    "academicUrl": "https://www.iitdh.ac.in/programs",
+    "image": "/assets/institutes/www-iitdh-ac.webp",
+    "source": "https://www.iitdh.ac.in/sites/default/files/2024-09/banner-02.jpg",
+    "id": "campus-iitdh"
+  },
+  {
+    "name": "Indian Institute of Management Ahmedabad",
+    "city": "Ahmedabad",
+    "group": "IIM",
+    "url": "https://www.iima.ac.in/",
+    "academicUrl": "https://www.iima.ac.in/academics",
+    "image": "/assets/institutes/www-iima-ac.webp",
+    "source": "https://www.iima.ac.in/sites/default/files/2022-10/Administrative%20Buildings_1.jpg",
+    "id": "campus-iima"
+  },
+  {
+    "name": "Indian Institute of Management Calcutta",
+    "city": "Kolkata",
+    "group": "IIM",
+    "url": "https://www.iimcal.ac.in/",
+    "academicUrl": "https://www.iimcal.ac.in/admissions",
+    "image": "/assets/institutes/www-iimcal-ac.webp",
+    "source": "https://www.iimcal.ac.in/sites/default/files/infrastructure/infra_auditorium.png",
+    "id": "campus-iimcal"
+  },
+  {
+    "name": "Indian Institute of Management Lucknow",
+    "city": "Lucknow",
+    "group": "IIM",
+    "url": "https://www.iiml.ac.in/",
+    "image": "/assets/institutes/www-iiml-ac.webp",
+    "source": "https://www.iiml.ac.in/themes/awesome_zymphonies_theme/images/internal-banner.jpg",
+    "id": "campus-iiml"
+  },
+  {
+    "name": "Indian Institute of Management Kozhikode",
+    "city": "Kozhikode",
+    "group": "IIM",
+    "url": "https://iimk.ac.in/",
+    "academicUrl": "https://iimk.ac.in/academic-programmes",
+    "image": "/assets/institutes/iimk-ac.webp",
+    "source": "https://iimk.ac.in/images/inner-banner2.jpg",
+    "id": "campus-iimk"
+  },
+  {
+    "name": "Indian Institute of Management Indore",
+    "city": "Indore",
+    "group": "IIM",
+    "url": "https://iimidr.ac.in/",
+    "image": "/assets/institutes/1.jpg",
+    "source": "https://iimidr.ac.in/wp-content/uploads/2021/01/main-building.jpg",
+    "academicUrl": "https://iimidr.ac.in/programmes/",
+    "id": "campus-iimidr"
+  },
+  {
+    "name": "Indian Institute of Management Raipur",
+    "city": "Raipur",
+    "group": "IIM",
+    "url": "https://www.iimraipur.ac.in/",
+    "image": "/assets/institutes/www-iimraipur-ac.webp",
+    "source": "https://iimraipur.ac.in/wp-content/uploads/2025/09/IIMR-1.jpg",
+    "id": "campus-iimraipur"
+  },
+  {
+    "name": "Indian Institute of Management Ranchi",
+    "city": "Ranchi",
+    "group": "IIM",
+    "url": "https://iimranchi.ac.in/",
+    "academicUrl": "https://iimranchi.ac.in/admissions/",
+    "image": "/assets/institutes/iimranchi-ac.webp",
+    "source": "https://iimranchi.ac.in/media/2026/01/Mind-Lab-scaled.webp",
+    "id": "campus-iimranchi"
+  },
+  {
+    "name": "Indian Institute of Management Rohtak",
+    "city": "Rohtak",
+    "group": "IIM",
+    "url": "https://www.iimrohtak.ac.in/",
+    "image": "/assets/institutes/12.jpg",
+    "source": "https://www.iimrohtak.ac.in/assets/images/campus_copy.jpg",
+    "id": "campus-iimrohtak"
+  },
+  {
+    "name": "Indian Institute of Management Tiruchirappalli",
+    "city": "Tiruchirappalli",
+    "group": "IIM",
+    "url": "https://www.iimtrichy.ac.in/",
+    "image": "/assets/institutes/www-iimtrichy-ac.webp",
+    "source": "https://www.iimtrichy.ac.in/themes/iimt_custom_theme/video/home-video-poster-2.webp",
+    "id": "campus-iimtrichy"
+  },
+  {
+    "name": "Indian Institute of Management Udaipur",
+    "city": "Udaipur",
+    "group": "IIM",
+    "url": "https://www.iimu.ac.in/",
+    "image": "/assets/institutes/28.jpg",
+    "source": "https://www.iimu.ac.in/wp-content/uploads/2025/05/IIMU-Campus-Image-01-Medium.jpeg",
+    "academicUrl": "https://admissions.iimu.ac.in/",
+    "id": "campus-iimu"
+  },
+  {
+    "name": "Indian Institute of Management Kashipur",
+    "city": "Kashipur",
+    "group": "IIM",
+    "url": "https://www.iimkashipur.ac.in/",
+    "image": "/assets/institutes/www-iimkashipur-ac.webp",
+    "source": "https://www.iimkashipur.ac.in/gallery/multipimage/1752836327.jpg",
+    "id": "campus-iimkashipur"
+  },
+  {
+    "name": "Indian Institute of Management Visakhapatnam",
+    "city": "Visakhapatnam",
+    "group": "IIM",
+    "url": "https://www.iimv.ac.in/",
+    "image": "/assets/institutes/www-iimv-ac.webp",
+    "source": "https://www.iimv.ac.in/images/hostel.jpg",
+    "id": "campus-iimv"
+  },
+  {
+    "name": "Indian Institute of Management Jammu",
+    "city": "Jammu",
+    "group": "IIM",
+    "url": "https://www.iimj.ac.in/",
+    "image": "/assets/institutes/www-iimj-ac.webp",
+    "source": "https://www.iimj.ac.in/themes/awesome_zymphonies_theme/images/inner-bg.jpg",
+    "id": "campus-iimj"
+  },
+  {
+    "name": "Indian Institute of Management Sirmaur",
+    "city": "Sirmaur",
+    "group": "IIM",
+    "url": "https://www.iimsirmaur.ac.in/",
+    "image": "/assets/institutes/www-iimsirmaur-ac.webp",
+    "source": "https://www.iimsirmaur.ac.in/sites/default/files/page/Photo1583497661_3.jpg",
+    "id": "campus-iimsirmaur"
+  },
+  {
+    "name": "Indian Institute of Management Bodh Gaya",
+    "city": "Bodh Gaya",
+    "group": "IIM",
+    "url": "https://iimbg.ac.in/",
+    "image": "/assets/institutes/iimbg-ac.webp",
+    "source": "https://iimbg.ac.in/wp-content/uploads/2026/12/iimbg-campus.jpg",
+    "id": "campus-iimbg"
+  },
+  {
+    "name": "Indian Institute of Management Sambalpur",
+    "city": "Sambalpur",
+    "group": "IIM",
+    "url": "https://www.iimsambalpur.ac.in/",
+    "image": "/assets/institutes/13.jpg",
+    "source": "https://iimsambalpur.ac.in/assets/images/campus-admin.jpg",
+    "id": "campus-iimsambalpur"
+  },
+  {
+    "name": "Indian Institute of Management Amritsar",
+    "city": "Amritsar",
+    "group": "IIM",
+    "url": "https://www.iimamritsar.ac.in/",
+    "image": "/assets/institutes/www-iimamritsar-ac.webp",
+    "source": "https://www.iimamritsar.ac.in/storage/files/academic-block-1_1.jpg",
+    "id": "campus-iimamritsar"
+  },
+  {
+    "name": "National Institute of Technology Tiruchirappalli",
+    "city": "Tiruchirappalli",
+    "group": "NIT",
+    "url": "https://www.nitt.edu/",
+    "image": "/assets/institutes/www-nitt.webp",
+    "source": "https://www.nitt.edu/about/Admin-Block-1.JPG",
+    "id": "campus-nitt"
+  },
+  {
+    "name": "National Institute of Technology Karnataka, Surathkal",
+    "city": "Surathkal",
+    "group": "NIT",
+    "url": "https://www.nitk.ac.in/",
+    "image": "/assets/institutes/www-nitk-ac.webp",
+    "source": "https://www.nitk.ac.in/design-system/campus-images/beach1.jpg",
+    "id": "campus-nitk"
+  },
+  {
+    "name": "National Institute of Technology Rourkela",
+    "city": "Rourkela",
+    "group": "NIT",
+    "url": "https://www.nitrkl.ac.in/",
+    "image": "/assets/institutes/www-nitrkl-ac.webp",
+    "source": "https://www.nitrkl.ac.in/assets/images/about-banner.jpg",
+    "id": "campus-nitrkl"
+  },
+  {
+    "name": "National Institute of Technology Warangal",
+    "city": "Warangal",
+    "group": "NIT",
+    "url": "https://nitw.ac.in/",
+    "image": "/assets/institutes/nitw-ac.webp",
+    "source": "https://nitw.ac.in/media/media_library/files/nitw.jpg",
+    "id": "campus-nitw"
+  },
+  {
+    "name": "National Institute of Technology Calicut",
+    "city": "Kozhikode",
+    "group": "NIT",
+    "url": "https://nitc.ac.in/",
+    "image": "/assets/institutes/nitc-ac.webp",
+    "source": "https://nitc.ac.in/xc-assets/images/header/header-institution.webp",
+    "id": "campus-nitc"
+  },
+  {
+    "name": "Motilal Nehru National Institute of Technology Allahabad",
+    "city": "Prayagraj",
+    "group": "NIT",
+    "url": "https://www.mnnit.ac.in/",
+    "image": "/assets/institutes/www-mnnit-ac.webp",
+    "source": "https://www.mnnit.ac.in/wp-content/uploads/2026/12/slider_3.jpeg",
+    "id": "campus-mnnit"
+  },
+  {
+    "name": "Malaviya National Institute of Technology Jaipur",
+    "city": "Jaipur",
+    "group": "NIT",
+    "url": "https://www.mnit.ac.in/",
+    "academicUrl": "https://www.mnit.ac.in/students/admissions.php",
+    "image": "/assets/institutes/www-mnit-ac.webp",
+    "source": "https://www.mnit.ac.in/Images/landingPage_Slider/pratapsthal.jpeg",
+    "id": "campus-mnit"
+  },
+  {
+    "name": "Maulana Azad National Institute of Technology Bhopal",
+    "city": "Bhopal",
+    "group": "NIT",
+    "url": "https://www.manit.ac.in/",
+    "academicUrl": "https://www.manit.ac.in/content/ug-program",
+    "image": "/assets/institutes/www-manit-ac.webp",
+    "source": "https://www.manit.ac.in/sites/default/files/styles/photo/public/Campus_0.png",
+    "id": "campus-manit"
+  },
+  {
+    "name": "Dr B R Ambedkar National Institute of Technology Jalandhar",
+    "city": "Jalandhar",
+    "group": "NIT",
+    "url": "https://www.nitj.ac.in/",
+    "image": "/assets/institutes/www-nitj-ac.webp",
+    "source": "https://www.nitj.ac.in/public/assets/images/nitj3.jpg",
+    "id": "campus-nitj"
+  },
+  {
+    "name": "National Institute of Technology Patna",
+    "city": "Patna",
+    "group": "NIT",
+    "url": "https://www.nitp.ac.in/",
+    "image": "/assets/institutes/42.jpg",
+    "source": "https://www.nitp.ac.in/MainBuilding.jpg",
+    "id": "campus-nitp"
+  },
+  {
+    "name": "National Institute of Technology Silchar",
+    "city": "Silchar",
+    "group": "NIT",
+    "url": "https://www.nits.ac.in/",
+    "image": "/assets/institutes/45.jpg",
+    "source": "https://www.nits.ac.in/storage/Campuslife_image/Campuslife_686f5881716ee.jpg",
+    "id": "campus-nits"
+  },
+  {
+    "name": "National Institute of Technology Raipur",
+    "city": "Raipur",
+    "group": "NIT",
+    "url": "https://www.nitrr.ac.in/",
+    "academicUrl": "https://www.nitrr.ac.in/admission.php",
+    "image": "/assets/institutes/www-nitrr-ac.webp",
+    "source": "https://www.nitrr.ac.in/img/1.jpg",
+    "id": "campus-nitrr"
+  },
+  {
+    "name": "National Institute of Technology Jamshedpur",
+    "city": "Jamshedpur",
+    "group": "NIT",
+    "url": "https://www.nitjsr.ac.in/",
+    "image": "/assets/institutes/www-nitjsr-ac.webp",
+    "source": "https://www.nitjsr.ac.in/static/media/newbuilding.3a89d36aa7a3dbeb1f9f.jpg",
+    "id": "campus-nitjsr"
+  },
+  {
+    "name": "National Institute of Technology Hamirpur",
+    "city": "Hamirpur",
+    "group": "NIT",
+    "url": "https://nith.ac.in/",
+    "image": "/assets/institutes/nith-ac.webp",
+    "source": "https://nith.ac.in/uploads/banners/15865089413716.jpg",
+    "id": "campus-nith"
+  },
+  {
+    "name": "Sardar Vallabhbhai National Institute of Technology Surat",
+    "city": "Surat",
+    "group": "NIT",
+    "url": "https://www.svnit.ac.in/",
+    "academicUrl": "https://www.svnit.ac.in/web/admission.php",
+    "image": "/assets/institutes/www-svnit-ac.webp",
+    "source": "https://www.svnit.ac.in/web/photogallery/sports/IMG_20180310_093230.jpg",
+    "id": "campus-svnit"
+  },
+  {
+    "name": "Visvesvaraya National Institute of Technology Nagpur",
+    "city": "Nagpur",
+    "group": "NIT",
+    "url": "https://vnit.ac.in/",
+    "image": "/assets/institutes/vnit-ac.webp",
+    "source": "https://vnit.ac.in/vnit.jpg",
+    "id": "campus-vnit"
+  },
+  {
+    "name": "National Institute of Technology Agartala",
+    "city": "Agartala",
+    "group": "NIT",
+    "url": "https://www.nita.ac.in/",
+    "image": "/assets/institutes/38.jpg",
+    "source": "https://www.nita.ac.in/images/Life-on-Campus.jpg",
+    "id": "campus-nita"
+  },
+  {
+    "name": "National Institute of Technology Delhi",
+    "city": "Delhi",
+    "group": "NIT",
+    "url": "https://www.nitdelhi.ac.in/",
+    "academicUrl": "https://www.nitdelhi.ac.in/academics/services/admissions",
+    "image": "/assets/institutes/www-nitdelhi-ac.webp",
+    "source": "https://nitdelhi.ac.in/nit_front_gate.png",
+    "id": "campus-nitdelhi"
+  },
+  {
+    "name": "All India Institute of Medical Sciences, New Delhi",
+    "city": "New Delhi",
+    "group": "Medical",
+    "url": "https://www.aiims.edu/",
+    "image": "/assets/institutes/www-aiims.webp",
+    "source": "https://www.aiims.edu/images/layerslider/genius/rslide1.jpg",
+    "id": "campus-aiims"
+  },
+  {
+    "name": "Banaras Hindu University",
+    "city": "Varanasi",
+    "group": "University",
+    "url": "https://www.bhu.ac.in/",
+    "image": "/assets/institutes/www-bhu-ac.webp",
+    "source": "https://www.bhu.ac.in/scripts/SitesBhu/images/test-header-image-3.jpg",
+    "id": "campus-bhu"
+  },
+  {
+    "name": "International Institute of Information Technology Hyderabad",
+    "city": "Hyderabad",
+    "group": "IIIT",
+    "url": "https://www.iiit.ac.in/",
+    "image": "/assets/institutes/www-iiit-ac.webp",
+    "source": "https://www.iiit.ac.in/wp-content/uploads/2022/07/Campus-2.jpg",
+    "academicUrl": "https://www.iiit.ac.in/academic-programmes/",
+    "id": "campus-iiit"
+  },
+  {
+    "name": "International Institute of Information Technology Bangalore",
+    "city": "Bengaluru",
+    "group": "IIIT",
+    "url": "https://www.iiitb.ac.in/",
+    "academicUrl": "https://www.iiitb.ac.in/programmes",
+    "image": "/assets/institutes/www-iiitb-ac.webp",
+    "source": "https://www.iiitb.ac.in/includefiles/banners/iiitb-bangalore3.jpg",
+    "id": "campus-iiitb"
+  },
+  {
+    "name": "Indraprastha Institute of Information Technology Delhi",
+    "city": "New Delhi",
+    "group": "IIIT",
+    "url": "https://www.iiitd.ac.in/",
+    "academicUrl": "https://www.iiitd.ac.in/admission",
+    "image": "/assets/institutes/www-iiitd-ac.webp",
+    "source": "https://iiitd.ac.in/gallery/assets/img/Institute/institute18-1.jpg",
+    "id": "campus-iiitd"
+  },
+  {
+    "name": "Indian Institute of Science",
+    "city": "Bengaluru",
+    "group": "Science",
+    "url": "https://www.iisc.ac.in/",
+    "academicUrl": "https://www.iisc.ac.in/academics/",
+    "image": "/assets/institutes/www-iisc-ac.webp",
+    "source": "https://www.iisc.ac.in/wp-content/uploads/2017/10/admissions-300x105.jpg",
+    "id": "campus-iisc"
+  },
+  {
+    "name": "Indian Institute of Science Education and Research Pune",
+    "city": "Pune",
+    "group": "Science",
+    "url": "https://www.iiserpune.ac.in/",
+    "academicUrl": "https://www.iiserpune.ac.in/education",
+    "image": "/assets/institutes/www-iiserpune-ac.webp",
+    "source": "https://www.iiserpune.ac.in/storage/home-gallery-items/1123/99a9d6fc-1374-4a9d-aa5a-648eebce8689.jpg",
+    "id": "campus-iiserpune"
+  },
+  {
+    "name": "Indian Institute of Science Education and Research Thiruvananthapuram",
+    "city": "Thiruvananthapuram",
+    "group": "Science",
+    "url": "https://www.iisertvm.ac.in/",
+    "academicUrl": "https://academics.iisertvm.ac.in",
+    "image": "/assets/institutes/www-iisertvm-ac.webp",
+    "source": "https://www.iisertvm.ac.in/assets/images/school-center-cards/che-card.jpg",
+    "id": "campus-iisertvm"
+  },
+  {
+    "name": "J.C. Bose University of Science and Technology, YMCA",
+    "city": "Faridabad",
+    "group": "University",
+    "url": "https://www.jcboseust.ac.in/",
+    "image": "/assets/institutes/www-jcboseust-ac.webp",
+    "source": "https://www.jcboseust.ac.in/assets/slider/Picture4.jpg",
+    "id": "campus-jcboseust"
+  },
+  {
+    "name": "Jawaharlal Nehru University",
+    "city": "New Delhi",
+    "group": "University",
+    "url": "https://www.jnu.ac.in/",
+    "image": "/assets/institutes/www-jnu-ac.webp",
+    "source": "https://www.jnu.ac.in/sites/default/files/inline-images/campuse.jpg",
+    "id": "campus-jnu"
+  },
+  {
+    "name": "National Law School of India University",
+    "city": "Bengaluru",
+    "group": "Law",
+    "url": "https://www.nls.ac.in/",
+    "academicUrl": "https://www.nls.ac.in/programmes/",
+    "image": "/assets/institutes/www-nls-ac.webp",
+    "source": "https://www.nls.ac.in/wp-content/uploads/2022/12/DSC_0001-1536x1017-1-1024x678.jpg",
+    "id": "campus-nls"
+  },
+  {
+    "name": "National Law University, Jodhpur",
+    "city": "Jodhpur",
+    "group": "Law",
+    "url": "https://www.nlujodhpur.ac.in/",
+    "image": "/assets/institutes/www-nlujodhpur-ac.webp",
+    "source": "https://nlujodhpur.ac.in/public/front/slider/nlu_slider_1796965873.png",
+    "id": "campus-nlujodhpur"
+  },
+  {
+    "name": "Birla Institute of Technology and Science, Pilani",
+    "city": "Pilani",
+    "group": "University",
+    "url": "https://www.bits-pilani.ac.in/",
+    "image": "/assets/institutes/www-bits-pilani-ac.webp",
+    "source": "https://www.bits-pilani.ac.in/wp-content/uploads/hostel-25.jpg",
+    "id": "campus-bits-pilani"
+  }
+]

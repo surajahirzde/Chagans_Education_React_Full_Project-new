@@ -1,3 +1,5 @@
+import { institutes, InstituteGrid } from "../components/Institutes.jsx";
+import ProfileEditor from "../components/ProfileEditor.jsx";
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useData } from "../utils/context.jsx";
@@ -110,13 +112,12 @@ function NavPortal({ admin, tab, children }) {
   );
 }
 export function Portal({ route }) {
-  const { catalog: c, user, setUser, setSaved } = useData(),
+  const { catalog: c, user, setUser, setSaved, saved } = useData(),
     nav = useNavigate(),
     f = useForm(),
     s = useLoad("/api/portal", Boolean(user)),
     d = s.data,
-    t = route.tab,
-    [avatar, setAvatar] = useState(undefined);
+    t = route.tab;
   if (!user) return <AccountGate />;
   return (
     <>
@@ -137,15 +138,14 @@ export function Portal({ route }) {
               <>
                 <div className="stats-grid panel">
                   {[
-                    [d.applications.length, "Applications"],
-                    [d.saved.length, "Saved colleges"],
-                    [d.inquiries.length, "Enquiries"],
-                    [d.learning.length, "Learning pathways"],
-                  ].map(([n, l]) => (
-                    <div key={l}>
-                      <strong>{n}</strong>
-                      <span>{l}</span>
-                    </div>
+                    [d.applications.length, "Applications", "my-college"],
+                    [saved.length, "Saved colleges", "popular-college"],
+                    [d.inquiries.length, "Enquiries", "enquiry"],
+                    [d.learning.length, "Learning pathways", "learning"],
+                  ].map(([n, label, tab]) => (
+                    <div key={tab}><Link to={"/user-dashboard/" + tab}>
+                      <strong>{n}</strong><span>{label} &rarr;</span>
+                    </Link></div>
                   ))}
                 </div>
                 <div className="panel">
@@ -207,68 +207,7 @@ export function Portal({ route }) {
                 <Btn to="/contact">New enquiry</Btn>
               </div>
             )}
-            {t === "update" && (
-              <form
-                className="panel form-panel"
-                onSubmit={async (e) => {
-                  e.preventDefault();
-                  let b = fields(e.target);
-                  delete b.avatarFile;
-                  if (avatar !== undefined) b.avatar = avatar;
-                  const r = await f.submit("/api/profile", b);
-                  if (r) {
-                    setUser(r.user);
-                    s.refresh();
-                  }
-                }}
-              >
-                <h2>Edit profile</h2>
-                <div className="avatar-preview">
-                  {avatar || user.avatar ? (
-                    <img src={avatar || user.avatar} alt="Profile avatar" />
-                  ) : (
-                    user.name[0]
-                  )}
-                </div>
-                <label>
-                  Profile photo (PNG, JPG, WEBP; max 240 KB)
-                  <input
-                    name="avatarFile"
-                    type="file"
-                    accept="image/png,image/jpeg,image/webp"
-                    onChange={(e) => {
-                      let file = e.target.files[0];
-                      if (!file) return;
-                      if (file.size > 240000) {
-                        f.setMessage("Choose an image smaller than 240 KB.");
-                        return;
-                      }
-                      const reader = new FileReader();
-                      reader.onload = () => setAvatar(reader.result);
-                      reader.readAsDataURL(file);
-                    }}
-                  />
-                </label>
-                <label>
-                  Name
-                  <input name="name" required defaultValue={user.name} />
-                </label>
-                <label>
-                  Email
-                  <input readOnly value={user.email} />
-                </label>
-                <label>
-                  Phone
-                  <input name="phone" defaultValue={user.phone || ""} />
-                </label>
-                <label>
-                  City
-                  <input name="city" defaultValue={user.city || ""} />
-                </label>
-                <Btn disabled={f.busy}>Save changes</Btn>
-                <FormMessage state={f} />
-              </form>
-            )}
+            {t === "update" && <ProfileEditor key={user.id} />}
             {t === "change-password" && (
               <form
                 className="panel form-panel"
@@ -289,7 +228,7 @@ export function Portal({ route }) {
                   <input
                     name="password"
                     type="password"
-                    minLength="10"
+                    minLength="6" maxLength="128"
                     required
                   />
                 </label>
@@ -298,7 +237,7 @@ export function Portal({ route }) {
                   <input
                     name="confirm"
                     type="password"
-                    minLength="10"
+                    minLength="6" maxLength="128"
                     required
                   />
                 </label>
@@ -309,13 +248,13 @@ export function Portal({ route }) {
             {t === "popular-college" && (
               <>
                 <h2>Saved colleges</h2>
-                <CollegeGrid
-                  rows={c.colleges.filter((x) => d.saved.includes(x.id))}
-                />
-                <h2>Popular colleges</h2>
-                <CollegeGrid
-                  rows={c.colleges.filter((x) => x.featured).slice(0, 3)}
-                />
+                {saved.length === 0 && <p>Save an institution from the directory to return to it here.</p>}
+                <InstituteGrid rows={institutes.filter(x => saved.includes(x.id))} />
+                {c.colleges.some(x => saved.includes(x.id)) && <>
+                  <h3>Saved demo profiles</h3>
+                  <CollegeGrid rows={c.colleges.filter(x => saved.includes(x.id))} />
+                </>}
+                <div className="campus-tools"><Btn to="/compare">Compare colleges</Btn><Btn variant="secondary" to="/colleges">Browse directory</Btn></div>
               </>
             )}
             {t === "news-letter" && (
@@ -371,7 +310,12 @@ export function Portal({ route }) {
                         </Link>
                       ),
                     ],
-                    ["Completed lessons", (r) => r.completed.length],
+                    ["Progress", (r) => {
+                      const course = c.learning.find(x => x.id === r.course);
+                      if (!course) return r.completed.length;
+                      const next = course.lessons.findIndex((_, i) => !r.completed.includes(i));
+                      return next === -1 ? "Completed" : <Link className="text-link" to={"/learning/" + r.course + "/lesson/" + next}>Resume lesson {next + 1} &rarr;</Link>;
+                    }],
                   ]}
                 />
                 <Btn to="/free-courses">Explore learning</Btn>

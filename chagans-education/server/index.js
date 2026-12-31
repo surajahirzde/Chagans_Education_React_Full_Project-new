@@ -1,7 +1,7 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { init, read, current, safeUser } from "./lib/store.js";
 import { getCatalog } from "./lib/catalog.js";
 import { api, json } from "./routes/api.js";
@@ -13,7 +13,7 @@ const port = Number(process.env.PORT || 3000),
 init();
 const ssr =
   !process.env.API_ONLY && fs.existsSync(ssrFile)
-    ? await import(ssrFile)
+    ? await import(pathToFileURL(ssrFile).href)
     : null;
 const template = ssr
   ? fs.readFileSync(path.join(dist, "index.html"), "utf8")

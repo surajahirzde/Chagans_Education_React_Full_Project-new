@@ -1,3 +1,4 @@
+import institutes from "../institutes.json";
 // Central, data-driven route map. Add records in server/data/catalog.json.
 export const brand = "Chagan's Education";
 export const slug = (x) =>
@@ -94,12 +95,12 @@ export const staticPages = {
   "/colleges": [
     "listing",
     "Find colleges",
-    "Filter colleges by location, course, fees and study mode.",
+    "Find official institute websites by name, group or location.",
   ],
   "/cities": [
     "cities",
     "Explore cities",
-    "Find sample institutions across India.",
+    "Explore institutions across India.",
   ],
   "/course": [
     "courses",
@@ -199,7 +200,7 @@ export const staticPages = {
   "/compare": [
     "compare",
     "Compare colleges",
-    "Compare up to three sample colleges.",
+    "Compare up to three institutions by location, academic resources and estimated costs.",
   ],
   "/contact": [
     "contact",
@@ -299,6 +300,14 @@ export function resolveRoute(path, data) {
     status: 200,
     ...extra,
   });
+  if (a === "institute" && parts.length === 2) {
+    const institute = institutes.find(x => x.id === b);
+    if (institute) return make("institute", institute.name, "Explore " + institute.name + ", official resources and campus location.", { institute });
+  }
+  if (a === "destination" && parts.length === 2) {
+    const city = institutes.find(x => slug(x.city) === b)?.city;
+    if (city) return make("destination", "Study in " + city, "Compare institutions and plan a campus visit in " + city + ".", { city });
+  }
   if (staticPages[p]) {
     let [kind, title, description] = staticPages[p];
     return make(
@@ -332,14 +341,14 @@ export function resolveRoute(path, data) {
     if (course)
       return make(
         "listing",
-        "Colleges offering " + course.name,
+        "Explore institutions for " + course.name,
         course.description,
         { preset: { course: course.id } },
       );
     if (category)
       return make(
         "listing",
-        "Top " + category.name + " colleges",
+        category.name + " institutions",
         category.description,
         { preset: { category: category.id } },
       );
@@ -506,6 +515,7 @@ export function allPublicPaths(data) {
             !["admin", "portal", "login", "register", "forgot"].includes(type),
         )
         .map(([p]) => p),
+      ...institutes.flatMap(x => ["/institute/" + x.id, "/destination/" + slug(x.city)]),
       ...data.cities.map((x) => "/college-search-by-location/" + x.id),
       ...data.categories.flatMap((x) => [
         "/course/" + x.id,

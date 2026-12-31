@@ -1,3 +1,4 @@
+import { Campus, Destination } from "./components/Institutes.jsx";
 import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Layout from "./components/Layout.jsx";
@@ -26,6 +27,8 @@ import { Apply, Lookup, Auth, Advisor } from "./pages/Admissions.jsx";
 import { Portal, Admin } from "./pages/Portal.jsx";
 const mapping = {
   home: Home,
+  institute: Campus,
+  destination: Destination,
   directory: Directory,
   cities: Cities,
   listing: Listing,

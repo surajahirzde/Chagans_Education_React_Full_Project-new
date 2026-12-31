@@ -1,3 +1,4 @@
+import { destinations } from "./Institutes.jsx";
 import React, { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useData } from "../utils/context.jsx";
@@ -44,6 +45,7 @@ export function Header() {
       </div>
       <div className="wrap nav">
         <Brand />
+        {user && <Link className="mobile-account account-name" to={user.role === "admin" ? "/admin" : "/user-dashboard/dashboard"}>{user.name}</Link>}
         <button
           className="mobile-toggle"
           aria-expanded={open}
@@ -131,7 +133,8 @@ export function Header() {
                 user.role === "admin" ? "/admin" : "/user-dashboard/dashboard"
               }
             >
-              Dashboard
+              {user.avatar && <img className="nav-photo" src={user.avatar} alt="" />}
+              <span className="account-name" title={user.name}>{user.name}</span>
             </Link>
           ) : (
             <Link className="text-link" to="/login">
@@ -139,7 +142,7 @@ export function Header() {
             </Link>
           )}
           <Link className="btn small" to="/common-application-form">
-            Apply now <span>→</span>
+            Practice form <span>→</span>
           </Link>
         </div>
       </div>
@@ -188,8 +191,7 @@ export function Footer() {
               confidence.
             </p>
             <p className="sample-note">
-              Fictional demo catalog. No real college applications, messages or
-              payments.
+              Visit institute websites to apply. Practice forms and payments stay in this demo.
             </p>
           </div>
           <div>
@@ -242,7 +244,7 @@ export function Footer() {
           </div>
           <div>
             <h3>Get student updates</h3>
-            <p>Save a newsletter preference in this demo.</p>
+            <p>Manage your newsletter preference. No emails are sent.</p>
             <form className="newsletter" onSubmit={form}>
               <input
                 type="email"
@@ -260,19 +262,15 @@ export function Footer() {
                 </p>
               )}
             </form>
-            <p>
-              hello@chagans-education.example
-              <br />
-              +91 00000 00000 (dummy)
-            </p>
+            <p><Link to="/help">Help centre</Link> &middot; <Link to="/report">Report a problem</Link></p>
           </div>
         </div>
         <div className="wrap footer-popular">
           <div>
             <h3>Popular programmes</h3>
             <div className="footer-tags">
-              {catalog.courses.map((c) => (
-                <Link key={c.id} to={"/college/" + c.id}>
+              {catalog.courses.slice(0, 12).map((c) => (
+                <Link key={c.id} to={"/courses/" + c.id}>
                   {c.name}
                 </Link>
               ))}
@@ -281,8 +279,8 @@ export function Footer() {
           <div>
             <h3>Explore locations</h3>
             <div className="footer-tags">
-              {catalog.cities.map((c) => (
-                <Link key={c.id} to={"/college-search-by-location/" + c.id}>
+              {destinations.slice(0, 10).map((c) => (
+                <Link key={c.id} to={"/destination/" + c.id}>
                   {c.name}
                 </Link>
               ))}

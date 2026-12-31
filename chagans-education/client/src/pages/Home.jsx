@@ -1,10 +1,10 @@
+import { InstituteGrid, institutes, destinations } from "../components/Institutes.jsx";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useData } from "../utils/context.jsx";
 import {
   Btn,
   SectionTitle,
-  CollegeGrid,
   CategoryCard,
   ArticleCard,
 } from "../components/UI.jsx";
@@ -40,10 +40,10 @@ export default function Home() {
               <label className="search-input">
                 <span>⌕</span>
                 <input
-                  aria-label="Search colleges and courses"
+                  aria-label="Search institutions"
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
-                  placeholder="College, course or keyword"
+                  placeholder="College, course or city"
                 />
               </label>
               <select
@@ -52,7 +52,7 @@ export default function Home() {
                 onChange={(e) => setCity(e.target.value)}
               >
                 <option value="">All cities</option>
-                {c.cities.map((x) => (
+                {destinations.map((x) => (
                   <option value={x.id} key={x.id}>
                     {x.name}
                   </option>
@@ -92,9 +92,9 @@ export default function Home() {
       </section>
       <div className="wrap home-stats">
         {[
-          [c.colleges.length, "Sample colleges"],
+          [institutes.length, "Institutions"],
           [c.courses.length, "Degree programmes"],
-          [c.cities.length, "Cities to explore"],
+          [destinations.length, "Locations"],
           [c.categories.length, "Study areas"],
         ].map(([n, t]) => (
           <div key={t}>
@@ -125,16 +125,14 @@ export default function Home() {
           <SectionTitle
             tag="Find your fit"
             title="Explore featured institutions"
-            description="Illustrative college profiles to help you discover the tools."
+            description="Explore campuses and visit each institution?s official website."
             action={
               <Btn to="/colleges" variant="secondary">
                 View all colleges →
               </Btn>
             }
           />
-          <CollegeGrid
-            rows={c.colleges.filter((x) => x.featured).slice(0, 6)}
-          />
+          <InstituteGrid />
         </div>
       </section>
       <section className="section wrap">
@@ -148,17 +146,16 @@ export default function Home() {
           }
         />
         <div className="city-grid">
-          {c.cities.slice(0, 12).map((x, i) => (
+          {destinations.slice(0, 12).map((x, i) => (
             <Link
               className="city-card"
               key={x.id}
-              to={"/college-search-by-location/" + x.id}
+              to={"/destination/" + x.id}
             >
-              <span className={"city-icon tint-" + (i % 5)}>⌖</span>
+              <img className="city-photo" loading="lazy" src={x.photo} alt="" />
               <h3>{x.name}</h3>
               <p>
-                {c.colleges.filter((y) => y.city === x.name).length} sample
-                colleges
+                {x.count} {x.count === 1 ? "institution" : "institutions"}
               </p>
               <span className="text-link">Explore →</span>
             </Link>
@@ -170,8 +167,7 @@ export default function Home() {
           <span className="eyebrow">A smarter start</span>
           <h2>Not sure where to begin?</h2>
           <p>
-            Tell us what you want to study, your preferences and budget. Our
-            guided advisor will show matching options.
+            Choose a subject, degree level and location. Get a list of guides and campuses to research together.
           </p>
           <Btn to="/ai">Try the smart advisor →</Btn>
         </div>
@@ -197,7 +193,7 @@ export default function Home() {
             [
               "/compare",
               "Compare with confidence",
-              "See programmes, fees and study modes together.",
+              "Compare campus locations, official links and your estimated costs.",
               "⇄",
             ],
             [

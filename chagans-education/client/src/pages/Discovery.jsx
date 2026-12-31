@@ -1,3 +1,5 @@
+import { Checklist, StudyLinks, examGuides } from "../components/StudyTools.jsx";
+import { InstituteGrid, OfficialListing, CampusCompare, destinations } from "../components/Institutes.jsx";
 import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useData } from "../utils/context.jsx";
@@ -20,7 +22,7 @@ export function Directory() {
     <>
       <Intro
         title="Explore colleges"
-        description="Find your ideal institution by programme, city or subject. All data is fictional."
+        description="Explore Indian institutions by location and field of study."
       >
         <Btn to="/colleges">Browse all colleges →</Btn>
         <Btn to="/compare" variant="secondary">
@@ -30,14 +32,14 @@ export function Directory() {
       <section className="wrap section">
         <SectionTitle title="Explore by subject" />
         <div className="category-grid">
-          {c.categories.map((x, i) => (
+          {c.categories.map((x) => (
             <Link className="category-card" to={"/college/" + x.id} key={x.id}>
-              <span className={"category-icon tint-" + (i % 5)}>⌘</span>
+              <img src={"/assets/subjects/" + x.id + ".jpg"} width="108" height="108" loading="lazy" alt="" />
               <div>
                 <h3>{x.name}</h3>
-                <p>Find colleges</p>
+                <p>Find colleges <span aria-hidden="true">→</span></p>
               </div>
-              <span>↗</span>
+
             </Link>
           ))}
         </div>
@@ -57,7 +59,7 @@ export function Directory() {
       <Cities inline />
       <section className="wrap section">
         <SectionTitle title="Featured colleges" />
-        <CollegeGrid rows={c.colleges.filter((x) => x.featured)} />
+        <InstituteGrid />
       </section>
     </>
   );
@@ -69,23 +71,22 @@ export function Cities({ inline = false }) {
       {!inline && (
         <Intro
           title="Explore colleges by location"
-          description="Browse all study destinations in the demo catalogue."
+          description="Browse locations in the institution directory."
         />
       )}
       <section className="section wrap">
         <SectionTitle title="Cities across India" />
         <div className="city-grid">
-          {c.cities.map((x, i) => (
+          {destinations.map((x, i) => (
             <Link
               key={x.id}
               className="city-card"
-              to={"/college-search-by-location/" + x.id}
+              to={"/destination/" + x.id}
             >
-              <span className={"city-icon tint-" + (i % 5)}>⌖</span>
+              <img className="city-photo" loading="lazy" src={x.photo} alt="" />
               <h3>{x.name}</h3>
               <p>
-                {x.state} · {c.colleges.filter((y) => y.city === x.name).length}{" "}
-                colleges
+                {x.count} {x.count === 1 ? "institution" : "institutions"}
               </p>
               <span className="text-link">Explore →</span>
             </Link>
@@ -108,6 +109,10 @@ const filters = [
   ["sort", "Sort by"],
 ];
 export function Listing({ route }) {
+  const [params] = useSearchParams();
+  return params.get("demo") === "1" ? <DemoListing route={route} /> : <OfficialListing route={route} />;
+}
+function DemoListing({ route }) {
   const { catalog: c, compared } = useData();
   const [params, setParams] = useSearchParams(),
     [limit, setLimit] = useState(12);
@@ -208,8 +213,8 @@ export function Listing({ route }) {
   return (
     <>
       <Intro
-        title={route.title}
-        description={route.description}
+        title="Demo colleges"
+        description="These fictional profiles are for testing filters and comparisons."
         crumbs={[["Colleges", "/college"], [route.title]]}
       >
         {route.city && (
@@ -217,7 +222,7 @@ export function Listing({ route }) {
             Change location
           </Btn>
         )}
-        <Btn to="/compare" variant="secondary">
+        <Btn to="/compare?demo=1" variant="secondary">
           Compare ({compared.length})
         </Btn>
       </Intro>
@@ -228,7 +233,7 @@ export function Listing({ route }) {
             <button
               className="text-link"
               onClick={() => {
-                setParams({});
+                setParams({ demo: "1" });
                 setLimit(12);
               }}
             >
@@ -282,7 +287,7 @@ export function Listing({ route }) {
           {compared.length > 0 && (
             <div className="compare-bar">
               <span>{compared.length} selected for comparison</span>
-              <Btn to="/compare">Compare now →</Btn>
+              <Btn to="/compare?demo=1">Compare now →</Btn>
             </div>
           )}
         </div>
@@ -303,6 +308,7 @@ const tabs = [
 export function CollegeProfile({ route }) {
   const { catalog, user, saved, save, compared, compare } = useData(),
     c = route.college,
+    photos = c.verifiedCampusPhotos || [],
     t = route.tab,
     base = "/college-info/" + c.id,
     [reviews, setReviews] = useState([]),
@@ -415,11 +421,7 @@ export function CollegeProfile({ route }) {
                     <span key={x}>✓ {x}</span>
                   ))}
                 </div>
-                <img
-                  className="detail-image"
-                  src="/assets/campus.webp"
-                  alt="Illustrative campus photograph"
-                />
+                {photos.length > 0 && <img className="detail-image" src={photos[0]} alt={c.name + " campus"} />}
               </div>
             </>
           )}
@@ -485,14 +487,11 @@ export function CollegeProfile({ route }) {
           {t === "gallery" && (
             <div className="panel">
               <h2>Campus gallery</h2>
-              <p>
-                Generated illustrative images, not photographs of this fictional
-                institution.
-              </p>
+              {!photos.length && <p>No verified campus photos are available for this profile.</p>}
               <div className="gallery-grid">
-                {c.gallery.map((x, i) => (
+                {photos.map((x, i) => (
                   <a key={x} href={x} target="_blank" rel="noreferrer">
-                    <img src={x} alt={"Illustrative campus image " + (i + 1)} />
+                    <img src={x} alt={c.name + " campus " + (i + 1)} />
                   </a>
                 ))}
               </div>
@@ -602,11 +601,7 @@ export function CollegeProfile({ route }) {
             <div className="panel">
               <h2>{c.name} — sample brochure</h2>
               <p>{c.description}</p>
-              <img
-                className="detail-image"
-                src="/assets/campus.webp"
-                alt="Campus illustration"
-              />
+              {photos.length > 0 && <img className="detail-image" src={photos[0]} alt={c.name + " campus"} />}
               <p>
                 {c.city}, {c.state} · {c.mode}
               </p>
@@ -650,7 +645,7 @@ export function CollegeProfile({ route }) {
                 ? "✓ Remove from compare"
                 : "⇄ Add to compare"}
             </Btn>
-            <Link className="text-link" to="/compare">
+            <Link className="text-link" to="/compare?demo=1">
               Open comparison →
             </Link>
             <p className="sample-note">
@@ -685,8 +680,8 @@ export function Courses({ route }) {
           <>
             <SectionTitle title="Subject areas" />
             <div className="category-grid">
-              {c.categories.map((x, i) => (
-                <CategoryCard category={x} index={i} key={x.id} />
+              {c.categories.map((x) => (
+                <CategoryCard category={x} key={x.id} />
               ))}
             </div>
           </>
@@ -725,6 +720,7 @@ export function CourseDetail({ route }) {
       <section className="wrap section detail-layout">
         <div className="detail-main">
           <div className="panel">
+            <img className="guide-cover" alt="" src={"/assets/degrees/" + p.id + ".jpg"} />
             <h2>Programme overview</h2>
             <div className="stats-grid">
               <div>
@@ -757,7 +753,7 @@ export function CourseDetail({ route }) {
                 ],
                 [
                   "How can I find colleges?",
-                  "Use the Find colleges link and narrow the results by city, mode or fee.",
+                  "Use Find colleges to explore institutions and check their official websites.",
                 ],
               ]}
             />
@@ -765,6 +761,7 @@ export function CourseDetail({ route }) {
         </div>
         <aside className="panel">
           <h2>Explore options</h2>
+          <StudyLinks course={p} />
           <Btn to={"/college/" + p.id}>Find colleges</Btn>
           <p>
             <Link to={"/course/" + p.category}>
@@ -774,17 +771,16 @@ export function CourseDetail({ route }) {
         </aside>
       </section>
       <section className="wrap section">
-        <SectionTitle title={"Sample colleges offering " + p.name} />
-        <CollegeGrid
-          rows={c.colleges
-            .filter((x) => x.courses.some((y) => y.id === p.id))
-            .slice(0, 6)}
-        />
+        <SectionTitle title={"Explore institutions for " + p.name} description="Confirm programme availability on each official website." action={<Btn to={"/college/" + p.id}>Browse institutions</Btn>} />
       </section>
     </>
   );
 }
 export function Compare() {
+  const [params] = useSearchParams();
+  return params.get("demo") === "1" ? <DemoCompare /> : <CampusCompare />;
+}
+function DemoCompare() {
   const { catalog: c, compared, setComparison } = useData(),
     rows = compared
       .map((id) => c.colleges.find((x) => x.id === id))
@@ -888,32 +884,30 @@ export function Compare() {
 }
 export function Exams({ route }) {
   const { catalog: c } = useData(),
-    e = route.exam;
+    e = route.exam,
+    guide = examGuides[e?.id];
   return (
     <>
-      <Intro title={route.title} description={route.description} />
+      <Intro title={route.title} description={guide?.[1] || route.description} crumbs={e ? [["Exams", "/exam"], [e.name]] : undefined} />
       <section className="wrap section">
         {e ? (
           <div className="detail-layout">
             <div className="panel">
-              <h2>Exam overview</h2>
-              <p>{e.description}</p>
+              <img className="guide-cover" alt="" src={"/assets/guides/" + e.id + ".jpg"} />
+              <h2>Plan for {e.name}</h2>
               <h3>Eligibility</h3>
               <p>{e.eligibility}</p>
               <h3>Exam pattern</h3>
               <p>{e.pattern}</p>
               <h3>Preparation checklist</h3>
-              <ul>
-                {e.preparation.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-              <a className="btn" href={e.site} target="_blank" rel="noreferrer">
+              <Checklist id={e.id} items={e.preparation} />
+              <a className="btn" href={guide?.[2] || e.site} target="_blank" rel="noreferrer">
                 Official exam website ↗
               </a>
             </div>
             <aside className="panel">
               <h2>Next steps</h2>
+              <StudyLinks exam={e} />
               <Btn to="/exam" variant="secondary">
                 Browse other exams
               </Btn>
@@ -921,13 +915,16 @@ export function Exams({ route }) {
             </aside>
           </div>
         ) : (
-          <div className="course-grid">
+          <div className="guide-grid exams">
             {c.exams.map((x) => (
-              <article className="panel" key={x.id}>
-                <span className="eyebrow">{x.stream}</span>
+              <article className="guide-card" key={x.id}>
+                <div className="guide-photo">
+                  <img src={"/assets/guides/" + x.id + ".jpg"} width="960" height="540" loading="lazy" alt="" />
+                  <span>{x.stream}</span>
+                </div>
                 <h3>{x.name}</h3>
                 <p>{x.description}</p>
-                <Btn to={"/exam/" + x.id} variant="secondary">
+                <Btn to={"/exam/" + x.id}>
                   Exam guide →
                 </Btn>
               </article>

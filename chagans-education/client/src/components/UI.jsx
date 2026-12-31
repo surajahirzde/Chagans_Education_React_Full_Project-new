@@ -67,6 +67,7 @@ export function Empty({
   );
 }
 export function CollegeCard({ college: c }) {
+  const photo = c.verifiedCampusPhotos?.[0];
   const { catalog, user, saved, save, compared, compare, notify } = useData();
   const navigate = useNavigate();
   const fee = Math.min(...c.courses.map((x) => x.fee));
@@ -75,13 +76,14 @@ export function CollegeCard({ college: c }) {
   return (
     <article className="college-card">
       <div className="college-banner" style={{ "--college-color": c.color }}>
-        <div className="college-symbol">
-          {c.name
-            .split(" ")
-            .slice(0, 2)
-            .map((x) => x[0])
-            .join("")}
-        </div>
+        {photo ? (
+          <img src={photo} width="840" height="420" loading="lazy" alt={c.name + " campus"} />
+        ) : (
+          <div className="campus-placeholder">
+            <strong aria-hidden="true">{c.name.split(" ").slice(0, 2).map(word => word[0]).join("")}</strong>
+            <span>Campus photo unavailable</span>
+          </div>
+        )}
         <span className="college-type">
           {c.type === "government" ? "Government" : "Private"} · {c.mode}
         </span>
@@ -162,55 +164,33 @@ export function CollegeGrid({ rows }) {
     <Empty />
   );
 }
-export const categoryIcons = [
-  "✚",
-  "⚙",
-  "▤",
-  "⌘",
-  "§",
-  "↗",
-  "✧",
-  "✳",
-  "▧",
-  "⌂",
-  "⚗",
-  "❋",
-  "♨",
-  "◉",
-  "✎",
-  "✚",
-  "✈",
-  "♻",
-  "▣",
-  "◈",
-  "✚",
-  "⌖",
-  "◉",
-  "+",
-];
-export function CategoryCard({ category: c, index = 0 }) {
+export function CategoryCard({ category: c }) {
   const { catalog } = useData();
+  const count = catalog.courses.filter((x) => x.category === c.id).length;
   return (
-    <Link className="category-card" to={"/course/" + c.id}>
-      <span className={"category-icon tint-" + (index % 5)}>
-        {categoryIcons[index % categoryIcons.length]}
-      </span>
+    <Link className="subject-card" to={"/course/" + c.id}>
+      <img src={"/assets/subjects/" + c.id + ".jpg"} alt="" loading="lazy" width="720" height="480" />
       <div>
         <h3>{c.name}</h3>
-        <p>
-          {catalog.courses.filter((x) => x.category === c.id).length} programmes
-        </p>
+        <p>{count} {count === 1 ? "programme" : "programmes"}</p>
       </div>
-      <span className="arrow">↗</span>
+      <span aria-hidden="true">↗</span>
     </Link>
   );
 }
 export function CourseCard({ course: c }) {
+  const photo = "/assets/degrees/" + c.id + ".jpg";
   return (
     <article className="panel course-card">
-      <div className="chips">
-        <span>{c.level}</span>
-        <span>{c.duration} years</span>
+      <div className="degree-cover">
+        <img src={photo} loading="lazy" alt="" onError={(event) => {
+            const image = event.currentTarget;
+            if (image.getAttribute("src") === photo) image.src = "/assets/subjects/" + c.category + ".jpg";
+          }} />
+        <div className="chips">
+          <span>{c.level}</span>
+          <span>{c.duration} {Number(c.duration) === 1 ? "year" : "years"}</span>
+        </div>
       </div>
       <h3>{c.name}</h3>
       <p className="muted">{c.stream}</p>

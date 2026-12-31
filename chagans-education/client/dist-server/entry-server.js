@@ -1,379 +1,9 @@
 import { jsxs, jsx, Fragment } from "react/jsx-runtime";
-import React, { createContext, useState, useEffect, useCallback, useContext } from "react";
+import React, { createContext, useState, useEffect, useCallback, useContext, useRef } from "react";
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router";
-import { useLocation, Link, useNavigate, useSearchParams } from "react-router-dom";
-async function request(path, body) {
-  const options = body === void 0 ? {} : {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body)
-  };
-  const res = await fetch(path, { ...options, credentials: "same-origin" });
-  let data;
-  try {
-    data = await res.json();
-  } catch {
-    throw Error("Unexpected server response. Please retry.");
-  }
-  if (!res.ok || !data.ok)
-    throw Object.assign(Error(data.message || "Something went wrong."), {
-      status: res.status
-    });
-  return data;
-}
-const money = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
-const date = (x) => x ? new Date(x).toISOString().slice(0, 10) : "—";
-const fields = (form) => Object.fromEntries(new FormData(form));
-const C = createContext();
-function DataProvider({ initial, children }) {
-  const [catalog, setCatalog] = useState(initial?.catalog || null), [user, setUser] = useState(initial?.user || null), [saved, setSaved] = useState(initial?.saved || []), [compared, setCompared] = useState([]), [toast, setToast] = useState("");
-  useEffect(() => {
-    if (!catalog)
-      request("/api/catalog").then((r) => setCatalog(r.catalog)).catch(() => setToast("Unable to load catalogue."));
-    request("/api/me").then((r) => {
-      setUser(r.user);
-      setSaved(r.saved || []);
-    }).catch(() => {
-    });
-    try {
-      setCompared(
-        JSON.parse(localStorage.getItem("chagans-compare") || "[]").slice(0, 3)
-      );
-    } catch {
-    }
-  }, []);
-  const notify = useCallback((text) => {
-    setToast(text);
-  }, []);
-  useEffect(() => {
-    if (!toast) return;
-    const k = setTimeout(() => setToast(""), 4e3);
-    return () => clearTimeout(k);
-  }, [toast]);
-  function compare(id) {
-    setCompared((old) => {
-      let next = old.includes(id) ? old.filter((x) => x !== id) : old.length >= 3 ? old : [...old, id];
-      try {
-        localStorage.setItem("chagans-compare", JSON.stringify(next));
-      } catch {
-      }
-      return next;
-    });
-  }
-  function setComparison(ids) {
-    setCompared(ids);
-    try {
-      localStorage.setItem("chagans-compare", JSON.stringify(ids));
-    } catch {
-    }
-  }
-  async function save(id) {
-    try {
-      const r = await request("/api/save", { college: id });
-      setSaved(
-        (old) => r.saved ? [.../* @__PURE__ */ new Set([...old, id])] : old.filter((x) => x !== id)
-      );
-      notify(r.message);
-    } catch (e) {
-      notify(e.message);
-      throw e;
-    }
-  }
-  async function refreshCatalog() {
-    const r = await request("/api/catalog");
-    setCatalog(r.catalog);
-  }
-  return /* @__PURE__ */ jsxs(
-    C.Provider,
-    {
-      value: {
-        catalog,
-        user,
-        setUser,
-        saved,
-        setSaved,
-        compared,
-        compare,
-        setComparison,
-        save,
-        notify,
-        refreshCatalog
-      },
-      children: [
-        children,
-        toast && /* @__PURE__ */ jsxs("div", { className: "toast", role: "status", children: [
-          toast,
-          /* @__PURE__ */ jsx("button", { onClick: () => setToast(""), "aria-label": "Dismiss", children: "×" })
-        ] })
-      ]
-    }
-  );
-}
-const useData = () => useContext(C);
-const Brand = () => /* @__PURE__ */ jsxs(Link, { className: "brand", to: "/", "aria-label": "Chagan's Education home", children: [
-  /* @__PURE__ */ jsxs("span", { className: "brandmark", children: [
-    "C",
-    /* @__PURE__ */ jsx("span", { children: "✦" })
-  ] }),
-  /* @__PURE__ */ jsxs("span", { className: "brandtext", children: [
-    "Chagan's",
-    /* @__PURE__ */ jsx("span", { children: "EDUCATION" })
-  ] })
-] });
-function Header() {
-  const { catalog, user } = useData();
-  const [open, setOpen] = useState(false), [menu, setMenu] = useState("");
-  const loc = useLocation();
-  useEffect(() => {
-    setOpen(false);
-    setMenu("");
-  }, [loc.pathname, loc.search]);
-  const nav = [
-    ["/college", "Colleges"],
-    ["/course", "Courses"],
-    ["/cities", "Explore cities"],
-    ["/exam", "Exams"],
-    ["/scholarship", "Scholarships"]
-  ];
-  return /* @__PURE__ */ jsxs("header", { className: "header", children: [
-    /* @__PURE__ */ jsx("div", { className: "topbar", children: /* @__PURE__ */ jsxs("div", { className: "wrap top-inner", children: [
-      /* @__PURE__ */ jsxs("div", { children: [
-        /* @__PURE__ */ jsx("span", { className: "small-dot" }),
-        " Education discovery & counselling"
-      ] }),
-      /* @__PURE__ */ jsxs("div", { children: [
-        /* @__PURE__ */ jsx(Link, { to: "/ai", children: "✦ Smart advisor" }),
-        /* @__PURE__ */ jsx(Link, { to: "/common-application-form", children: "Common application" }),
-        /* @__PURE__ */ jsx(Link, { to: "/contact", children: "Contact us" })
-      ] })
-    ] }) }),
-    /* @__PURE__ */ jsxs("div", { className: "wrap nav", children: [
-      /* @__PURE__ */ jsx(Brand, {}),
-      /* @__PURE__ */ jsx(
-        "button",
-        {
-          className: "mobile-toggle",
-          "aria-expanded": open,
-          "aria-label": "Toggle navigation",
-          onClick: () => setOpen(!open),
-          children: open ? "×" : "☰"
-        }
-      ),
-      /* @__PURE__ */ jsxs(
-        "nav",
-        {
-          className: "navlinks " + (open ? "open" : ""),
-          "aria-label": "Primary",
-          children: [
-            nav.map(([to, label]) => /* @__PURE__ */ jsx(
-              Link,
-              {
-                className: loc.pathname === to ? "active" : "",
-                to,
-                children: label
-              },
-              to
-            )),
-            /* @__PURE__ */ jsxs("div", { className: "menu-wrap", children: [
-              /* @__PURE__ */ jsxs(
-                "button",
-                {
-                  className: "nav-menu-button",
-                  "aria-expanded": menu === "courses",
-                  onClick: () => setMenu(menu === "courses" ? "" : "courses"),
-                  children: [
-                    "All subjects ",
-                    /* @__PURE__ */ jsx("span", { children: "⌄" })
-                  ]
-                }
-              ),
-              menu === "courses" && /* @__PURE__ */ jsxs("div", { className: "mega-menu", children: [
-                /* @__PURE__ */ jsx("h3", { children: "Explore subject areas" }),
-                /* @__PURE__ */ jsx("div", { className: "mega-grid", children: catalog.categories.map((x) => /* @__PURE__ */ jsxs(Link, { to: "/course/" + x.id, children: [
-                  x.name,
-                  /* @__PURE__ */ jsx("span", { children: "↗" })
-                ] }, x.id)) }),
-                /* @__PURE__ */ jsx(Link, { className: "text-link", to: "/course", children: "All course guides →" })
-              ] })
-            ] }),
-            /* @__PURE__ */ jsxs("div", { className: "menu-wrap", children: [
-              /* @__PURE__ */ jsx(
-                "button",
-                {
-                  className: "nav-menu-button",
-                  "aria-expanded": menu === "more",
-                  onClick: () => setMenu(menu === "more" ? "" : "more"),
-                  children: "More ⌄"
-                }
-              ),
-              menu === "more" && /* @__PURE__ */ jsx("div", { className: "more-menu", children: [
-                ["/online-courses", "Online programmes"],
-                ["/dual-degree", "Dual degree"],
-                ["/free-courses", "Free courses"],
-                ["/blogs", "Blogs"],
-                ["/videos", "Videos"],
-                ["/help", "Help centre"],
-                ["/about", "About us"],
-                ["/direct-admission", "Direct admission"],
-                ["/report", "Report an issue"],
-                ["/sitemap", "Sitemap"]
-              ].map(([to, n]) => /* @__PURE__ */ jsx(Link, { to, children: n }, to)) })
-            ] })
-          ]
-        }
-      ),
-      /* @__PURE__ */ jsxs("div", { className: "navactions " + (open ? "open" : ""), children: [
-        /* @__PURE__ */ jsx(Link, { className: "icon-link", to: "/compare", title: "Compare colleges", children: "⇄" }),
-        user ? /* @__PURE__ */ jsx(
-          Link,
-          {
-            className: "btn secondary small",
-            to: user.role === "admin" ? "/admin" : "/user-dashboard/dashboard",
-            children: "Dashboard"
-          }
-        ) : /* @__PURE__ */ jsx(Link, { className: "text-link", to: "/login", children: "Sign in" }),
-        /* @__PURE__ */ jsxs(Link, { className: "btn small", to: "/common-application-form", children: [
-          "Apply now ",
-          /* @__PURE__ */ jsx("span", { children: "→" })
-        ] })
-      ] })
-    ] })
-  ] });
-}
-function Footer() {
-  const [msg, setMsg] = useState(""), [busy, setBusy] = useState(false);
-  const { catalog } = useData();
-  async function form(e) {
-    e.preventDefault();
-    setBusy(true);
-    try {
-      const r = await request("/api/newsletter", {
-        email: new FormData(e.target).get("email")
-      });
-      setMsg(r.message);
-      e.target.reset();
-    } catch (err) {
-      setMsg(err.message);
-    } finally {
-      setBusy(false);
-    }
-  }
-  return /* @__PURE__ */ jsxs(Fragment, { children: [
-    /* @__PURE__ */ jsx("section", { className: "footer-cta", children: /* @__PURE__ */ jsxs("div", { className: "wrap", children: [
-      /* @__PURE__ */ jsxs("div", { children: [
-        /* @__PURE__ */ jsx("span", { className: "eyebrow light", children: "Make your next move" }),
-        /* @__PURE__ */ jsx("h2", { children: "Education begins with a good choice." }),
-        /* @__PURE__ */ jsx("p", { children: "Get clarity on programmes, colleges and admission steps." })
-      ] }),
-      /* @__PURE__ */ jsx(Link, { className: "btn white", to: "/ai", children: "Find my options →" })
-    ] }) }),
-    /* @__PURE__ */ jsxs("footer", { children: [
-      /* @__PURE__ */ jsxs("div", { className: "wrap footer-grid", children: [
-        /* @__PURE__ */ jsxs("div", { children: [
-          /* @__PURE__ */ jsx(Brand, {}),
-          /* @__PURE__ */ jsx("p", { children: "Explore, compare and plan your next educational step with confidence." }),
-          /* @__PURE__ */ jsx("p", { className: "sample-note", children: "Fictional demo catalog. No real college applications, messages or payments." })
-        ] }),
-        /* @__PURE__ */ jsxs("div", { children: [
-          /* @__PURE__ */ jsx("h3", { children: "Discover" }),
-          [
-            ["/college", "Top universities"],
-            ["/colleges", "All colleges"],
-            ["/course", "Course guides"],
-            ["/cities", "Explore cities"],
-            ["/exam", "Entrance exams"],
-            ["/online-courses", "Online courses"],
-            ["/free-courses", "Free learning"]
-          ].map(([to, n]) => /* @__PURE__ */ jsx(Link, { to, children: n }, to))
-        ] }),
-        /* @__PURE__ */ jsxs("div", { children: [
-          /* @__PURE__ */ jsx("h3", { children: "Admissions" }),
-          [
-            ["/common-application-form", "Common application"],
-            ["/direct-admission", "Direct admission"],
-            ["/caf-details", "Track application"],
-            ["/scholarship", "Scholarships"],
-            ["/compare", "Compare colleges"],
-            ["/ai", "Smart advisor"],
-            ["/register", "Create account"]
-          ].map(([to, n]) => /* @__PURE__ */ jsx(Link, { to, children: n }, to))
-        ] }),
-        /* @__PURE__ */ jsxs("div", { children: [
-          /* @__PURE__ */ jsx("h3", { children: "Support" }),
-          [
-            ["/about", "About us"],
-            ["/contact", "Contact us"],
-            ["/blogs", "Blog"],
-            ["/videos", "Videos"],
-            ["/help", "Help centre"],
-            ["/report", "Report a problem"],
-            ["/sitemap", "Sitemap"]
-          ].map(([to, n]) => /* @__PURE__ */ jsx(Link, { to, children: n }, to))
-        ] }),
-        /* @__PURE__ */ jsxs("div", { children: [
-          /* @__PURE__ */ jsx("h3", { children: "Get student updates" }),
-          /* @__PURE__ */ jsx("p", { children: "Save a newsletter preference in this demo." }),
-          /* @__PURE__ */ jsxs("form", { className: "newsletter", onSubmit: form, children: [
-            /* @__PURE__ */ jsx(
-              "input",
-              {
-                type: "email",
-                name: "email",
-                "aria-label": "Email for newsletter",
-                placeholder: "Email address",
-                required: true
-              }
-            ),
-            /* @__PURE__ */ jsx("button", { className: "btn", disabled: busy, children: "Join" }),
-            msg && /* @__PURE__ */ jsx("p", { className: "form-message", role: "status", children: msg })
-          ] }),
-          /* @__PURE__ */ jsxs("p", { children: [
-            "hello@chagans-education.example",
-            /* @__PURE__ */ jsx("br", {}),
-            "+91 00000 00000 (dummy)"
-          ] })
-        ] })
-      ] }),
-      /* @__PURE__ */ jsxs("div", { className: "wrap footer-popular", children: [
-        /* @__PURE__ */ jsxs("div", { children: [
-          /* @__PURE__ */ jsx("h3", { children: "Popular programmes" }),
-          /* @__PURE__ */ jsx("div", { className: "footer-tags", children: catalog.courses.map((c) => /* @__PURE__ */ jsx(Link, { to: "/college/" + c.id, children: c.name }, c.id)) })
-        ] }),
-        /* @__PURE__ */ jsxs("div", { children: [
-          /* @__PURE__ */ jsx("h3", { children: "Explore locations" }),
-          /* @__PURE__ */ jsx("div", { className: "footer-tags", children: catalog.cities.map((c) => /* @__PURE__ */ jsx(Link, { to: "/college-search-by-location/" + c.id, children: c.name }, c.id)) })
-        ] })
-      ] }),
-      /* @__PURE__ */ jsxs("div", { className: "wrap footer-bottom", children: [
-        /* @__PURE__ */ jsxs("span", { children: [
-          "© ",
-          (/* @__PURE__ */ new Date()).getFullYear(),
-          " Chagan's Education · Local demo"
-        ] }),
-        /* @__PURE__ */ jsx("div", { children: [
-          ["/privacy-policy", "Privacy"],
-          ["/terms-and-conditions", "Terms"],
-          ["/refund-policy", "Refunds"],
-          ["/copyright", "Copyright"],
-          ["/image-credits", "Image credits"]
-        ].map(([to, n]) => /* @__PURE__ */ jsx(Link, { to, children: n }, to)) })
-      ] })
-    ] }),
-    /* @__PURE__ */ jsxs(Link, { className: "floating-help", to: "/contact", children: [
-      /* @__PURE__ */ jsx("span", { children: "✦" }),
-      " Need help?"
-    ] })
-  ] });
-}
-function Layout({ children }) {
-  return /* @__PURE__ */ jsxs(Fragment, { children: [
-    /* @__PURE__ */ jsx("a", { className: "skip-link", href: "#main", children: "Skip to content" }),
-    /* @__PURE__ */ jsx(Header, {}),
-    /* @__PURE__ */ jsx("main", { id: "main", children }),
-    /* @__PURE__ */ jsx(Footer, {})
-  ] });
-}
+import { Link, useNavigate, useSearchParams, useLocation } from "react-router-dom";
+const records = /* @__PURE__ */ JSON.parse('[{"name":"Indian Institute of Technology Delhi","city":"New Delhi","group":"IIT","url":"https://home.iitd.ac.in/","image":"/assets/institutes/home-iitd-ac.webp","source":"https://home.iitd.ac.in/images/gallery/gallery-1.jpg","id":"campus-iitd"},{"name":"Indian Institute of Technology Madras","city":"Chennai","group":"IIT","url":"https://www.iitm.ac.in/","image":"/assets/institutes/www-iitm-ac.webp","source":"https://www.iitm.ac.in/sites/default/files/styles/image_m7/public/instigram/202006/9635020772_Library%20inside%20%282%29.jpeg","id":"campus-iitm"},{"name":"Indian Institute of Technology Kanpur","city":"Kanpur","group":"IIT","url":"https://www.iitk.ac.in/","academicUrl":"https://www.iitk.ac.in/academics-at-iit-kanpur","image":"/assets/institutes/www-iitk-ac.webp","source":"https://www.iitk.ac.in/data/media/landing_pages/iitk-building-overlay.jpg","id":"campus-iitk"},{"name":"Indian Institute of Technology Roorkee","city":"Roorkee","group":"IIT","url":"https://iitr.ac.in/","academicUrl":"https://iitr.ac.in/Academics/Admission.html","image":"/assets/institutes/iitr-ac.webp","source":"https://iitr.ac.in/assets/56f4da26ed956730309fa1488611ee0f13b0ac95ebb1bc9b5d210e31ff70e79c_SRECampus1.png","id":"campus-iitr"},{"name":"Indian Institute of Technology Guwahati","city":"Guwahati","group":"IIT","url":"https://www.iitg.ac.in/","image":"/assets/institutes/www-iitg-ac.webp","source":"https://www.iitg.ac.in/storage/gallery/1/1205088503.jpg","id":"campus-iitg"},{"name":"Indian Institute of Technology Hyderabad","city":"Hyderabad","group":"IIT","url":"https://www.iith.ac.in/","academicUrl":"https://www.iith.ac.in/academics/","image":"/assets/institutes/www-iith-ac.webp","source":"https://www.iith.ac.in/assets/images/campus/library.jpg","id":"campus-iith"},{"name":"Indian Institute of Technology Indore","city":"Indore","group":"IIT","url":"https://www.iiti.ac.in/","academicUrl":"https://www.iiti.ac.in/academics","image":"/assets/institutes/www-iiti-ac.webp","source":"https://iiti.ac.in/images/Podbuilding.png","id":"campus-iiti"},{"name":"Indian Institute of Technology Patna","city":"Patna","group":"IIT","url":"https://www.iitp.ac.in/","academicUrl":"https://www.iitp.ac.in/admissions","image":"/assets/institutes/www-iitp-ac.webp","source":"https://www.iitp.ac.in/images/hostel-1.jpg","id":"campus-iitp"},{"name":"Indian Institute of Technology Bhubaneswar","city":"Bhubaneswar","group":"IIT","url":"https://www.iitbbs.ac.in/","image":"/assets/institutes/www-iitbbs-ac.webp","source":"https://www.iitbbs.ac.in/wp-content/uploads/2025/03/IITBBS-Building.png","id":"campus-iitbbs"},{"name":"Indian Institute of Technology Ropar","city":"Ropar","group":"IIT","url":"https://www.iitrpr.ac.in/","image":"/assets/institutes/www-iitrpr-ac.webp","source":"https://www.iitrpr.ac.in/img/banner/home2.jpg","id":"campus-iitrpr"},{"name":"Indian Institute of Technology Jodhpur","city":"Jodhpur","group":"IIT","url":"https://iitj.ac.in/","academicUrl":"https://iitj.ac.in/m/Index/main-programs?lg=en","image":"/assets/institutes/iitj-ac.webp","source":"https://iitj.ac.in/PageImages/Department/10-2025/Indian-Institute-of-Technology-Jodhpur-638960593564614482.jpg","id":"campus-iitj"},{"name":"Indian Institute of Technology Mandi","city":"Mandi","group":"IIT","url":"https://www.iitmandi.ac.in/","image":"/assets/institutes/www-iitmandi-ac.webp","source":"https://iitmandi.ac.in/images/slider/2slider2.jpg","id":"campus-iitmandi"},{"name":"Indian Institute of Technology (BHU) Varanasi","city":"Varanasi","group":"IIT","url":"https://www.iitbhu.ac.in/","image":"/assets/institutes/31.jpg","source":"https://www.iitbhu.ac.in/sites/default/files/iitbhu/images/other/campus_01.jpg","id":"campus-iitbhu"},{"name":"Indian Institute of Technology (Indian School of Mines) Dhanbad","city":"Dhanbad","group":"IIT","url":"https://www.iitism.ac.in/","academicUrl":"https://academics.iitism.ac.in/","image":"/assets/institutes/www-iitism-ac.webp","source":"https://www.iitism.ac.in/images/memory_lane/P040_01_New_Entrance_Gate.jpg","id":"campus-iitism"},{"name":"Indian Institute of Technology Tirupati","city":"Tirupati","group":"IIT","url":"https://iittp.ac.in/","image":"/assets/institutes/iittp-ac.webp","source":"https://files.iittp.ac.in/pics/slider/MainGate.png","id":"campus-iittp"},{"name":"Indian Institute of Technology Palakkad","city":"Palakkad","group":"IIT","url":"https://iitpkd.ac.in/","image":"/assets/institutes/iitpkd-ac.webp","source":"https://iitpkd.ac.in/sites/default/files/styles/width_scale/public/2018-06/1webtopview.jpg","id":"campus-iitpkd"},{"name":"Indian Institute of Technology Bhilai","city":"Bhilai","group":"IIT","url":"https://www.iitbhilai.ac.in/","academicUrl":"https://www.iitbhilai.ac.in/index.php?pid=nav_academic","image":"/assets/institutes/www-iitbhilai-ac.webp","source":"https://www.iitbhilai.ac.in/index.php?pid=img_campus03","id":"campus-iitbhilai"},{"name":"Indian Institute of Technology Goa","city":"Goa","group":"IIT","url":"https://www.iitgoa.ac.in/","image":"/assets/institutes/34.jpg","source":"https://iitgoa.ac.in/wp-content/uploads/Academic-block.jpg","id":"campus-iitgoa"},{"name":"Indian Institute of Technology Jammu","city":"Jammu","group":"IIT","url":"https://iitjammu.ac.in/","image":"/assets/institutes/iitjammu-ac.webp","source":"https://iitjammu.ac.in/images/campus_banner.jpg","id":"campus-iitjammu"},{"name":"Indian Institute of Technology Dharwad","city":"Dharwad","group":"IIT","url":"https://www.iitdh.ac.in/","academicUrl":"https://www.iitdh.ac.in/programs","image":"/assets/institutes/www-iitdh-ac.webp","source":"https://www.iitdh.ac.in/sites/default/files/2024-09/banner-02.jpg","id":"campus-iitdh"},{"name":"Indian Institute of Management Ahmedabad","city":"Ahmedabad","group":"IIM","url":"https://www.iima.ac.in/","academicUrl":"https://www.iima.ac.in/academics","image":"/assets/institutes/www-iima-ac.webp","source":"https://www.iima.ac.in/sites/default/files/2022-10/Administrative%20Buildings_1.jpg","id":"campus-iima"},{"name":"Indian Institute of Management Calcutta","city":"Kolkata","group":"IIM","url":"https://www.iimcal.ac.in/","academicUrl":"https://www.iimcal.ac.in/admissions","image":"/assets/institutes/www-iimcal-ac.webp","source":"https://www.iimcal.ac.in/sites/default/files/infrastructure/infra_auditorium.png","id":"campus-iimcal"},{"name":"Indian Institute of Management Lucknow","city":"Lucknow","group":"IIM","url":"https://www.iiml.ac.in/","image":"/assets/institutes/www-iiml-ac.webp","source":"https://www.iiml.ac.in/themes/awesome_zymphonies_theme/images/internal-banner.jpg","id":"campus-iiml"},{"name":"Indian Institute of Management Kozhikode","city":"Kozhikode","group":"IIM","url":"https://iimk.ac.in/","academicUrl":"https://iimk.ac.in/academic-programmes","image":"/assets/institutes/iimk-ac.webp","source":"https://iimk.ac.in/images/inner-banner2.jpg","id":"campus-iimk"},{"name":"Indian Institute of Management Indore","city":"Indore","group":"IIM","url":"https://iimidr.ac.in/","image":"/assets/institutes/1.jpg","source":"https://iimidr.ac.in/wp-content/uploads/2021/01/main-building.jpg","academicUrl":"https://iimidr.ac.in/programmes/","id":"campus-iimidr"},{"name":"Indian Institute of Management Raipur","city":"Raipur","group":"IIM","url":"https://www.iimraipur.ac.in/","image":"/assets/institutes/www-iimraipur-ac.webp","source":"https://iimraipur.ac.in/wp-content/uploads/2025/09/IIMR-1.jpg","id":"campus-iimraipur"},{"name":"Indian Institute of Management Ranchi","city":"Ranchi","group":"IIM","url":"https://iimranchi.ac.in/","academicUrl":"https://iimranchi.ac.in/admissions/","image":"/assets/institutes/iimranchi-ac.webp","source":"https://iimranchi.ac.in/media/2026/01/Mind-Lab-scaled.webp","id":"campus-iimranchi"},{"name":"Indian Institute of Management Rohtak","city":"Rohtak","group":"IIM","url":"https://www.iimrohtak.ac.in/","image":"/assets/institutes/12.jpg","source":"https://www.iimrohtak.ac.in/assets/images/campus_copy.jpg","id":"campus-iimrohtak"},{"name":"Indian Institute of Management Tiruchirappalli","city":"Tiruchirappalli","group":"IIM","url":"https://www.iimtrichy.ac.in/","image":"/assets/institutes/www-iimtrichy-ac.webp","source":"https://www.iimtrichy.ac.in/themes/iimt_custom_theme/video/home-video-poster-2.webp","id":"campus-iimtrichy"},{"name":"Indian Institute of Management Udaipur","city":"Udaipur","group":"IIM","url":"https://www.iimu.ac.in/","image":"/assets/institutes/28.jpg","source":"https://www.iimu.ac.in/wp-content/uploads/2025/05/IIMU-Campus-Image-01-Medium.jpeg","academicUrl":"https://admissions.iimu.ac.in/","id":"campus-iimu"},{"name":"Indian Institute of Management Kashipur","city":"Kashipur","group":"IIM","url":"https://www.iimkashipur.ac.in/","image":"/assets/institutes/www-iimkashipur-ac.webp","source":"https://www.iimkashipur.ac.in/gallery/multipimage/1752836327.jpg","id":"campus-iimkashipur"},{"name":"Indian Institute of Management Visakhapatnam","city":"Visakhapatnam","group":"IIM","url":"https://www.iimv.ac.in/","image":"/assets/institutes/www-iimv-ac.webp","source":"https://www.iimv.ac.in/images/hostel.jpg","id":"campus-iimv"},{"name":"Indian Institute of Management Jammu","city":"Jammu","group":"IIM","url":"https://www.iimj.ac.in/","image":"/assets/institutes/www-iimj-ac.webp","source":"https://www.iimj.ac.in/themes/awesome_zymphonies_theme/images/inner-bg.jpg","id":"campus-iimj"},{"name":"Indian Institute of Management Sirmaur","city":"Sirmaur","group":"IIM","url":"https://www.iimsirmaur.ac.in/","image":"/assets/institutes/www-iimsirmaur-ac.webp","source":"https://www.iimsirmaur.ac.in/sites/default/files/page/Photo1583497661_3.jpg","id":"campus-iimsirmaur"},{"name":"Indian Institute of Management Bodh Gaya","city":"Bodh Gaya","group":"IIM","url":"https://iimbg.ac.in/","image":"/assets/institutes/iimbg-ac.webp","source":"https://iimbg.ac.in/wp-content/uploads/2026/12/iimbg-campus.jpg","id":"campus-iimbg"},{"name":"Indian Institute of Management Sambalpur","city":"Sambalpur","group":"IIM","url":"https://www.iimsambalpur.ac.in/","image":"/assets/institutes/13.jpg","source":"https://iimsambalpur.ac.in/assets/images/campus-admin.jpg","id":"campus-iimsambalpur"},{"name":"Indian Institute of Management Amritsar","city":"Amritsar","group":"IIM","url":"https://www.iimamritsar.ac.in/","image":"/assets/institutes/www-iimamritsar-ac.webp","source":"https://www.iimamritsar.ac.in/storage/files/academic-block-1_1.jpg","id":"campus-iimamritsar"},{"name":"National Institute of Technology Tiruchirappalli","city":"Tiruchirappalli","group":"NIT","url":"https://www.nitt.edu/","image":"/assets/institutes/www-nitt.webp","source":"https://www.nitt.edu/about/Admin-Block-1.JPG","id":"campus-nitt"},{"name":"National Institute of Technology Karnataka, Surathkal","city":"Surathkal","group":"NIT","url":"https://www.nitk.ac.in/","image":"/assets/institutes/www-nitk-ac.webp","source":"https://www.nitk.ac.in/design-system/campus-images/beach1.jpg","id":"campus-nitk"},{"name":"National Institute of Technology Rourkela","city":"Rourkela","group":"NIT","url":"https://www.nitrkl.ac.in/","image":"/assets/institutes/www-nitrkl-ac.webp","source":"https://www.nitrkl.ac.in/assets/images/about-banner.jpg","id":"campus-nitrkl"},{"name":"National Institute of Technology Warangal","city":"Warangal","group":"NIT","url":"https://nitw.ac.in/","image":"/assets/institutes/nitw-ac.webp","source":"https://nitw.ac.in/media/media_library/files/nitw.jpg","id":"campus-nitw"},{"name":"National Institute of Technology Calicut","city":"Kozhikode","group":"NIT","url":"https://nitc.ac.in/","image":"/assets/institutes/nitc-ac.webp","source":"https://nitc.ac.in/xc-assets/images/header/header-institution.webp","id":"campus-nitc"},{"name":"Motilal Nehru National Institute of Technology Allahabad","city":"Prayagraj","group":"NIT","url":"https://www.mnnit.ac.in/","image":"/assets/institutes/www-mnnit-ac.webp","source":"https://www.mnnit.ac.in/wp-content/uploads/2026/12/slider_3.jpeg","id":"campus-mnnit"},{"name":"Malaviya National Institute of Technology Jaipur","city":"Jaipur","group":"NIT","url":"https://www.mnit.ac.in/","academicUrl":"https://www.mnit.ac.in/students/admissions.php","image":"/assets/institutes/www-mnit-ac.webp","source":"https://www.mnit.ac.in/Images/landingPage_Slider/pratapsthal.jpeg","id":"campus-mnit"},{"name":"Maulana Azad National Institute of Technology Bhopal","city":"Bhopal","group":"NIT","url":"https://www.manit.ac.in/","academicUrl":"https://www.manit.ac.in/content/ug-program","image":"/assets/institutes/www-manit-ac.webp","source":"https://www.manit.ac.in/sites/default/files/styles/photo/public/Campus_0.png","id":"campus-manit"},{"name":"Dr B R Ambedkar National Institute of Technology Jalandhar","city":"Jalandhar","group":"NIT","url":"https://www.nitj.ac.in/","image":"/assets/institutes/www-nitj-ac.webp","source":"https://www.nitj.ac.in/public/assets/images/nitj3.jpg","id":"campus-nitj"},{"name":"National Institute of Technology Patna","city":"Patna","group":"NIT","url":"https://www.nitp.ac.in/","image":"/assets/institutes/42.jpg","source":"https://www.nitp.ac.in/MainBuilding.jpg","id":"campus-nitp"},{"name":"National Institute of Technology Silchar","city":"Silchar","group":"NIT","url":"https://www.nits.ac.in/","image":"/assets/institutes/45.jpg","source":"https://www.nits.ac.in/storage/Campuslife_image/Campuslife_686f5881716ee.jpg","id":"campus-nits"},{"name":"National Institute of Technology Raipur","city":"Raipur","group":"NIT","url":"https://www.nitrr.ac.in/","academicUrl":"https://www.nitrr.ac.in/admission.php","image":"/assets/institutes/www-nitrr-ac.webp","source":"https://www.nitrr.ac.in/img/1.jpg","id":"campus-nitrr"},{"name":"National Institute of Technology Jamshedpur","city":"Jamshedpur","group":"NIT","url":"https://www.nitjsr.ac.in/","image":"/assets/institutes/www-nitjsr-ac.webp","source":"https://www.nitjsr.ac.in/static/media/newbuilding.3a89d36aa7a3dbeb1f9f.jpg","id":"campus-nitjsr"},{"name":"National Institute of Technology Hamirpur","city":"Hamirpur","group":"NIT","url":"https://nith.ac.in/","image":"/assets/institutes/nith-ac.webp","source":"https://nith.ac.in/uploads/banners/15865089413716.jpg","id":"campus-nith"},{"name":"Sardar Vallabhbhai National Institute of Technology Surat","city":"Surat","group":"NIT","url":"https://www.svnit.ac.in/","academicUrl":"https://www.svnit.ac.in/web/admission.php","image":"/assets/institutes/www-svnit-ac.webp","source":"https://www.svnit.ac.in/web/photogallery/sports/IMG_20180310_093230.jpg","id":"campus-svnit"},{"name":"Visvesvaraya National Institute of Technology Nagpur","city":"Nagpur","group":"NIT","url":"https://vnit.ac.in/","image":"/assets/institutes/vnit-ac.webp","source":"https://vnit.ac.in/vnit.jpg","id":"campus-vnit"},{"name":"National Institute of Technology Agartala","city":"Agartala","group":"NIT","url":"https://www.nita.ac.in/","image":"/assets/institutes/38.jpg","source":"https://www.nita.ac.in/images/Life-on-Campus.jpg","id":"campus-nita"},{"name":"National Institute of Technology Delhi","city":"Delhi","group":"NIT","url":"https://www.nitdelhi.ac.in/","academicUrl":"https://www.nitdelhi.ac.in/academics/services/admissions","image":"/assets/institutes/www-nitdelhi-ac.webp","source":"https://nitdelhi.ac.in/nit_front_gate.png","id":"campus-nitdelhi"},{"name":"All India Institute of Medical Sciences, New Delhi","city":"New Delhi","group":"Medical","url":"https://www.aiims.edu/","image":"/assets/institutes/www-aiims.webp","source":"https://www.aiims.edu/images/layerslider/genius/rslide1.jpg","id":"campus-aiims"},{"name":"Banaras Hindu University","city":"Varanasi","group":"University","url":"https://www.bhu.ac.in/","image":"/assets/institutes/www-bhu-ac.webp","source":"https://www.bhu.ac.in/scripts/SitesBhu/images/test-header-image-3.jpg","id":"campus-bhu"},{"name":"International Institute of Information Technology Hyderabad","city":"Hyderabad","group":"IIIT","url":"https://www.iiit.ac.in/","image":"/assets/institutes/www-iiit-ac.webp","source":"https://www.iiit.ac.in/wp-content/uploads/2022/07/Campus-2.jpg","academicUrl":"https://www.iiit.ac.in/academic-programmes/","id":"campus-iiit"},{"name":"International Institute of Information Technology Bangalore","city":"Bengaluru","group":"IIIT","url":"https://www.iiitb.ac.in/","academicUrl":"https://www.iiitb.ac.in/programmes","image":"/assets/institutes/www-iiitb-ac.webp","source":"https://www.iiitb.ac.in/includefiles/banners/iiitb-bangalore3.jpg","id":"campus-iiitb"},{"name":"Indraprastha Institute of Information Technology Delhi","city":"New Delhi","group":"IIIT","url":"https://www.iiitd.ac.in/","academicUrl":"https://www.iiitd.ac.in/admission","image":"/assets/institutes/www-iiitd-ac.webp","source":"https://iiitd.ac.in/gallery/assets/img/Institute/institute18-1.jpg","id":"campus-iiitd"},{"name":"Indian Institute of Science","city":"Bengaluru","group":"Science","url":"https://www.iisc.ac.in/","academicUrl":"https://www.iisc.ac.in/academics/","image":"/assets/institutes/www-iisc-ac.webp","source":"https://www.iisc.ac.in/wp-content/uploads/2017/10/admissions-300x105.jpg","id":"campus-iisc"},{"name":"Indian Institute of Science Education and Research Pune","city":"Pune","group":"Science","url":"https://www.iiserpune.ac.in/","academicUrl":"https://www.iiserpune.ac.in/education","image":"/assets/institutes/www-iiserpune-ac.webp","source":"https://www.iiserpune.ac.in/storage/home-gallery-items/1123/99a9d6fc-1374-4a9d-aa5a-648eebce8689.jpg","id":"campus-iiserpune"},{"name":"Indian Institute of Science Education and Research Thiruvananthapuram","city":"Thiruvananthapuram","group":"Science","url":"https://www.iisertvm.ac.in/","academicUrl":"https://academics.iisertvm.ac.in","image":"/assets/institutes/www-iisertvm-ac.webp","source":"https://www.iisertvm.ac.in/assets/images/school-center-cards/che-card.jpg","id":"campus-iisertvm"},{"name":"J.C. Bose University of Science and Technology, YMCA","city":"Faridabad","group":"University","url":"https://www.jcboseust.ac.in/","image":"/assets/institutes/www-jcboseust-ac.webp","source":"https://www.jcboseust.ac.in/assets/slider/Picture4.jpg","id":"campus-jcboseust"},{"name":"Jawaharlal Nehru University","city":"New Delhi","group":"University","url":"https://www.jnu.ac.in/","image":"/assets/institutes/www-jnu-ac.webp","source":"https://www.jnu.ac.in/sites/default/files/inline-images/campuse.jpg","id":"campus-jnu"},{"name":"National Law School of India University","city":"Bengaluru","group":"Law","url":"https://www.nls.ac.in/","academicUrl":"https://www.nls.ac.in/programmes/","image":"/assets/institutes/www-nls-ac.webp","source":"https://www.nls.ac.in/wp-content/uploads/2022/12/DSC_0001-1536x1017-1-1024x678.jpg","id":"campus-nls"},{"name":"National Law University, Jodhpur","city":"Jodhpur","group":"Law","url":"https://www.nlujodhpur.ac.in/","image":"/assets/institutes/www-nlujodhpur-ac.webp","source":"https://nlujodhpur.ac.in/public/front/slider/nlu_slider_1796965873.png","id":"campus-nlujodhpur"},{"name":"Birla Institute of Technology and Science, Pilani","city":"Pilani","group":"University","url":"https://www.bits-pilani.ac.in/","image":"/assets/institutes/www-bits-pilani-ac.webp","source":"https://www.bits-pilani.ac.in/wp-content/uploads/hostel-25.jpg","id":"campus-bits-pilani"}]');
 const brand = "Chagan's Education";
 const slug = (x) => String(x || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const compact = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -408,16 +38,16 @@ const courseAliases = {
   bscmsc: "bsc-msc",
   btechmtech: "btech-mtech"
 };
-const findCity = (data, key) => {
-  const s = cityAliases[slug(key)] || slug(key);
+const findCity = (data, key2) => {
+  const s = cityAliases[slug(key2)] || slug(key2);
   return data.cities.find((x) => x.id === s);
 };
-const findCategory = (data, key) => {
-  const s = categoryAliases[slug(key)] || slug(key);
+const findCategory = (data, key2) => {
+  const s = categoryAliases[slug(key2)] || slug(key2);
   return data.categories.find((x) => x.id === s);
 };
-const findCourse = (data, key) => {
-  const s = courseAliases[compact(key)] || compact(key);
+const findCourse = (data, key2) => {
+  const s = courseAliases[compact(key2)] || compact(key2);
   return data.courses.find(
     (x) => compact(x.id) === compact(s) || compact(x.name) === compact(s)
   );
@@ -461,12 +91,12 @@ const staticPages = {
   "/colleges": [
     "listing",
     "Find colleges",
-    "Filter colleges by location, course, fees and study mode."
+    "Find official institute websites by name, group or location."
   ],
   "/cities": [
     "cities",
     "Explore cities",
-    "Find sample institutions across India."
+    "Explore institutions across India."
   ],
   "/course": [
     "courses",
@@ -566,7 +196,7 @@ const staticPages = {
   "/compare": [
     "compare",
     "Compare colleges",
-    "Compare up to three sample colleges."
+    "Compare up to three institutions by location, academic resources and estimated costs."
   ],
   "/contact": [
     "contact",
@@ -664,6 +294,14 @@ function resolveRoute(path, data) {
     status: 200,
     ...extra
   });
+  if (a === "institute" && parts.length === 2) {
+    const institute = records.find((x) => x.id === b);
+    if (institute) return make("institute", institute.name, "Explore " + institute.name + ", official resources and campus location.", { institute });
+  }
+  if (a === "destination" && parts.length === 2) {
+    const city = records.find((x) => slug(x.city) === b)?.city;
+    if (city) return make("destination", "Study in " + city, "Compare institutions and plan a campus visit in " + city + ".", { city });
+  }
   if (staticPages[p]) {
     let [kind, title, description] = staticPages[p];
     return make(
@@ -689,14 +327,14 @@ function resolveRoute(path, data) {
     if (course)
       return make(
         "listing",
-        "Colleges offering " + course.name,
+        "Explore institutions for " + course.name,
         course.description,
         { preset: { course: course.id } }
       );
     if (category)
       return make(
         "listing",
-        "Top " + category.name + " colleges",
+        category.name + " institutions",
         category.description,
         { preset: { category: category.id } }
       );
@@ -825,6 +463,7 @@ function allPublicPaths(data) {
       ...Object.entries(staticPages).filter(
         ([p, [type]]) => !["admin", "portal", "login", "register", "forgot"].includes(type)
       ).map(([p]) => p),
+      ...records.flatMap((x) => ["/institute/" + x.id, "/destination/" + slug(x.city)]),
       ...data.cities.map((x) => "/college-search-by-location/" + x.id),
       ...data.categories.flatMap((x) => [
         "/course/" + x.id,
@@ -863,6 +502,155 @@ function allPublicPaths(data) {
     ])
   ];
 }
+async function request(path, body) {
+  const options = body === void 0 ? {} : {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  };
+  const res = await fetch(path, { ...options, credentials: "same-origin" });
+  let data;
+  try {
+    data = await res.json();
+  } catch {
+    throw Error("Unexpected server response. Please retry.");
+  }
+  if (!res.ok || !data.ok)
+    throw Object.assign(Error(data.message || "Something went wrong."), {
+      status: res.status
+    });
+  return data;
+}
+const money = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
+const date = (x) => x ? new Date(x).toISOString().slice(0, 10) : "—";
+const fields$1 = (form) => Object.fromEntries(new FormData(form));
+const key = "chagans-student-profiles";
+function profiles() {
+  const rows = JSON.parse(localStorage.getItem(key) || "[]");
+  return Array.isArray(rows) ? rows : [];
+}
+function rememberedName(phone) {
+  if (!/^\d{10}$/.test(phone)) return "";
+  try {
+    const name = profiles().find((row) => row?.phone === phone)?.name;
+    return typeof name === "string" ? name : "";
+  } catch {
+    return "";
+  }
+}
+function rememberStudent(user) {
+  if (user?.role !== "student" || !user.phone) return;
+  try {
+    const { id, name, phone } = user;
+    const rows = profiles().filter((row) => row?.id !== id && row?.phone !== phone);
+    localStorage.setItem(key, JSON.stringify([...rows, { id, name, phone }]));
+  } catch {
+  }
+}
+const C = createContext();
+function DataProvider({ initial, children }) {
+  const [catalog, setCatalog] = useState(initial?.catalog || null), [user, setUser] = useState(initial?.user || null), [saved, setSaved] = useState(initial?.saved || []), [compared, setCompared] = useState([]), [shortlist, setShortlist] = useState([]), [toast, setToast] = useState("");
+  useEffect(() => rememberStudent(user), [user]);
+  useEffect(() => {
+    if (!catalog)
+      request("/api/catalog").then((r) => setCatalog(r.catalog)).catch(() => setToast("Unable to load catalogue."));
+    request("/api/me").then((r) => {
+      setUser(r.user);
+      setSaved(r.saved || []);
+    }).catch(() => {
+    });
+    try {
+      setCompared(
+        JSON.parse(localStorage.getItem("chagans-compare") || "[]").slice(0, 3)
+      );
+    } catch {
+    }
+  }, []);
+  useEffect(() => {
+    try {
+      const ids = JSON.parse(localStorage.getItem("campus-comparison") || "[]");
+      if (Array.isArray(ids)) setShortlist([...new Set(ids.filter((id) => typeof id === "string"))].slice(0, 3));
+    } catch {
+    }
+  }, []);
+  function chooseInstitutes(ids) {
+    const next = [...new Set(ids.filter(Boolean))].slice(0, 3);
+    setShortlist(next);
+    try {
+      localStorage.setItem("campus-comparison", JSON.stringify(next));
+    } catch {
+    }
+  }
+  const notify = useCallback((text) => {
+    setToast(text);
+  }, []);
+  useEffect(() => {
+    if (!toast) return;
+    const k = setTimeout(() => setToast(""), 4e3);
+    return () => clearTimeout(k);
+  }, [toast]);
+  function compare(id) {
+    setCompared((old) => {
+      let next = old.includes(id) ? old.filter((x) => x !== id) : old.length >= 3 ? old : [...old, id];
+      try {
+        localStorage.setItem("chagans-compare", JSON.stringify(next));
+      } catch {
+      }
+      return next;
+    });
+  }
+  function setComparison(ids) {
+    setCompared(ids);
+    try {
+      localStorage.setItem("chagans-compare", JSON.stringify(ids));
+    } catch {
+    }
+  }
+  async function save(id) {
+    try {
+      const r = await request("/api/save", { college: id });
+      setSaved(
+        (old) => r.saved ? [.../* @__PURE__ */ new Set([...old, id])] : old.filter((x) => x !== id)
+      );
+      notify(r.message);
+    } catch (e) {
+      notify(e.message);
+      throw e;
+    }
+  }
+  async function refreshCatalog() {
+    const r = await request("/api/catalog");
+    setCatalog(r.catalog);
+  }
+  return /* @__PURE__ */ jsxs(
+    C.Provider,
+    {
+      value: {
+        catalog,
+        user,
+        setUser,
+        saved,
+        setSaved,
+        shortlist,
+        chooseInstitutes,
+        compared,
+        compare,
+        setComparison,
+        save,
+        notify,
+        refreshCatalog
+      },
+      children: [
+        children,
+        toast && /* @__PURE__ */ jsxs("div", { className: "toast", role: "status", children: [
+          toast,
+          /* @__PURE__ */ jsx("button", { onClick: () => setToast(""), "aria-label": "Dismiss", children: "×" })
+        ] })
+      ]
+    }
+  );
+}
+const useData = () => useContext(C);
 const Btn = ({ to, children, variant = "", ...props }) => to ? /* @__PURE__ */ jsx(Link, { className: "btn " + variant, to, ...props, children }) : /* @__PURE__ */ jsx("button", { className: "btn " + variant, ...props, children });
 function Breadcrumb({ items = [] }) {
   return /* @__PURE__ */ jsxs("nav", { className: "breadcrumb", "aria-label": "Breadcrumb", children: [
@@ -905,13 +693,17 @@ function Empty({
   ] });
 }
 function CollegeCard({ college: c }) {
+  const photo = c.verifiedCampusPhotos?.[0];
   const { catalog, user, saved, save, compared, compare, notify } = useData();
   const navigate = useNavigate();
   const fee = Math.min(...c.courses.map((x) => x.fee));
   const isSaved = saved.includes(c.id), isCompared = compared.includes(c.id);
   return /* @__PURE__ */ jsxs("article", { className: "college-card", children: [
     /* @__PURE__ */ jsxs("div", { className: "college-banner", style: { "--college-color": c.color }, children: [
-      /* @__PURE__ */ jsx("div", { className: "college-symbol", children: c.name.split(" ").slice(0, 2).map((x) => x[0]).join("") }),
+      photo ? /* @__PURE__ */ jsx("img", { src: photo, width: "840", height: "420", loading: "lazy", alt: c.name + " campus" }) : /* @__PURE__ */ jsxs("div", { className: "campus-placeholder", children: [
+        /* @__PURE__ */ jsx("strong", { "aria-hidden": "true", children: c.name.split(" ").slice(0, 2).map((word) => word[0]).join("") }),
+        /* @__PURE__ */ jsx("span", { children: "Campus photo unavailable" })
+      ] }),
       /* @__PURE__ */ jsxs("span", { className: "college-type", children: [
         c.type === "government" ? "Government" : "Private",
         " · ",
@@ -993,53 +785,37 @@ function CollegeCard({ college: c }) {
 function CollegeGrid({ rows }) {
   return rows.length ? /* @__PURE__ */ jsx("div", { className: "college-grid", children: rows.map((c) => /* @__PURE__ */ jsx(CollegeCard, { college: c }, c.id)) }) : /* @__PURE__ */ jsx(Empty, {});
 }
-const categoryIcons = [
-  "✚",
-  "⚙",
-  "▤",
-  "⌘",
-  "§",
-  "↗",
-  "✧",
-  "✳",
-  "▧",
-  "⌂",
-  "⚗",
-  "❋",
-  "♨",
-  "◉",
-  "✎",
-  "✚",
-  "✈",
-  "♻",
-  "▣",
-  "◈",
-  "✚",
-  "⌖",
-  "◉",
-  "+"
-];
-function CategoryCard({ category: c, index = 0 }) {
+function CategoryCard({ category: c }) {
   const { catalog } = useData();
-  return /* @__PURE__ */ jsxs(Link, { className: "category-card", to: "/course/" + c.id, children: [
-    /* @__PURE__ */ jsx("span", { className: "category-icon tint-" + index % 5, children: categoryIcons[index % categoryIcons.length] }),
+  const count = catalog.courses.filter((x) => x.category === c.id).length;
+  return /* @__PURE__ */ jsxs(Link, { className: "subject-card", to: "/course/" + c.id, children: [
+    /* @__PURE__ */ jsx("img", { src: "/assets/subjects/" + c.id + ".jpg", alt: "", loading: "lazy", width: "720", height: "480" }),
     /* @__PURE__ */ jsxs("div", { children: [
       /* @__PURE__ */ jsx("h3", { children: c.name }),
       /* @__PURE__ */ jsxs("p", { children: [
-        catalog.courses.filter((x) => x.category === c.id).length,
-        " programmes"
+        count,
+        " ",
+        count === 1 ? "programme" : "programmes"
       ] })
     ] }),
-    /* @__PURE__ */ jsx("span", { className: "arrow", children: "↗" })
+    /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: "↗" })
   ] });
 }
 function CourseCard({ course: c }) {
+  const photo = "/assets/degrees/" + c.id + ".jpg";
   return /* @__PURE__ */ jsxs("article", { className: "panel course-card", children: [
-    /* @__PURE__ */ jsxs("div", { className: "chips", children: [
-      /* @__PURE__ */ jsx("span", { children: c.level }),
-      /* @__PURE__ */ jsxs("span", { children: [
-        c.duration,
-        " years"
+    /* @__PURE__ */ jsxs("div", { className: "degree-cover", children: [
+      /* @__PURE__ */ jsx("img", { src: photo, loading: "lazy", alt: "", onError: (event) => {
+        const image = event.currentTarget;
+        if (image.getAttribute("src") === photo) image.src = "/assets/subjects/" + c.category + ".jpg";
+      } }),
+      /* @__PURE__ */ jsxs("div", { className: "chips", children: [
+        /* @__PURE__ */ jsx("span", { children: c.level }),
+        /* @__PURE__ */ jsxs("span", { children: [
+          c.duration,
+          " ",
+          Number(c.duration) === 1 ? "year" : "years"
+        ] })
       ] })
     ] }),
     /* @__PURE__ */ jsx("h3", { children: c.name }),
@@ -1153,6 +929,651 @@ function Consent() {
     " I understand this is a fictional demo and no real data, payment or college admission will be sent."
   ] });
 }
+const institutes = records;
+const destinations = [...new Set(records.map((x) => x.city))].sort().map((name) => ({
+  photo: records.find((x) => x.city === name).image,
+  name,
+  id: name.toLowerCase().replaceAll(" ", "-"),
+  count: records.filter((x) => x.city === name).length
+}));
+const groups = [...new Set(records.map((x) => x.group))];
+const highlights = ["42", "28", "31", "1", "45", "13"].map(
+  (id) => records.find((x) => x.image === "/assets/institutes/" + id + ".jpg")
+);
+const fields = {
+  engineering: ["IIT", "NIT", "IIIT"],
+  management: ["IIM"],
+  law: ["Law"],
+  computer: ["IIIT", "IIT", "NIT"],
+  medical: ["Medical"],
+  science: ["Science", "IIT"],
+  biotechnology: ["Science", "IIT"],
+  finance: ["IIM"],
+  nursing: ["Medical"]
+};
+function InstituteGrid({ rows = highlights }) {
+  return /* @__PURE__ */ jsx("div", { className: "college-grid", children: rows.map((x) => /* @__PURE__ */ jsxs("article", { className: "college-card institute", children: [
+    x.image && /* @__PURE__ */ jsx(Link, { to: "/institute/" + x.id, className: "college-banner", children: /* @__PURE__ */ jsx("img", { loading: "lazy", width: "840", height: "420", src: x.image, alt: x.name + " — official photograph" }) }),
+    /* @__PURE__ */ jsxs("div", { className: "college-body", children: [
+      /* @__PURE__ */ jsxs("span", { className: "eyebrow", children: [
+        x.group,
+        " · ",
+        x.city
+      ] }),
+      /* @__PURE__ */ jsx("h3", { children: /* @__PURE__ */ jsx(Link, { to: "/institute/" + x.id, children: x.name }) }),
+      /* @__PURE__ */ jsxs("a", { className: "text-link", href: x.url, target: "_blank", rel: "noopener noreferrer", children: [
+        new URL(x.url).hostname.replace(/^www\./, ""),
+        " ↗"
+      ] }),
+      /* @__PURE__ */ jsx(CampusActions, { item: x })
+    ] })
+  ] }, x.url)) });
+}
+function OfficialListing({ route }) {
+  const { catalog, shortlist } = useData();
+  const [params, setParams] = useSearchParams();
+  const course = catalog.courses.find((x) => x.id === route.preset?.course);
+  const subject = course?.category || route.preset?.category;
+  const query = params.get("q") || "";
+  const city = params.get("city") ?? route.city?.id ?? "";
+  const group = params.get("group") || "";
+  const search = query.trim().toLowerCase();
+  const courseMatches = search.length >= 2 ? catalog.courses.filter(
+    (x) => [x.name, x.stream].some((v) => v.toLowerCase().replaceAll(".", "").includes(search.replaceAll(".", "")))
+  ).slice(0, 6) : [];
+  const matches = [...records].sort((a, b) => Number(!!b.image) - Number(!!a.image)).filter((x) => {
+    const text = [x.group, x.name, x.city, x.url].join(" ").toLowerCase();
+    return (!city || x.city.toLowerCase().replaceAll(" ", "-") === city) && (!group || group === x.group) && (!subject || !fields[subject] || fields[subject].includes(x.group)) && query.toLowerCase().trim().split(/\s+/).every((word) => groups.some((g) => g.toLowerCase() === word) ? x.group.toLowerCase() === word : text.includes(word));
+  });
+  function update(key2, value) {
+    const next = new URLSearchParams(params);
+    next.set(key2, value);
+    setParams(next, { replace: true });
+  }
+  return /* @__PURE__ */ jsxs(Fragment, { children: [
+    /* @__PURE__ */ jsx(
+      Intro,
+      {
+        title: subject && fields[subject] ? "Institutes to explore for " + (course?.name || catalog.categories.find((x) => x.id === subject)?.name) : "Find colleges",
+        description: (subject && !fields[subject] ? "Showing all groups because programme availability is unconfirmed. " : subject ? "These are starting points for your search. Programme availability is unconfirmed. " : "") + "Check programmes, fees and admission dates on each institution’s official website."
+      }
+    ),
+    /* @__PURE__ */ jsxs("section", { className: "wrap section", children: [
+      /* @__PURE__ */ jsxs("div", { className: "institute-filters", children: [
+        /* @__PURE__ */ jsx("input", { "aria-label": "Institute search", placeholder: "Institute name or keyword", value: query, onChange: (e) => update("q", e.target.value) }),
+        /* @__PURE__ */ jsxs("select", { "aria-label": "Location", value: city, onChange: (e) => update("city", e.target.value), children: [
+          /* @__PURE__ */ jsx("option", { value: "", children: "All locations" }),
+          destinations.map((x) => /* @__PURE__ */ jsx("option", { value: x.id, children: x.name }, x.id))
+        ] }),
+        /* @__PURE__ */ jsxs("select", { "aria-label": "Institute group", value: group, onChange: (e) => update("group", e.target.value), children: [
+          /* @__PURE__ */ jsx("option", { value: "", children: "All groups" }),
+          groups.map((g) => /* @__PURE__ */ jsx("option", { children: g }, g))
+        ] }),
+        /* @__PURE__ */ jsx(Link, { className: "btn secondary", to: "/colleges", children: "Reset" })
+      ] }),
+      courseMatches.length > 0 && /* @__PURE__ */ jsxs("div", { className: "course-suggestions", children: [
+        /* @__PURE__ */ jsx("strong", { children: "Matching course guides" }),
+        courseMatches.map((x) => /* @__PURE__ */ jsxs(Link, { to: "/courses/" + x.id, children: [
+          x.name,
+          " →"
+        ] }, x.id))
+      ] }),
+      /* @__PURE__ */ jsxs("p", { "aria-live": "polite", children: [
+        matches.length,
+        " ",
+        matches.length === 1 ? "institution" : "institutions"
+      ] }),
+      shortlist.length > 0 && /* @__PURE__ */ jsx("div", { className: "compare-strip", children: /* @__PURE__ */ jsxs(Link, { to: "/compare", children: [
+        "Compare selected (",
+        shortlist.length,
+        "/3) →"
+      ] }) }),
+      !matches.length && /* @__PURE__ */ jsxs("div", { className: "panel", children: [
+        /* @__PURE__ */ jsx("h2", { children: "No matching colleges" }),
+        /* @__PURE__ */ jsx("p", { children: "Try another city or search by a shorter name." }),
+        /* @__PURE__ */ jsx(Btn, { to: "/colleges", children: "Show all colleges" })
+      ] }),
+      /* @__PURE__ */ jsx(InstituteGrid, { rows: matches }),
+      /* @__PURE__ */ jsx("p", { className: "section", children: /* @__PURE__ */ jsx(Link, { className: "text-link", to: "/colleges?demo=1", children: "Try filters and comparison with fictional demo records →" }) })
+    ] })
+  ] });
+}
+function CampusActions({ item, detail = false }) {
+  const { saved, save, user, shortlist, chooseInstitutes } = useData();
+  const [busy, setBusy] = useState(false);
+  const selected = shortlist.includes(item.id);
+  const bookmarked = saved.includes(item.id);
+  return /* @__PURE__ */ jsxs("div", { className: "campus-tools", children: [
+    /* @__PURE__ */ jsx(Btn, { variant: "small", to: detail ? "/compare" : "/institute/" + item.id, children: detail ? "Compare (" + shortlist.length + ")" : "View profile" }),
+    user ? /* @__PURE__ */ jsx(
+      "button",
+      {
+        className: "text-link",
+        disabled: busy,
+        "aria-pressed": bookmarked,
+        onClick: async () => {
+          setBusy(true);
+          try {
+            await save(item.id);
+          } catch {
+          } finally {
+            setBusy(false);
+          }
+        },
+        children: bookmarked ? "Saved ✓" : "Save"
+      }
+    ) : /* @__PURE__ */ jsx(Link, { className: "text-link", to: "/login", title: "Sign in to save colleges", children: "Sign in to save" }),
+    !selected && shortlist.length >= 3 ? /* @__PURE__ */ jsx(Link, { to: "/compare", children: "Edit comparison" }) : /* @__PURE__ */ jsxs("label", { children: [
+      /* @__PURE__ */ jsx("input", { type: "checkbox", checked: selected, onChange: () => chooseInstitutes(
+        selected ? shortlist.filter((id) => id !== item.id) : [...shortlist, item.id]
+      ) }),
+      " Compare"
+    ] })
+  ] });
+}
+function Resources({ item }) {
+  const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(item.name + " " + item.city + " India");
+  return /* @__PURE__ */ jsxs("div", { className: "resource-list", children: [
+    /* @__PURE__ */ jsx("a", { href: item.url, target: "_blank", rel: "noreferrer", children: "Official website ↗" }),
+    item.academicUrl && /* @__PURE__ */ jsxs("a", { href: item.academicUrl, target: "_blank", rel: "noreferrer", children: [
+      /admission/i.test(item.academicUrl) ? "Admissions" : "Academics",
+      " ↗"
+    ] }),
+    /* @__PURE__ */ jsx("a", { href: map, target: "_blank", rel: "noreferrer", children: "Find on Google Maps ↗" }),
+    /* @__PURE__ */ jsxs(Link, { to: "/destination/" + slug(item.city), children: [
+      "Study in ",
+      item.city,
+      " →"
+    ] })
+  ] });
+}
+function Campus({ route: { institute: item } }) {
+  const related = records.filter((x) => x.id !== item.id && (x.group === item.group || x.city === item.city)).sort((a, b) => Number(b.city === item.city) - Number(a.city === item.city)).slice(0, 3);
+  return /* @__PURE__ */ jsxs(Fragment, { children: [
+    /* @__PURE__ */ jsx(
+      Intro,
+      {
+        title: item.name,
+        tag: item.group + " · " + item.city,
+        crumbs: [["Colleges", "/colleges"], [item.city, "/destination/" + slug(item.city)], [item.name]],
+        children: /* @__PURE__ */ jsx(CampusActions, { item, detail: true })
+      }
+    ),
+    /* @__PURE__ */ jsxs("section", { className: "wrap section detail-layout", children: [
+      /* @__PURE__ */ jsxs("div", { className: "detail-main", children: [
+        /* @__PURE__ */ jsxs("a", { href: item.source, className: "campus-cover", target: "_blank", rel: "noreferrer", children: [
+          /* @__PURE__ */ jsx("img", { src: item.image, alt: item.name }),
+          /* @__PURE__ */ jsx("span", { children: "Photo source ↗" })
+        ] }),
+        /* @__PURE__ */ jsxs("div", { className: "panel", children: [
+          /* @__PURE__ */ jsx("h2", { children: "Before you apply" }),
+          /* @__PURE__ */ jsxs("p", { children: [
+            "Open the official website for ",
+            item.name,
+            ". Find the prospectus for your entry year and check that it names the campus you want."
+          ] }),
+          /* @__PURE__ */ jsxs("ol", { className: "planning-steps", children: [
+            /* @__PURE__ */ jsxs("li", { children: [
+              /* @__PURE__ */ jsx("strong", { children: "Choose a programme." }),
+              " Check required subjects, qualifying marks and any entrance test or portfolio requirements."
+            ] }),
+            /* @__PURE__ */ jsxs("li", { children: [
+              /* @__PURE__ */ jsx("strong", { children: "Check each deadline." }),
+              " Note the exam registration, institute application and counselling dates separately."
+            ] }),
+            /* @__PURE__ */ jsxs("li", { children: [
+              /* @__PURE__ */ jsx("strong", { children: "Calculate the full cost." }),
+              " Include tuition, deposit, housing and travel. Check which charges are refundable."
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxs("div", { className: "campus-tools", children: [
+            /* @__PURE__ */ jsx(Btn, { to: "/course", children: "Course guides" }),
+            /* @__PURE__ */ jsx(Btn, { to: "/exam", variant: "secondary", children: "Entrance exams" })
+          ] })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs("aside", { className: "panel sticky-panel", children: [
+        /* @__PURE__ */ jsx("h2", { children: "Campus links" }),
+        /* @__PURE__ */ jsx(Resources, { item }),
+        /* @__PURE__ */ jsx("p", { children: "Submit applications and payments only through the institution’s official channels." }),
+        /* @__PURE__ */ jsx(Link, { className: "text-link", to: "/scholarship", children: "Explore funding →" })
+      ] })
+    ] }),
+    related.length > 0 && /* @__PURE__ */ jsxs("section", { className: "wrap section", children: [
+      /* @__PURE__ */ jsx(SectionTitle, { title: "Other institutions to explore" }),
+      /* @__PURE__ */ jsx(InstituteGrid, { rows: related })
+    ] })
+  ] });
+}
+function Destination({ route }) {
+  const rows = records.filter((x) => x.city === route.city);
+  return /* @__PURE__ */ jsxs(Fragment, { children: [
+    /* @__PURE__ */ jsx(
+      Intro,
+      {
+        title: route.title,
+        crumbs: [["Locations", "/cities"], [route.city]],
+        description: rows.length + (rows.length === 1 ? " institution" : " institutions") + " in this directory. Open a profile for the official website and directions."
+      }
+    ),
+    /* @__PURE__ */ jsxs("section", { className: "wrap section", children: [
+      /* @__PURE__ */ jsx(InstituteGrid, { rows }),
+      /* @__PURE__ */ jsxs("div", { className: "panel visit-panel", children: [
+        /* @__PURE__ */ jsxs("h2", { children: [
+          "Planning a visit to ",
+          route.city,
+          "?"
+        ] }),
+        /* @__PURE__ */ jsx("p", { children: "Confirm the campus entrance and visitor hours before booking travel. Ask about hostel availability, then compare the commute from nearby accommodation during class hours." }),
+        /* @__PURE__ */ jsxs("div", { className: "campus-tools", children: [
+          /* @__PURE__ */ jsx(Btn, { to: "/compare", children: "Compare costs" }),
+          /* @__PURE__ */ jsx(Btn, { to: "/cities", variant: "secondary", children: "Other locations" })
+        ] })
+      ] })
+    ] })
+  ] });
+}
+function CostEstimate({ item }) {
+  const [tuition, setTuition] = useState("");
+  const [living, setLiving] = useState("");
+  const valid = [tuition, living].every((v) => v !== "" && Number(v) >= 0 && Number.isFinite(Number(v) * 12));
+  return /* @__PURE__ */ jsxs("div", { className: "cost-estimate", children: [
+    /* @__PURE__ */ jsxs("label", { children: [
+      "Annual tuition (₹)",
+      /* @__PURE__ */ jsx("input", { type: "number", min: "0", value: tuition, onChange: (e) => setTuition(e.target.value) })
+    ] }),
+    /* @__PURE__ */ jsxs("label", { children: [
+      "Monthly living costs (₹)",
+      /* @__PURE__ */ jsx("input", { type: "number", min: "0", value: living, onChange: (e) => setLiving(e.target.value) })
+    ] }),
+    /* @__PURE__ */ jsx("output", { "aria-label": "Estimated yearly cost at " + item.name, children: valid ? money(+tuition + 12 * living) + " / year" : "Enter both amounts" })
+  ] });
+}
+function CampusCompare() {
+  const { shortlist, chooseInstitutes, saved } = useData();
+  const rows = shortlist.map((id) => records.find((x) => x.id === id)).filter(Boolean);
+  const options = records.filter((x) => !shortlist.includes(x.id)).sort((a, b) => Number(saved.includes(b.id)) - Number(saved.includes(a.id)) || a.name.localeCompare(b.name));
+  return /* @__PURE__ */ jsxs(Fragment, { children: [
+    /* @__PURE__ */ jsx(Intro, { title: "Compare colleges", description: "Choose up to three institutions. Enter your own estimates to compare tuition and 12 months of living costs. Amounts stay on this page." }),
+    /* @__PURE__ */ jsxs("section", { className: "wrap section", children: [
+      /* @__PURE__ */ jsxs("div", { className: "institute-filters", children: [
+        rows.length < 3 && /* @__PURE__ */ jsxs("select", { "aria-label": "Add institution", value: "", onChange: (e) => chooseInstitutes([...shortlist, e.target.value]), children: [
+          /* @__PURE__ */ jsx("option", { value: "", children: "Add an institution" }),
+          options.map((x) => /* @__PURE__ */ jsxs("option", { value: x.id, children: [
+            saved.includes(x.id) ? "★ " : "",
+            x.name
+          ] }, x.id))
+        ] }),
+        /* @__PURE__ */ jsx(Btn, { to: "/colleges", variant: "secondary", children: "Browse directory" }),
+        !!rows.length && /* @__PURE__ */ jsx("button", { className: "text-link", onClick: () => chooseInstitutes([]), children: "Clear all" })
+      ] }),
+      !rows.length && /* @__PURE__ */ jsx(SectionTitle, { title: "Start with a featured institution", description: "Tick Compare on a card or add an institution above." }),
+      !rows.length ? /* @__PURE__ */ jsx(InstituteGrid, {}) : /* @__PURE__ */ jsx("div", { className: "college-grid cost-grid", children: rows.map((x) => /* @__PURE__ */ jsxs("article", { className: "college-card", children: [
+        /* @__PURE__ */ jsx("img", { className: "comparison-img", src: x.image, alt: "" }),
+        /* @__PURE__ */ jsxs("div", { className: "college-body", children: [
+          /* @__PURE__ */ jsxs("span", { className: "eyebrow", children: [
+            x.group,
+            " · ",
+            x.city
+          ] }),
+          /* @__PURE__ */ jsx("h3", { children: /* @__PURE__ */ jsx(Link, { to: "/institute/" + x.id, children: x.name }) }),
+          /* @__PURE__ */ jsx(CostEstimate, { item: x }),
+          /* @__PURE__ */ jsx(Resources, { item: x }),
+          /* @__PURE__ */ jsx("button", { className: "text-link", onClick: () => chooseInstitutes(shortlist.filter((id) => id !== x.id)), children: "Remove from comparison" })
+        ] })
+      ] }, x.id)) })
+    ] })
+  ] });
+}
+function DirectoryAdvisor() {
+  const { catalog } = useData();
+  const [params, setParams] = useSearchParams();
+  const subject = params.get("subject") || "";
+  const level = params.get("level") || "";
+  const place = params.get("place") || "";
+  const tracks = catalog.courses.filter((x) => (!subject || x.category === subject) && (!level || x.level === level));
+  const candidates = records.filter((x) => (!subject || !fields[subject] || fields[subject].includes(x.group)) && (!place || slug(x.city) === place));
+  function select(field, value) {
+    const next = new URLSearchParams(params);
+    if (value) next.set(field, value);
+    else next.delete(field);
+    if (field === "subject") next.delete("level");
+    setParams(next, { replace: true });
+  }
+  const levels = [...new Set(catalog.courses.filter((x) => !subject || x.category === subject).map((x) => x.level))];
+  return /* @__PURE__ */ jsxs(Fragment, { children: [
+    /* @__PURE__ */ jsx(
+      Intro,
+      {
+        title: "Smart college advisor",
+        tag: "Study planner",
+        description: "Choose a subject to see degree guides. Narrow your campus search by location, then compare your shortlist."
+      }
+    ),
+    /* @__PURE__ */ jsxs("section", { className: "wrap section", children: [
+      /* @__PURE__ */ jsxs("div", { className: "panel advisor-options", children: [
+        /* @__PURE__ */ jsxs("div", { className: "institute-filters", children: [
+          /* @__PURE__ */ jsxs("label", { children: [
+            "Subject",
+            /* @__PURE__ */ jsxs("select", { value: subject, onChange: (e) => select("subject", e.target.value), children: [
+              /* @__PURE__ */ jsx("option", { value: "", children: "All subjects" }),
+              catalog.categories.map((x) => /* @__PURE__ */ jsx("option", { value: x.id, children: x.name }, x.id))
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxs("label", { children: [
+            "Degree level",
+            /* @__PURE__ */ jsxs("select", { value: level, onChange: (e) => select("level", e.target.value), children: [
+              /* @__PURE__ */ jsx("option", { value: "", children: "All levels" }),
+              levels.map((x) => /* @__PURE__ */ jsx("option", { children: x }, x))
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxs("label", { children: [
+            "Preferred location",
+            /* @__PURE__ */ jsxs("select", { value: place, onChange: (e) => select("place", e.target.value), children: [
+              /* @__PURE__ */ jsx("option", { value: "", children: "All locations" }),
+              destinations.map((x) => /* @__PURE__ */ jsx("option", { value: x.id, children: x.name }, x.id))
+            ] })
+          ] }),
+          /* @__PURE__ */ jsx("button", { className: "text-link", onClick: () => setParams({}), children: "Clear filters" })
+        ] }),
+        /* @__PURE__ */ jsxs("h3", { children: [
+          tracks.length,
+          " degree guides"
+        ] }),
+        /* @__PURE__ */ jsxs("div", { className: "course-suggestions", children: [
+          tracks.slice(0, 10).map((x) => /* @__PURE__ */ jsxs(Link, { to: "/courses/" + x.id, children: [
+            x.name,
+            " →"
+          ] }, x.id)),
+          tracks.length > 10 && /* @__PURE__ */ jsx(Link, { to: "/course", children: "All subjects →" })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsx(
+        SectionTitle,
+        {
+          title: "Campuses to research",
+          action: /* @__PURE__ */ jsx(Btn, { to: "/compare", children: "Compare costs" }),
+          description: fields[subject] ? "Showing related institute groups by location. Confirm the exact degree and entry requirements on each official website." : "Showing the location directory. The level and subject filters apply to the degree guides above."
+        }
+      ),
+      candidates.length ? /* @__PURE__ */ jsx(InstituteGrid, { rows: candidates.slice(0, 6) }) : /* @__PURE__ */ jsxs("div", { className: "notice", children: [
+        "No matching campus in this directory. ",
+        /* @__PURE__ */ jsx("button", { className: "text-link", onClick: () => select("place", ""), children: "Search all locations" })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "campus-tools", children: [
+        /* @__PURE__ */ jsx(Btn, { to: (fields[subject] ? "/college/" + subject : "/colleges") + (place ? "?city=" + place : ""), children: "Browse directory" }),
+        /* @__PURE__ */ jsx(Link, { className: "text-link", to: "/ai?demo=1", children: "Practise with sample fees and fictional profiles →" })
+      ] })
+    ] })
+  ] });
+}
+const Brand = () => /* @__PURE__ */ jsxs(Link, { className: "brand", to: "/", "aria-label": "Chagan's Education home", children: [
+  /* @__PURE__ */ jsxs("span", { className: "brandmark", children: [
+    "C",
+    /* @__PURE__ */ jsx("span", { children: "✦" })
+  ] }),
+  /* @__PURE__ */ jsxs("span", { className: "brandtext", children: [
+    "Chagan's",
+    /* @__PURE__ */ jsx("span", { children: "EDUCATION" })
+  ] })
+] });
+function Header() {
+  const { catalog, user } = useData();
+  const [open, setOpen] = useState(false), [menu, setMenu] = useState("");
+  const loc = useLocation();
+  useEffect(() => {
+    setOpen(false);
+    setMenu("");
+  }, [loc.pathname, loc.search]);
+  const nav = [
+    ["/college", "Colleges"],
+    ["/course", "Courses"],
+    ["/cities", "Explore cities"],
+    ["/exam", "Exams"],
+    ["/scholarship", "Scholarships"]
+  ];
+  return /* @__PURE__ */ jsxs("header", { className: "header", children: [
+    /* @__PURE__ */ jsx("div", { className: "topbar", children: /* @__PURE__ */ jsxs("div", { className: "wrap top-inner", children: [
+      /* @__PURE__ */ jsxs("div", { children: [
+        /* @__PURE__ */ jsx("span", { className: "small-dot" }),
+        " Education discovery & counselling"
+      ] }),
+      /* @__PURE__ */ jsxs("div", { children: [
+        /* @__PURE__ */ jsx(Link, { to: "/ai", children: "✦ Smart advisor" }),
+        /* @__PURE__ */ jsx(Link, { to: "/common-application-form", children: "Common application" }),
+        /* @__PURE__ */ jsx(Link, { to: "/contact", children: "Contact us" })
+      ] })
+    ] }) }),
+    /* @__PURE__ */ jsxs("div", { className: "wrap nav", children: [
+      /* @__PURE__ */ jsx(Brand, {}),
+      user && /* @__PURE__ */ jsx(Link, { className: "mobile-account account-name", to: user.role === "admin" ? "/admin" : "/user-dashboard/dashboard", children: user.name }),
+      /* @__PURE__ */ jsx(
+        "button",
+        {
+          className: "mobile-toggle",
+          "aria-expanded": open,
+          "aria-label": "Toggle navigation",
+          onClick: () => setOpen(!open),
+          children: open ? "×" : "☰"
+        }
+      ),
+      /* @__PURE__ */ jsxs(
+        "nav",
+        {
+          className: "navlinks " + (open ? "open" : ""),
+          "aria-label": "Primary",
+          children: [
+            nav.map(([to, label]) => /* @__PURE__ */ jsx(
+              Link,
+              {
+                className: loc.pathname === to ? "active" : "",
+                to,
+                children: label
+              },
+              to
+            )),
+            /* @__PURE__ */ jsxs("div", { className: "menu-wrap", children: [
+              /* @__PURE__ */ jsxs(
+                "button",
+                {
+                  className: "nav-menu-button",
+                  "aria-expanded": menu === "courses",
+                  onClick: () => setMenu(menu === "courses" ? "" : "courses"),
+                  children: [
+                    "All subjects ",
+                    /* @__PURE__ */ jsx("span", { children: "⌄" })
+                  ]
+                }
+              ),
+              menu === "courses" && /* @__PURE__ */ jsxs("div", { className: "mega-menu", children: [
+                /* @__PURE__ */ jsx("h3", { children: "Explore subject areas" }),
+                /* @__PURE__ */ jsx("div", { className: "mega-grid", children: catalog.categories.map((x) => /* @__PURE__ */ jsxs(Link, { to: "/course/" + x.id, children: [
+                  x.name,
+                  /* @__PURE__ */ jsx("span", { children: "↗" })
+                ] }, x.id)) }),
+                /* @__PURE__ */ jsx(Link, { className: "text-link", to: "/course", children: "All course guides →" })
+              ] })
+            ] }),
+            /* @__PURE__ */ jsxs("div", { className: "menu-wrap", children: [
+              /* @__PURE__ */ jsx(
+                "button",
+                {
+                  className: "nav-menu-button",
+                  "aria-expanded": menu === "more",
+                  onClick: () => setMenu(menu === "more" ? "" : "more"),
+                  children: "More ⌄"
+                }
+              ),
+              menu === "more" && /* @__PURE__ */ jsx("div", { className: "more-menu", children: [
+                ["/online-courses", "Online programmes"],
+                ["/dual-degree", "Dual degree"],
+                ["/free-courses", "Free courses"],
+                ["/blogs", "Blogs"],
+                ["/videos", "Videos"],
+                ["/help", "Help centre"],
+                ["/about", "About us"],
+                ["/direct-admission", "Direct admission"],
+                ["/report", "Report an issue"],
+                ["/sitemap", "Sitemap"]
+              ].map(([to, n]) => /* @__PURE__ */ jsx(Link, { to, children: n }, to)) })
+            ] })
+          ]
+        }
+      ),
+      /* @__PURE__ */ jsxs("div", { className: "navactions " + (open ? "open" : ""), children: [
+        /* @__PURE__ */ jsx(Link, { className: "icon-link", to: "/compare", title: "Compare colleges", children: "⇄" }),
+        user ? /* @__PURE__ */ jsxs(
+          Link,
+          {
+            className: "btn secondary small",
+            to: user.role === "admin" ? "/admin" : "/user-dashboard/dashboard",
+            children: [
+              user.avatar && /* @__PURE__ */ jsx("img", { className: "nav-photo", src: user.avatar, alt: "" }),
+              /* @__PURE__ */ jsx("span", { className: "account-name", title: user.name, children: user.name })
+            ]
+          }
+        ) : /* @__PURE__ */ jsx(Link, { className: "text-link", to: "/login", children: "Sign in" }),
+        /* @__PURE__ */ jsxs(Link, { className: "btn small", to: "/common-application-form", children: [
+          "Practice form ",
+          /* @__PURE__ */ jsx("span", { children: "→" })
+        ] })
+      ] })
+    ] })
+  ] });
+}
+function Footer() {
+  const [msg, setMsg] = useState(""), [busy, setBusy] = useState(false);
+  const { catalog } = useData();
+  async function form(e) {
+    e.preventDefault();
+    setBusy(true);
+    try {
+      const r = await request("/api/newsletter", {
+        email: new FormData(e.target).get("email")
+      });
+      setMsg(r.message);
+      e.target.reset();
+    } catch (err) {
+      setMsg(err.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  return /* @__PURE__ */ jsxs(Fragment, { children: [
+    /* @__PURE__ */ jsx("section", { className: "footer-cta", children: /* @__PURE__ */ jsxs("div", { className: "wrap", children: [
+      /* @__PURE__ */ jsxs("div", { children: [
+        /* @__PURE__ */ jsx("span", { className: "eyebrow light", children: "Make your next move" }),
+        /* @__PURE__ */ jsx("h2", { children: "Education begins with a good choice." }),
+        /* @__PURE__ */ jsx("p", { children: "Get clarity on programmes, colleges and admission steps." })
+      ] }),
+      /* @__PURE__ */ jsx(Link, { className: "btn white", to: "/ai", children: "Find my options →" })
+    ] }) }),
+    /* @__PURE__ */ jsxs("footer", { children: [
+      /* @__PURE__ */ jsxs("div", { className: "wrap footer-grid", children: [
+        /* @__PURE__ */ jsxs("div", { children: [
+          /* @__PURE__ */ jsx(Brand, {}),
+          /* @__PURE__ */ jsx("p", { children: "Explore, compare and plan your next educational step with confidence." }),
+          /* @__PURE__ */ jsx("p", { className: "sample-note", children: "Visit institute websites to apply. Practice forms and payments stay in this demo." })
+        ] }),
+        /* @__PURE__ */ jsxs("div", { children: [
+          /* @__PURE__ */ jsx("h3", { children: "Discover" }),
+          [
+            ["/college", "Top universities"],
+            ["/colleges", "All colleges"],
+            ["/course", "Course guides"],
+            ["/cities", "Explore cities"],
+            ["/exam", "Entrance exams"],
+            ["/online-courses", "Online courses"],
+            ["/free-courses", "Free learning"]
+          ].map(([to, n]) => /* @__PURE__ */ jsx(Link, { to, children: n }, to))
+        ] }),
+        /* @__PURE__ */ jsxs("div", { children: [
+          /* @__PURE__ */ jsx("h3", { children: "Admissions" }),
+          [
+            ["/common-application-form", "Common application"],
+            ["/direct-admission", "Direct admission"],
+            ["/caf-details", "Track application"],
+            ["/scholarship", "Scholarships"],
+            ["/compare", "Compare colleges"],
+            ["/ai", "Smart advisor"],
+            ["/register", "Create account"]
+          ].map(([to, n]) => /* @__PURE__ */ jsx(Link, { to, children: n }, to))
+        ] }),
+        /* @__PURE__ */ jsxs("div", { children: [
+          /* @__PURE__ */ jsx("h3", { children: "Support" }),
+          [
+            ["/about", "About us"],
+            ["/contact", "Contact us"],
+            ["/blogs", "Blog"],
+            ["/videos", "Videos"],
+            ["/help", "Help centre"],
+            ["/report", "Report a problem"],
+            ["/sitemap", "Sitemap"]
+          ].map(([to, n]) => /* @__PURE__ */ jsx(Link, { to, children: n }, to))
+        ] }),
+        /* @__PURE__ */ jsxs("div", { children: [
+          /* @__PURE__ */ jsx("h3", { children: "Get student updates" }),
+          /* @__PURE__ */ jsx("p", { children: "Manage your newsletter preference. No emails are sent." }),
+          /* @__PURE__ */ jsxs("form", { className: "newsletter", onSubmit: form, children: [
+            /* @__PURE__ */ jsx(
+              "input",
+              {
+                type: "email",
+                name: "email",
+                "aria-label": "Email for newsletter",
+                placeholder: "Email address",
+                required: true
+              }
+            ),
+            /* @__PURE__ */ jsx("button", { className: "btn", disabled: busy, children: "Join" }),
+            msg && /* @__PURE__ */ jsx("p", { className: "form-message", role: "status", children: msg })
+          ] }),
+          /* @__PURE__ */ jsxs("p", { children: [
+            /* @__PURE__ */ jsx(Link, { to: "/help", children: "Help centre" }),
+            " · ",
+            /* @__PURE__ */ jsx(Link, { to: "/report", children: "Report a problem" })
+          ] })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "wrap footer-popular", children: [
+        /* @__PURE__ */ jsxs("div", { children: [
+          /* @__PURE__ */ jsx("h3", { children: "Popular programmes" }),
+          /* @__PURE__ */ jsx("div", { className: "footer-tags", children: catalog.courses.slice(0, 12).map((c) => /* @__PURE__ */ jsx(Link, { to: "/courses/" + c.id, children: c.name }, c.id)) })
+        ] }),
+        /* @__PURE__ */ jsxs("div", { children: [
+          /* @__PURE__ */ jsx("h3", { children: "Explore locations" }),
+          /* @__PURE__ */ jsx("div", { className: "footer-tags", children: destinations.slice(0, 10).map((c) => /* @__PURE__ */ jsx(Link, { to: "/destination/" + c.id, children: c.name }, c.id)) })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "wrap footer-bottom", children: [
+        /* @__PURE__ */ jsxs("span", { children: [
+          "© ",
+          (/* @__PURE__ */ new Date()).getFullYear(),
+          " Chagan's Education · Local demo"
+        ] }),
+        /* @__PURE__ */ jsx("div", { children: [
+          ["/privacy-policy", "Privacy"],
+          ["/terms-and-conditions", "Terms"],
+          ["/refund-policy", "Refunds"],
+          ["/copyright", "Copyright"],
+          ["/image-credits", "Image credits"]
+        ].map(([to, n]) => /* @__PURE__ */ jsx(Link, { to, children: n }, to)) })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxs(Link, { className: "floating-help", to: "/contact", children: [
+      /* @__PURE__ */ jsx("span", { children: "✦" }),
+      " Need help?"
+    ] })
+  ] });
+}
+function Layout({ children }) {
+  return /* @__PURE__ */ jsxs(Fragment, { children: [
+    /* @__PURE__ */ jsx("a", { className: "skip-link", href: "#main", children: "Skip to content" }),
+    /* @__PURE__ */ jsx(Header, {}),
+    /* @__PURE__ */ jsx("main", { id: "main", children }),
+    /* @__PURE__ */ jsx(Footer, {})
+  ] });
+}
 function Home() {
   const { catalog: c } = useData(), navigate = useNavigate(), [q, setQ] = useState(""), [city, setCity] = useState("");
   return /* @__PURE__ */ jsxs(Fragment, { children: [
@@ -1182,10 +1603,10 @@ function Home() {
                 /* @__PURE__ */ jsx(
                   "input",
                   {
-                    "aria-label": "Search colleges and courses",
+                    "aria-label": "Search institutions",
                     value: q,
                     onChange: (e) => setQ(e.target.value),
-                    placeholder: "College, course or keyword"
+                    placeholder: "College, course or city"
                   }
                 )
               ] }),
@@ -1197,7 +1618,7 @@ function Home() {
                   onChange: (e) => setCity(e.target.value),
                   children: [
                     /* @__PURE__ */ jsx("option", { value: "", children: "All cities" }),
-                    c.cities.map((x) => /* @__PURE__ */ jsx("option", { value: x.id, children: x.name }, x.id))
+                    destinations.map((x) => /* @__PURE__ */ jsx("option", { value: x.id, children: x.name }, x.id))
                   ]
                 }
               ),
@@ -1234,9 +1655,9 @@ function Home() {
       ] })
     ] }) }),
     /* @__PURE__ */ jsx("div", { className: "wrap home-stats", children: [
-      [c.colleges.length, "Sample colleges"],
+      [institutes.length, "Institutions"],
       [c.courses.length, "Degree programmes"],
-      [c.cities.length, "Cities to explore"],
+      [destinations.length, "Locations"],
       [c.categories.length, "Study areas"]
     ].map(([n, t]) => /* @__PURE__ */ jsxs("div", { children: [
       /* @__PURE__ */ jsx("strong", { children: n }),
@@ -1260,16 +1681,11 @@ function Home() {
         {
           tag: "Find your fit",
           title: "Explore featured institutions",
-          description: "Illustrative college profiles to help you discover the tools.",
+          description: "Explore campuses and visit each institution?s official website.",
           action: /* @__PURE__ */ jsx(Btn, { to: "/colleges", variant: "secondary", children: "View all colleges →" })
         }
       ),
-      /* @__PURE__ */ jsx(
-        CollegeGrid,
-        {
-          rows: c.colleges.filter((x) => x.featured).slice(0, 6)
-        }
-      )
+      /* @__PURE__ */ jsx(InstituteGrid, {})
     ] }) }),
     /* @__PURE__ */ jsxs("section", { className: "section wrap", children: [
       /* @__PURE__ */ jsx(
@@ -1280,17 +1696,18 @@ function Home() {
           action: /* @__PURE__ */ jsx(Btn, { to: "/cities", variant: "secondary", children: "All cities →" })
         }
       ),
-      /* @__PURE__ */ jsx("div", { className: "city-grid", children: c.cities.slice(0, 12).map((x, i) => /* @__PURE__ */ jsxs(
+      /* @__PURE__ */ jsx("div", { className: "city-grid", children: destinations.slice(0, 12).map((x, i) => /* @__PURE__ */ jsxs(
         Link,
         {
           className: "city-card",
-          to: "/college-search-by-location/" + x.id,
+          to: "/destination/" + x.id,
           children: [
-            /* @__PURE__ */ jsx("span", { className: "city-icon tint-" + i % 5, children: "⌖" }),
+            /* @__PURE__ */ jsx("img", { className: "city-photo", loading: "lazy", src: x.photo, alt: "" }),
             /* @__PURE__ */ jsx("h3", { children: x.name }),
             /* @__PURE__ */ jsxs("p", { children: [
-              c.colleges.filter((y) => y.city === x.name).length,
-              " sample colleges"
+              x.count,
+              " ",
+              x.count === 1 ? "institution" : "institutions"
             ] }),
             /* @__PURE__ */ jsx("span", { className: "text-link", children: "Explore →" })
           ]
@@ -1302,7 +1719,7 @@ function Home() {
       /* @__PURE__ */ jsxs("div", { className: "advisor-copy", children: [
         /* @__PURE__ */ jsx("span", { className: "eyebrow", children: "A smarter start" }),
         /* @__PURE__ */ jsx("h2", { children: "Not sure where to begin?" }),
-        /* @__PURE__ */ jsx("p", { children: "Tell us what you want to study, your preferences and budget. Our guided advisor will show matching options." }),
+        /* @__PURE__ */ jsx("p", { children: "Choose a subject, degree level and location. Get a list of guides and campuses to research together." }),
         /* @__PURE__ */ jsx(Btn, { to: "/ai", children: "Try the smart advisor →" })
       ] }),
       /* @__PURE__ */ jsx(
@@ -1332,7 +1749,7 @@ function Home() {
         [
           "/compare",
           "Compare with confidence",
-          "See programmes, fees and study modes together.",
+          "Compare campus locations, official links and your estimated costs.",
           "⇄"
         ],
         [
@@ -1367,6 +1784,82 @@ function Home() {
     ] }) })
   ] });
 }
+const examGuides = {
+  "jee-main": ["btech barch", "Separate your target paper from the others before choosing practice material. For engineering, track maths, physics and chemistry mistakes separately."],
+  "jee-advanced": ["btech btech-mtech", "Check the qualifying route and attempt limits for your entry year. Practise multi-step problems and review the marking instructions before each mock.", "https://jeeadv.ac.in/"],
+  "cuet-ug": ["ba bsc bcom", "Make a table of universities and the subjects each degree requires. Check your subject combination before submitting the form."],
+  "bitsat": ["btech bpharm", "Explore first-degree admission at BITS Pilani. Check subject requirements and practise short timed sets alongside longer science problems.", "https://admissions.bits-pilani.ac.in/"],
+  cat: ["mba", "Start with a diagnostic test. Track accuracy for reading comprehension, data interpretation, logical reasoning and quantitative problems."],
+  mat: ["mba", "Before booking a test, check which business schools accept the score. Practise reading charts and making decisions under time limits.", "https://www.aima.in/content/testing-and-assessment/mat/mat"],
+  cmat: ["mba", "Check participating management institutes and their separate application windows. Add short revision sessions for business and entrepreneurship topics.", "https://cmat.nta.nic.in/"],
+  clat: ["bballb llm", "Choose the undergraduate or postgraduate guide first. For passage practice, underline the rule, identify the facts and explain why each alternative fails."],
+  "neet-ug": ["mbbs bds", "Use the latest syllabus as a revision tracker. After each practice paper, separate recall errors from calculation and time-management errors."],
+  "nift-entrance": ["bdes mdes", "Choose your target design programme before checking the selection stages. Practise visual observation, composition and explaining your design decisions."],
+  gate: ["mtech phd", "Match your proposed paper code to the departments you want to apply to. Check accepted codes before you begin subject-specific revision.", "https://gate2027.iitm.ac.in/"],
+  npat: ["bba bcom", "Review the NMIMS programme and campus choices before registration. Compare the mathematics requirements for each option.", "https://nmims.edu/npat/"]
+};
+function StudyLinks({ exam, course }) {
+  const { catalog } = useData();
+  const options = exam ? catalog.courses.filter((x) => examGuides[exam.id]?.[0].split(" ").includes(x.id)) : catalog.exams.filter((x) => examGuides[x.id]?.[0].split(" ").includes(course.id));
+  const alternatives = course ? catalog.courses.filter((x) => x.category === course.category && x.id !== course.id).slice(0, 4) : [];
+  return /* @__PURE__ */ jsxs("div", { className: "resource-list", children: [
+    options.length > 0 && /* @__PURE__ */ jsx("h3", { children: exam ? "Related degrees" : "Exam guides to review" }),
+    options.map((x) => /* @__PURE__ */ jsxs(Link, { to: (exam ? "/courses/" : "/exam/") + x.id, children: [
+      x.name,
+      " →"
+    ] }, x.id)),
+    !!alternatives.length && /* @__PURE__ */ jsx("h3", { children: "Related programmes" }),
+    alternatives.map((x) => /* @__PURE__ */ jsxs(Link, { to: "/courses/" + x.id, children: [
+      x.name,
+      " · ",
+      x.level,
+      " →"
+    ] }, x.id)),
+    /* @__PURE__ */ jsx(Link, { to: "/compare", children: "Plan your budget →" }),
+    /* @__PURE__ */ jsx(Link, { to: "/scholarships", children: "Explore funding →" })
+  ] });
+}
+function Checklist({ id, items }) {
+  const { user } = useData();
+  const key2 = "study-plan:" + (user?.id || "guest") + ":" + id;
+  const [checked, setChecked] = useState([]);
+  useEffect(() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem(key2) || "[]");
+      setChecked(items.filter((item) => Array.isArray(stored) && stored.includes(item)));
+    } catch {
+      setChecked([]);
+    }
+  }, [key2, items]);
+  function change(next) {
+    setChecked(next);
+    try {
+      localStorage.setItem(key2, JSON.stringify(next));
+    } catch {
+    }
+  }
+  return /* @__PURE__ */ jsxs("div", { className: "study-plan", children: [
+    /* @__PURE__ */ jsx("progress", { "aria-label": "Checklist progress", max: items.length || 1, value: checked.length }),
+    /* @__PURE__ */ jsxs("p", { "aria-live": "polite", children: [
+      checked.length,
+      " of ",
+      items.length,
+      " complete · This browser"
+    ] }),
+    items.map((item) => /* @__PURE__ */ jsxs("label", { children: [
+      /* @__PURE__ */ jsx(
+        "input",
+        {
+          type: "checkbox",
+          checked: checked.includes(item),
+          onChange: () => change(checked.includes(item) ? checked.filter((x) => x !== item) : [...checked, item])
+        }
+      ),
+      item
+    ] }, item)),
+    checked.length > 0 && /* @__PURE__ */ jsx("button", { className: "text-link", onClick: () => change([]), children: "Reset checklist" })
+  ] });
+}
 function Directory() {
   const { catalog: c } = useData();
   return /* @__PURE__ */ jsxs(Fragment, { children: [
@@ -1374,7 +1867,7 @@ function Directory() {
       Intro,
       {
         title: "Explore colleges",
-        description: "Find your ideal institution by programme, city or subject. All data is fictional.",
+        description: "Explore Indian institutions by location and field of study.",
         children: [
           /* @__PURE__ */ jsx(Btn, { to: "/colleges", children: "Browse all colleges →" }),
           /* @__PURE__ */ jsx(Btn, { to: "/compare", variant: "secondary", children: "Compare colleges" })
@@ -1383,13 +1876,15 @@ function Directory() {
     ),
     /* @__PURE__ */ jsxs("section", { className: "wrap section", children: [
       /* @__PURE__ */ jsx(SectionTitle, { title: "Explore by subject" }),
-      /* @__PURE__ */ jsx("div", { className: "category-grid", children: c.categories.map((x, i) => /* @__PURE__ */ jsxs(Link, { className: "category-card", to: "/college/" + x.id, children: [
-        /* @__PURE__ */ jsx("span", { className: "category-icon tint-" + i % 5, children: "⌘" }),
+      /* @__PURE__ */ jsx("div", { className: "category-grid", children: c.categories.map((x) => /* @__PURE__ */ jsxs(Link, { className: "category-card", to: "/college/" + x.id, children: [
+        /* @__PURE__ */ jsx("img", { src: "/assets/subjects/" + x.id + ".jpg", width: "108", height: "108", loading: "lazy", alt: "" }),
         /* @__PURE__ */ jsxs("div", { children: [
           /* @__PURE__ */ jsx("h3", { children: x.name }),
-          /* @__PURE__ */ jsx("p", { children: "Find colleges" })
-        ] }),
-        /* @__PURE__ */ jsx("span", { children: "↗" })
+          /* @__PURE__ */ jsxs("p", { children: [
+            "Find colleges ",
+            /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: "→" })
+          ] })
+        ] })
       ] }, x.id)) })
     ] }),
     /* @__PURE__ */ jsx("section", { className: "section section-tint", children: /* @__PURE__ */ jsxs("div", { className: "wrap", children: [
@@ -1402,7 +1897,7 @@ function Directory() {
     /* @__PURE__ */ jsx(Cities, { inline: true }),
     /* @__PURE__ */ jsxs("section", { className: "wrap section", children: [
       /* @__PURE__ */ jsx(SectionTitle, { title: "Featured colleges" }),
-      /* @__PURE__ */ jsx(CollegeGrid, { rows: c.colleges.filter((x) => x.featured) })
+      /* @__PURE__ */ jsx(InstituteGrid, {})
     ] })
   ] });
 }
@@ -1413,25 +1908,23 @@ function Cities({ inline = false }) {
       Intro,
       {
         title: "Explore colleges by location",
-        description: "Browse all study destinations in the demo catalogue."
+        description: "Browse locations in the institution directory."
       }
     ),
     /* @__PURE__ */ jsxs("section", { className: "section wrap", children: [
       /* @__PURE__ */ jsx(SectionTitle, { title: "Cities across India" }),
-      /* @__PURE__ */ jsx("div", { className: "city-grid", children: c.cities.map((x, i) => /* @__PURE__ */ jsxs(
+      /* @__PURE__ */ jsx("div", { className: "city-grid", children: destinations.map((x, i) => /* @__PURE__ */ jsxs(
         Link,
         {
           className: "city-card",
-          to: "/college-search-by-location/" + x.id,
+          to: "/destination/" + x.id,
           children: [
-            /* @__PURE__ */ jsx("span", { className: "city-icon tint-" + i % 5, children: "⌖" }),
+            /* @__PURE__ */ jsx("img", { className: "city-photo", loading: "lazy", src: x.photo, alt: "" }),
             /* @__PURE__ */ jsx("h3", { children: x.name }),
             /* @__PURE__ */ jsxs("p", { children: [
-              x.state,
-              " · ",
-              c.colleges.filter((y) => y.city === x.name).length,
+              x.count,
               " ",
-              "colleges"
+              x.count === 1 ? "institution" : "institutions"
             ] }),
             /* @__PURE__ */ jsx("span", { className: "text-link", children: "Explore →" })
           ]
@@ -1454,6 +1947,10 @@ const filters = [
   ["sort", "Sort by"]
 ];
 function Listing({ route }) {
+  const [params] = useSearchParams();
+  return params.get("demo") === "1" ? /* @__PURE__ */ jsx(DemoListing, { route }) : /* @__PURE__ */ jsx(OfficialListing, { route });
+}
+function DemoListing({ route }) {
   const { catalog: c, compared } = useData();
   const [params, setParams] = useSearchParams(), [limit, setLimit] = useState(12);
   let p = {
@@ -1531,12 +2028,12 @@ function Listing({ route }) {
     /* @__PURE__ */ jsxs(
       Intro,
       {
-        title: route.title,
-        description: route.description,
+        title: "Demo colleges",
+        description: "These fictional profiles are for testing filters and comparisons.",
         crumbs: [["Colleges", "/college"], [route.title]],
         children: [
           route.city && /* @__PURE__ */ jsx(Btn, { to: "/cities", variant: "secondary", children: "Change location" }),
-          /* @__PURE__ */ jsxs(Btn, { to: "/compare", variant: "secondary", children: [
+          /* @__PURE__ */ jsxs(Btn, { to: "/compare?demo=1", variant: "secondary", children: [
             "Compare (",
             compared.length,
             ")"
@@ -1553,7 +2050,7 @@ function Listing({ route }) {
             {
               className: "text-link",
               onClick: () => {
-                setParams({});
+                setParams({ demo: "1" });
                 setLimit(12);
               },
               children: "Reset"
@@ -1605,7 +2102,7 @@ function Listing({ route }) {
             compared.length,
             " selected for comparison"
           ] }),
-          /* @__PURE__ */ jsx(Btn, { to: "/compare", children: "Compare now →" })
+          /* @__PURE__ */ jsx(Btn, { to: "/compare?demo=1", children: "Compare now →" })
         ] })
       ] })
     ] })
@@ -1622,7 +2119,7 @@ const tabs = [
   ["brochure", "Brochure"]
 ];
 function CollegeProfile({ route }) {
-  const { catalog, user, saved, save, compared, compare } = useData(), c = route.college, t = route.tab, base = "/college-info/" + c.id, [reviews, setReviews] = useState([]), f = useForm();
+  const { catalog, user, saved, save, compared, compare } = useData(), c = route.college, photos = c.verifiedCampusPhotos || [], t = route.tab, base = "/college-info/" + c.id, [reviews, setReviews] = useState([]), f = useForm();
   useEffect(() => {
     if (t === "reviews")
       request("/api/reviews?college=" + encodeURIComponent(c.id)).then((r) => setReviews(r.reviews)).catch(() => {
@@ -1722,14 +2219,7 @@ function CollegeProfile({ route }) {
               "✓ ",
               x
             ] }, x)) }),
-            /* @__PURE__ */ jsx(
-              "img",
-              {
-                className: "detail-image",
-                src: "/assets/campus.webp",
-                alt: "Illustrative campus photograph"
-              }
-            )
+            photos.length > 0 && /* @__PURE__ */ jsx("img", { className: "detail-image", src: photos[0], alt: c.name + " campus" })
           ] })
         ] }),
         t === "courses" && /* @__PURE__ */ jsxs("div", { className: "panel", children: [
@@ -1770,8 +2260,8 @@ function CollegeProfile({ route }) {
         ] }),
         t === "gallery" && /* @__PURE__ */ jsxs("div", { className: "panel", children: [
           /* @__PURE__ */ jsx("h2", { children: "Campus gallery" }),
-          /* @__PURE__ */ jsx("p", { children: "Generated illustrative images, not photographs of this fictional institution." }),
-          /* @__PURE__ */ jsx("div", { className: "gallery-grid", children: c.gallery.map((x, i) => /* @__PURE__ */ jsx("a", { href: x, target: "_blank", rel: "noreferrer", children: /* @__PURE__ */ jsx("img", { src: x, alt: "Illustrative campus image " + (i + 1) }) }, x)) })
+          !photos.length && /* @__PURE__ */ jsx("p", { children: "No verified campus photos are available for this profile." }),
+          /* @__PURE__ */ jsx("div", { className: "gallery-grid", children: photos.map((x, i) => /* @__PURE__ */ jsx("a", { href: x, target: "_blank", rel: "noreferrer", children: /* @__PURE__ */ jsx("img", { src: x, alt: c.name + " campus " + (i + 1) }) }, x)) })
         ] }),
         t === "reviews" && /* @__PURE__ */ jsxs("div", { className: "panel", children: [
           /* @__PURE__ */ jsx("h2", { children: "Student reviews" }),
@@ -1788,7 +2278,7 @@ function CollegeProfile({ route }) {
               onSubmit: async (e) => {
                 e.preventDefault();
                 const form = e.target, r = await f.submit("/api/reviews", {
-                  ...fields(form),
+                  ...fields$1(form),
                   college: c.id
                 });
                 if (r) {
@@ -1866,14 +2356,7 @@ function CollegeProfile({ route }) {
             " — sample brochure"
           ] }),
           /* @__PURE__ */ jsx("p", { children: c.description }),
-          /* @__PURE__ */ jsx(
-            "img",
-            {
-              className: "detail-image",
-              src: "/assets/campus.webp",
-              alt: "Campus illustration"
-            }
-          ),
+          photos.length > 0 && /* @__PURE__ */ jsx("img", { className: "detail-image", src: photos[0], alt: c.name + " campus" }),
           /* @__PURE__ */ jsxs("p", { children: [
             c.city,
             ", ",
@@ -1912,7 +2395,7 @@ function CollegeProfile({ route }) {
           }
         ),
         /* @__PURE__ */ jsx(Btn, { variant: "secondary", onClick: () => compare(c.id), children: compared.includes(c.id) ? "✓ Remove from compare" : "⇄ Add to compare" }),
-        /* @__PURE__ */ jsx(Link, { className: "text-link", to: "/compare", children: "Open comparison →" }),
+        /* @__PURE__ */ jsx(Link, { className: "text-link", to: "/compare?demo=1", children: "Open comparison →" }),
         /* @__PURE__ */ jsx("p", { className: "sample-note", children: "All institution information is fictional." })
       ] }) })
     ] }),
@@ -1942,7 +2425,7 @@ function Courses({ route }) {
     /* @__PURE__ */ jsxs("section", { className: "wrap section", children: [
       !cat && /* @__PURE__ */ jsxs(Fragment, { children: [
         /* @__PURE__ */ jsx(SectionTitle, { title: "Subject areas" }),
-        /* @__PURE__ */ jsx("div", { className: "category-grid", children: c.categories.map((x, i) => /* @__PURE__ */ jsx(CategoryCard, { category: x, index: i }, x.id)) })
+        /* @__PURE__ */ jsx("div", { className: "category-grid", children: c.categories.map((x) => /* @__PURE__ */ jsx(CategoryCard, { category: x }, x.id)) })
       ] }),
       /* @__PURE__ */ jsx(
         SectionTitle,
@@ -1974,6 +2457,7 @@ function CourseDetail({ route }) {
     /* @__PURE__ */ jsxs("section", { className: "wrap section detail-layout", children: [
       /* @__PURE__ */ jsxs("div", { className: "detail-main", children: [
         /* @__PURE__ */ jsxs("div", { className: "panel", children: [
+          /* @__PURE__ */ jsx("img", { className: "guide-cover", alt: "", src: "/assets/degrees/" + p.id + ".jpg" }),
           /* @__PURE__ */ jsx("h2", { children: "Programme overview" }),
           /* @__PURE__ */ jsxs("div", { className: "stats-grid", children: [
             /* @__PURE__ */ jsxs("div", { children: [
@@ -2010,7 +2494,7 @@ function CourseDetail({ route }) {
                 ],
                 [
                   "How can I find colleges?",
-                  "Use the Find colleges link and narrow the results by city, mode or fee."
+                  "Use Find colleges to explore institutions and check their official websites."
                 ]
               ]
             }
@@ -2019,6 +2503,7 @@ function CourseDetail({ route }) {
       ] }),
       /* @__PURE__ */ jsxs("aside", { className: "panel", children: [
         /* @__PURE__ */ jsx("h2", { children: "Explore options" }),
+        /* @__PURE__ */ jsx(StudyLinks, { course: p }),
         /* @__PURE__ */ jsx(Btn, { to: "/college/" + p.id, children: "Find colleges" }),
         /* @__PURE__ */ jsx("p", { children: /* @__PURE__ */ jsxs(Link, { to: "/course/" + p.category, children: [
           "More ",
@@ -2027,18 +2512,14 @@ function CourseDetail({ route }) {
         ] }) })
       ] })
     ] }),
-    /* @__PURE__ */ jsxs("section", { className: "wrap section", children: [
-      /* @__PURE__ */ jsx(SectionTitle, { title: "Sample colleges offering " + p.name }),
-      /* @__PURE__ */ jsx(
-        CollegeGrid,
-        {
-          rows: c.colleges.filter((x) => x.courses.some((y) => y.id === p.id)).slice(0, 6)
-        }
-      )
-    ] })
+    /* @__PURE__ */ jsx("section", { className: "wrap section", children: /* @__PURE__ */ jsx(SectionTitle, { title: "Explore institutions for " + p.name, description: "Confirm programme availability on each official website.", action: /* @__PURE__ */ jsx(Btn, { to: "/college/" + p.id, children: "Browse institutions" }) }) })
   ] });
 }
 function Compare() {
+  const [params] = useSearchParams();
+  return params.get("demo") === "1" ? /* @__PURE__ */ jsx(DemoCompare, {}) : /* @__PURE__ */ jsx(CampusCompare, {});
+}
+function DemoCompare() {
   const { catalog: c, compared, setComparison } = useData(), rows = compared.map((id) => c.colleges.find((x) => x.id === id)).filter(Boolean);
   return /* @__PURE__ */ jsxs(Fragment, { children: [
     /* @__PURE__ */ jsx(
@@ -2114,34 +2595,162 @@ function Compare() {
   ] });
 }
 function Exams({ route }) {
-  const { catalog: c } = useData(), e = route.exam;
+  const { catalog: c } = useData(), e = route.exam, guide = examGuides[e?.id];
   return /* @__PURE__ */ jsxs(Fragment, { children: [
-    /* @__PURE__ */ jsx(Intro, { title: route.title, description: route.description }),
+    /* @__PURE__ */ jsx(Intro, { title: route.title, description: guide?.[1] || route.description, crumbs: e ? [["Exams", "/exam"], [e.name]] : void 0 }),
     /* @__PURE__ */ jsx("section", { className: "wrap section", children: e ? /* @__PURE__ */ jsxs("div", { className: "detail-layout", children: [
       /* @__PURE__ */ jsxs("div", { className: "panel", children: [
-        /* @__PURE__ */ jsx("h2", { children: "Exam overview" }),
-        /* @__PURE__ */ jsx("p", { children: e.description }),
+        /* @__PURE__ */ jsx("img", { className: "guide-cover", alt: "", src: "/assets/guides/" + e.id + ".jpg" }),
+        /* @__PURE__ */ jsxs("h2", { children: [
+          "Plan for ",
+          e.name
+        ] }),
         /* @__PURE__ */ jsx("h3", { children: "Eligibility" }),
         /* @__PURE__ */ jsx("p", { children: e.eligibility }),
         /* @__PURE__ */ jsx("h3", { children: "Exam pattern" }),
         /* @__PURE__ */ jsx("p", { children: e.pattern }),
         /* @__PURE__ */ jsx("h3", { children: "Preparation checklist" }),
-        /* @__PURE__ */ jsx("ul", { children: e.preparation.map((x) => /* @__PURE__ */ jsx("li", { children: x }, x)) }),
-        /* @__PURE__ */ jsx("a", { className: "btn", href: e.site, target: "_blank", rel: "noreferrer", children: "Official exam website ↗" })
+        /* @__PURE__ */ jsx(Checklist, { id: e.id, items: e.preparation }),
+        /* @__PURE__ */ jsx("a", { className: "btn", href: guide?.[2] || e.site, target: "_blank", rel: "noreferrer", children: "Official exam website ↗" })
       ] }),
       /* @__PURE__ */ jsxs("aside", { className: "panel", children: [
         /* @__PURE__ */ jsx("h2", { children: "Next steps" }),
+        /* @__PURE__ */ jsx(StudyLinks, { exam: e }),
         /* @__PURE__ */ jsx(Btn, { to: "/exam", variant: "secondary", children: "Browse other exams" }),
         /* @__PURE__ */ jsx("p", { children: "Check official dates and requirements before applying." })
       ] })
-    ] }) : /* @__PURE__ */ jsx("div", { className: "course-grid", children: c.exams.map((x) => /* @__PURE__ */ jsxs("article", { className: "panel", children: [
-      /* @__PURE__ */ jsx("span", { className: "eyebrow", children: x.stream }),
+    ] }) : /* @__PURE__ */ jsx("div", { className: "guide-grid exams", children: c.exams.map((x) => /* @__PURE__ */ jsxs("article", { className: "guide-card", children: [
+      /* @__PURE__ */ jsxs("div", { className: "guide-photo", children: [
+        /* @__PURE__ */ jsx("img", { src: "/assets/guides/" + x.id + ".jpg", width: "960", height: "540", loading: "lazy", alt: "" }),
+        /* @__PURE__ */ jsx("span", { children: x.stream })
+      ] }),
       /* @__PURE__ */ jsx("h3", { children: x.name }),
       /* @__PURE__ */ jsx("p", { children: x.description }),
-      /* @__PURE__ */ jsx(Btn, { to: "/exam/" + x.id, variant: "secondary", children: "Exam guide →" })
+      /* @__PURE__ */ jsx(Btn, { to: "/exam/" + x.id, children: "Exam guide →" })
     ] }, x.id)) }) })
   ] });
 }
+const lessons = {
+  "online-bba": [
+    "A campus café can sell out and still lose money. Start by separating sales revenue from operating costs.",
+    "Contribution per cup equals the selling price minus the cost of ingredients and packaging. It pays fixed costs first.",
+    "A cup sells for ₹50 and costs ₹30 to make. Work out how many cups cover a daily stall rent of ₹600.",
+    "What remains after selling 40 cups, assuming no other costs?",
+    "Each cup contributes ₹20. Thirty cover rent. Forty contribute ₹800, leaving ₹200 after rent."
+  ],
+  "online-bca": [
+    "A library search accepts a title, checks the catalogue and returns matching books. These are the input, processing and output stages.",
+    "Normalising text means converting different representations to a common form. Trim extra spaces and compare both titles in lowercase.",
+    "Write pseudocode to find the title River in a list containing RIVER, Riverbank and The River.",
+    "Which titles match if you use equality instead of a substring search?",
+    "Only RIVER matches after normalisation. The other two contain extra characters."
+  ],
+  "online-mba": [
+    "A delivery team receives more orders than it can ship. Map each stage before deciding where to add staff.",
+    "The bottleneck is the stage with the lowest capacity. It limits total output when every order passes through it.",
+    "Picking handles 60 orders per hour, packing 35 and dispatch 50. Sketch the queue after one hour at full demand.",
+    "If packing capacity rises to 55, which stage limits output?",
+    "Dispatch becomes the constraint at 50 orders per hour. Improving picking alone would have left the original limit unchanged."
+  ],
+  "online-mca": [
+    "Design a database for students who enrol in several courses. Each course can also have several students.",
+    "A junction table stores one row per student and course pair. The two IDs together can identify a unique enrolment.",
+    "Create sample rows for A and B studying maths, with B also taking computing. Count students per course.",
+    "What prevents the same student from enrolling in the same course twice in one term?",
+    "Use a unique constraint on student ID, course ID and term. A later term can then have a separate record."
+  ],
+  "online-mcom": [
+    "A business can make a credit sale today and collect the cash next month. Keep the two events separate in your records.",
+    "An unpaid invoice creates a receivable. Collecting payment increases cash and reduces that receivable.",
+    "Record a ₹9,000 credit sale and a later payment of ₹4,000. Draw columns for cash received and amount outstanding.",
+    "Does the payment create another sale?",
+    "No. It settles part of the original invoice. The remaining receivable is ₹5,000."
+  ],
+  "online-msc": [
+    "A useful research question specifies what changes and what you will measure. Consider the effect of light on a solar panel.",
+    "Control variables help isolate an effect. Keep panel angle, temperature and measurement time consistent when varying light.",
+    "Plan three repeated readings at each light level. Make a table with units and space for the mean.",
+    "Why keep the original readings after calculating the mean?",
+    "The raw values show variation and unusual readings that the mean can conceal."
+  ],
+  "online-ma-english": [
+    "Read this line twice. The station clock swallowed the last minute of summer. Notice the difference between the event and the mood.",
+    "Personification gives a nonhuman object a human action. The verb swallowed makes time feel active and irreversible.",
+    "Rewrite the sentence from the perspective of someone eager to leave. Change the verb and one sensory detail.",
+    "How would replacing swallowed with released change the tone?",
+    "Released suggests freedom or relief. A convincing interpretation connects the chosen word to the speaker’s situation."
+  ],
+  "online-ma-journalism": [
+    "Imagine a new bus service connecting campus to the station. Identify the people affected before writing your lead.",
+    "Separate a confirmed fact from a prediction. A timetable can establish departures, but a shorter commute needs evidence.",
+    "Draft a 30-word lead with a start date, route and attribution. List two questions for commuters.",
+    "Can a single interview establish that every commuter saves time?",
+    "No. Attribute the experience to that person and seek journey data across different times of day."
+  ],
+  "online-msw": [
+    "A student centre wants to improve access to evening study spaces. Start by listening to commuters and resident students separately.",
+    "A needs assessment distinguishes a barrier from a proposed solution. Late closing hours may help some students while transport remains a barrier for others.",
+    "Write three open questions about study routines that do not ask for names or addresses.",
+    "How could you include students who cannot attend an evening meeting?",
+    "Offer daytime sessions and an anonymous written option. Compare which groups each method reaches."
+  ],
+  "dual-digital-marketing": [
+    "Follow a learner from seeing an open-day invitation to registering. Treat each step as a measurable event.",
+    "Click-through rate divides clicks by impressions. Registration conversion divides registrations by visitors.",
+    "A campaign produces 2,000 impressions, 100 visits and 20 registrations. Calculate both rates assuming one visit per click.",
+    "Which denominator measures the landing page’s performance?",
+    "Use 100 visitors. Registration conversion is 20%, while the invitation click-through rate is 5%."
+  ],
+  "dual-finance": [
+    "Build a cash schedule for a student club. A promised sponsorship and money already in the bank affect different dates.",
+    "Closing cash equals opening cash plus receipts minus payments. Carry each closing balance into the next period.",
+    "Start with ₹3,000. Pay ₹2,400 this week and collect ₹2,000 next week. Make two weekly rows.",
+    "Can the club pay an extra ₹800 this week from available cash?",
+    "Only ₹600 remains this week. The receipt next week arrives too late to cover the ₹200 gap."
+  ],
+  "dual-computing": [
+    "A timetable app needs a clear rule for overlapping classes. Agree on whether one class may begin exactly when another ends.",
+    "With end times excluded, intervals overlap when each starts before the other ends.",
+    "Test 9–10 against 10–11, 9:30–10:30 and 8–12. Write the expected result before coding.",
+    "Which pair tests the exact boundary?",
+    "9–10 and 10–11 touch without overlap. The other two intervals both overlap the original class."
+  ],
+  "free-ai": [
+    "A classifier routes support messages to admissions or technical support. Its output is a prediction that can be checked against labelled examples.",
+    "Keep evaluation examples separate from training examples. Otherwise the apparent score may reflect memorisation.",
+    "Label ten fictional enquiries and predict which are ambiguous. Write a rule for forwarding uncertain messages to a person.",
+    "Why might 90% accuracy still be unhelpful?",
+    "If nine out of ten messages are about admissions, always guessing admissions scores 90% and misses every technical issue."
+  ],
+  "free-hospitality": [
+    "A visitor arrives before a reserved room is ready. The first task is to acknowledge the delay and confirm what they need.",
+    "A useful handover records the request, the person responsible and the time of the next update.",
+    "Write a short response offering a waiting area and a specific update time without promising an unconfirmed room.",
+    "What should the next shift know?",
+    "Record what was offered, what the visitor accepted and who will follow up. Leave out unrelated personal details."
+  ],
+  "free-marketing": [
+    "Two groups can value the same product differently. A commuter might choose a course for timing while a beginner values guided practice.",
+    "A positioning statement names an audience, a need and a benefit supported by evidence.",
+    "Write separate invitations to an evening workshop for commuters and beginners. Keep the actual workshop details identical.",
+    "Which promise is easier to verify, flexible learning or live sessions at 7 pm?",
+    "The specific session time can be checked against a schedule. Explain flexibility through concrete options."
+  ],
+  "free-gst": [
+    "Read a practice invoice by identifying the quantity, unit price, taxable value and tax amount.",
+    "For a calculation exercise, multiply the taxable value by the supplied percentage. Use the rate given in the exercise.",
+    "Use a fictional 10% rate on three items priced at ₹200 each. Show the subtotal and tax separately.",
+    "What total should appear on the practice invoice?",
+    "The subtotal is ₹600, the example tax is ₹60 and the total is ₹660. This exercise does not specify the applicable rate for any product."
+  ],
+  "free-excel": [
+    "Set up a sheet with one row per expense and columns for date, category and amount. Keep numbers separate from currency labels.",
+    "SUM adds a range. SUMIF adds only the values whose corresponding category matches your criterion.",
+    "Enter Travel, Books and Travel in B2:B4 and 120, 500 and 80 in C2:C4. Try =SUMIF(B2:B4, B2, C2:C4).",
+    "What should the formula return, and how can you check it?",
+    "The two travel amounts total 200. Filter the category column to Travel and compare the visible rows."
+  ]
+};
 function Blogs({ route }) {
   const { catalog: c } = useData(), a = route.article, [q, setQ] = useState(""), [cat, setCat] = useState("");
   const rows = c.articles.filter(
@@ -2171,7 +2780,12 @@ function Blogs({ route }) {
       ] }),
       /* @__PURE__ */ jsxs("aside", { className: "panel", children: [
         /* @__PURE__ */ jsx("h2", { children: "Related guides" }),
-        c.articles.filter((x) => x.id !== a.id).slice(0, 4).map((x) => /* @__PURE__ */ jsx("p", { children: /* @__PURE__ */ jsxs(Link, { className: "text-link", to: "/blogs/" + x.id, children: [
+        /* @__PURE__ */ jsxs("div", { className: "resource-list", children: [
+          /* @__PURE__ */ jsx(Link, { to: "/course", children: "Explore degree guides" }),
+          /* @__PURE__ */ jsx(Link, { to: "/exam", children: "Plan an entrance exam" }),
+          /* @__PURE__ */ jsx(Link, { to: "/compare", children: "Compare colleges" })
+        ] }),
+        c.articles.filter((x) => x.id !== a.id).sort((x, y) => Number(y.category === a.category) - Number(x.category === a.category)).slice(0, 4).map((x) => /* @__PURE__ */ jsx("p", { children: /* @__PURE__ */ jsxs(Link, { className: "text-link", to: "/blogs/" + x.id, children: [
           x.title,
           " →"
         ] }) }, x.id))
@@ -2203,7 +2817,7 @@ function Blogs({ route }) {
   ] });
 }
 function Videos({ route }) {
-  const { catalog: c } = useData(), v = route.video;
+  const { catalog: c } = useData(), v = route.video, [playing, setPlaying] = useState(null);
   return /* @__PURE__ */ jsxs(Fragment, { children: [
     /* @__PURE__ */ jsx(Intro, { title: route.title, description: route.description }),
     /* @__PURE__ */ jsx("section", { className: "wrap section", children: v ? /* @__PURE__ */ jsxs("div", { className: "detail-layout", children: [
@@ -2214,7 +2828,7 @@ function Videos({ route }) {
             controls: true,
             playsInline: true,
             preload: "metadata",
-            poster: "/assets/campus.webp",
+            poster: "/assets/covers/" + v.id + ".jpg",
             src: "/assets/videos/" + v.id + ".mp4",
             "aria-label": v.title
           }
@@ -2223,34 +2837,50 @@ function Videos({ route }) {
         /* @__PURE__ */ jsx("ol", { className: "steps", children: v.steps.map((x) => /* @__PURE__ */ jsx("li", { children: x }, x)) })
       ] }),
       /* @__PURE__ */ jsxs("aside", { className: "panel", children: [
+        /* @__PURE__ */ jsx("h2", { children: "Try it yourself" }),
+        /* @__PURE__ */ jsx("div", { className: "resource-list", children: /* @__PURE__ */ jsx(Link, { to: v.id === "compare-colleges" ? "/compare" : v.id === "application-guide" ? "/blogs/admission-checklist" : "/colleges", children: "Open the matching tool →" }) }),
         /* @__PURE__ */ jsx("h2", { children: "Other video guides" }),
         c.videos.filter((x) => x.id !== v.id).map((x) => /* @__PURE__ */ jsx("p", { children: /* @__PURE__ */ jsxs(Link, { to: "/videos/" + x.id, children: [
           x.title,
           " →"
         ] }) }, x.id))
       ] })
-    ] }) : /* @__PURE__ */ jsx("div", { className: "article-grid", children: c.videos.map((x, i) => /* @__PURE__ */ jsxs("article", { className: "article-card", children: [
-      /* @__PURE__ */ jsxs(
-        Link,
+    ] }) : /* @__PURE__ */ jsx("div", { className: "article-grid", children: c.videos.map((x) => /* @__PURE__ */ jsxs("article", { className: "article-card", children: [
+      /* @__PURE__ */ jsx("div", { className: "video-preview", children: playing === x.id ? /* @__PURE__ */ jsx(
+        "video",
         {
-          className: "article-art tint-" + i,
-          to: "/videos/" + x.id,
-          children: [
-            /* @__PURE__ */ jsx("span", { className: "play-symbol", children: "▶" }),
-            /* @__PURE__ */ jsx("span", { children: "Video guide" })
-          ]
+          controls: true,
+          playsInline: true,
+          autoPlay: true,
+          "aria-label": x.title,
+          src: "/assets/videos/" + x.id + ".mp4",
+          onEnded: () => setPlaying(null)
         }
-      ),
+      ) : /* @__PURE__ */ jsxs("button", { type: "button", onClick: () => setPlaying(x.id), "aria-label": "Play " + x.title, children: [
+        /* @__PURE__ */ jsx("img", { src: "/assets/covers/" + x.id + ".jpg", alt: "", width: "960", height: "540" }),
+        /* @__PURE__ */ jsx("span", { className: "preview-play", "aria-hidden": "true", children: "▶" }),
+        /* @__PURE__ */ jsx("span", { className: "preview-time", children: "0:15" })
+      ] }) }),
       /* @__PURE__ */ jsxs("div", { className: "article-body", children: [
         /* @__PURE__ */ jsx("h3", { children: x.title }),
         /* @__PURE__ */ jsx("p", { children: x.description }),
-        /* @__PURE__ */ jsx(Btn, { to: "/videos/" + x.id, variant: "secondary", children: "Watch guide →" })
+        /* @__PURE__ */ jsx(Btn, { to: "/videos/" + x.id, variant: "secondary", children: "View guide →" })
       ] })
     ] }, x.id)) }) })
   ] });
 }
 function Learning({ route }) {
-  const { catalog: c, user, notify } = useData(), l = route.learning, i = route.lesson, f = useForm();
+  const { catalog: c, user, notify } = useData(), l = route.learning, i = route.lesson, material = lessons[l?.id], [completed, setCompleted] = useState([]), f = useForm();
+  useEffect(() => {
+    if (!l || !user) return;
+    let active = true;
+    request("/api/portal").then((data) => {
+      if (active) setCompleted(data.learning.find((row) => row.course === l.id)?.completed || []);
+    }).catch(() => notify("Unable to load lesson progress."));
+    return () => {
+      active = false;
+    };
+  }, [l, user, notify]);
   const kind = route.path === "/dual-degree" ? "dual" : route.path === "/free-courses" ? "free" : "online";
   return /* @__PURE__ */ jsxs(Fragment, { children: [
     /* @__PURE__ */ jsx(Intro, { title: route.title, description: route.description }),
@@ -2264,23 +2894,22 @@ function Learning({ route }) {
             l.lessons.length
           ] }),
           /* @__PURE__ */ jsx("h2", { children: l.lessons[i] }),
-          /* @__PURE__ */ jsxs("p", { children: [
-            "Explore the fundamentals of ",
-            l.name.toLowerCase(),
-            ".",
-            " ",
-            l.description,
-            "."
+          /* @__PURE__ */ jsx("p", { children: material?.[i] || l.description }),
+          i === 3 && material && /* @__PURE__ */ jsxs("details", { className: "notice", children: [
+            /* @__PURE__ */ jsx("summary", { children: "Check your answer" }),
+            /* @__PURE__ */ jsx("p", { children: material[4] })
           ] }),
-          /* @__PURE__ */ jsx("h3", { children: "Practice activity" }),
-          /* @__PURE__ */ jsx("p", { children: "Write down three concepts you want to investigate, look for reputable learning material, and describe how each concept applies to your goals." }),
+          i > 0 && /* @__PURE__ */ jsx(Link, { className: "text-link", to: "/learning/" + l.id + "/lesson/" + (i - 1), children: "← Previous lesson" }),
           /* @__PURE__ */ jsxs("div", { className: "intro-actions", children: [
             user ? /* @__PURE__ */ jsx(
               Btn,
               {
-                disabled: f.busy,
-                onClick: () => f.submit("/api/learning", { id: l.id, lesson: i }),
-                children: "Mark complete"
+                disabled: f.busy || completed.includes(i),
+                onClick: async () => {
+                  const result = await f.submit("/api/learning", { id: l.id, lesson: i });
+                  if (result) setCompleted(result.completed);
+                },
+                children: completed.includes(i) ? "Completed" : "Mark complete"
               }
             ) : /* @__PURE__ */ jsx(Btn, { to: "/login", children: "Sign in to save progress" }),
             i + 1 < l.lessons.length && /* @__PURE__ */ jsx(
@@ -2308,7 +2937,9 @@ function Learning({ route }) {
           /* @__PURE__ */ jsxs("span", { children: [
             k + 1,
             ". ",
-            x
+            x,
+            " ",
+            completed.includes(k) && " (complete)"
           ] }),
           " ",
           "→"
@@ -2316,7 +2947,16 @@ function Learning({ route }) {
       ] }),
       /* @__PURE__ */ jsxs("aside", { className: "panel", children: [
         /* @__PURE__ */ jsx("h2", { children: "Your progress" }),
-        /* @__PURE__ */ jsx("p", { children: "Sign in to keep track of completed demo lessons." }),
+        user ? /* @__PURE__ */ jsxs("div", { className: "study-plan", children: [
+          /* @__PURE__ */ jsx("progress", { value: completed.length, max: l.lessons.length, "aria-label": "Lessons completed" }),
+          /* @__PURE__ */ jsxs("p", { children: [
+            completed.length,
+            " of ",
+            l.lessons.length,
+            " complete"
+          ] }),
+          completed.length === l.lessons.length && /* @__PURE__ */ jsx(Link, { to: "/free-courses", children: "Explore another pathway" })
+        ] }) : /* @__PURE__ */ jsx("p", { children: "Sign in to keep track of completed lessons." }),
         /* @__PURE__ */ jsx(Btn, { to: "/user-dashboard/learning", variant: "secondary", children: "My learning" })
       ] })
     ] }) : /* @__PURE__ */ jsxs(Fragment, { children: [
@@ -2333,8 +2973,11 @@ function Learning({ route }) {
         },
         to
       )) }) }),
-      /* @__PURE__ */ jsx("div", { className: "course-grid", children: c.learning.filter((x) => x.kind === kind).map((x) => /* @__PURE__ */ jsxs("article", { className: "panel", children: [
-        /* @__PURE__ */ jsx("span", { className: "eyebrow", children: x.kind }),
+      /* @__PURE__ */ jsx("div", { className: "guide-grid learning-cards", children: c.learning.filter((x) => x.kind === kind).map((x) => /* @__PURE__ */ jsxs("article", { className: "guide-card", children: [
+        /* @__PURE__ */ jsxs(Link, { className: "guide-photo", to: "/learning/" + x.id, "aria-label": "Explore " + x.name, children: [
+          /* @__PURE__ */ jsx("img", { loading: "lazy", src: "/assets/covers/" + x.id + ".jpg", alt: "", width: "960", height: "540" }),
+          /* @__PURE__ */ jsx("span", { children: x.kind === "dual" ? "Dual degree" : x.kind })
+        ] }),
         /* @__PURE__ */ jsx("h3", { children: x.name }),
         /* @__PURE__ */ jsx("p", { children: x.description }),
         /* @__PURE__ */ jsxs("p", { className: "muted", children: [
@@ -2355,9 +2998,9 @@ function ContactForm({ route, topic, endpoint = "/api/inquiries" }) {
       onSubmit: async (e) => {
         e.preventDefault();
         const form = e.target, r = await f.submit(endpoint, {
-          ...fields(form),
+          ...fields$1(form),
           consent: true,
-          topic: topic || fields(form).topic
+          topic: topic || fields$1(form).topic
         });
         if (r) form.reset();
       },
@@ -2409,37 +3052,50 @@ function Scholarships({ route }) {
         tag: "Illustrative funding options"
       }
     ),
-    /* @__PURE__ */ jsx("section", { className: "wrap section", children: s ? /* @__PURE__ */ jsxs("div", { className: "detail-layout", children: [
-      /* @__PURE__ */ jsxs("div", { className: "panel", children: [
-        /* @__PURE__ */ jsx("h2", { children: s.name }),
-        /* @__PURE__ */ jsx("p", { children: s.description }),
-        /* @__PURE__ */ jsx("h3", { children: "Sample award" }),
-        /* @__PURE__ */ jsx("p", { children: s.amount }),
-        /* @__PURE__ */ jsx("h3", { children: "Eligibility" }),
-        /* @__PURE__ */ jsx("p", { children: s.eligibility }),
-        /* @__PURE__ */ jsx("h3", { children: "Suggested documents" }),
-        /* @__PURE__ */ jsx("ul", { children: s.documents.map((x) => /* @__PURE__ */ jsx("li", { children: x }, x)) }),
-        route.kind !== "scholarship-apply" && /* @__PURE__ */ jsx(Btn, { to: "/scholarship/" + s.id + "/apply", children: "Request details →" })
+    /* @__PURE__ */ jsxs("section", { className: "wrap section", children: [
+      /* @__PURE__ */ jsxs("div", { className: "panel funding-links", children: [
+        /* @__PURE__ */ jsxs("div", { children: [
+          /* @__PURE__ */ jsx("h2", { children: "National Scholarship Portal" }),
+          /* @__PURE__ */ jsx("p", { children: "Check available schemes, student registration and renewal on the government portal. The grants below are practice examples." })
+        ] }),
+        /* @__PURE__ */ jsx("a", { className: "btn", href: "https://scholarships.gov.in/Students", target: "_blank", rel: "noreferrer", children: "Visit official portal &nearr;" })
       ] }),
-      route.kind === "scholarship-apply" ? /* @__PURE__ */ jsx(
-        ContactForm,
-        {
-          route,
-          topic: s.name,
-          endpoint: "/api/scholarship-apply"
-        }
-      ) : /* @__PURE__ */ jsxs("aside", { className: "panel", children: [
-        /* @__PURE__ */ jsx("h2", { children: "Before applying" }),
-        /* @__PURE__ */ jsx("p", { children: "No grants are offered through this local demo. Verify actual eligibility and funding from official sources." }),
-        /* @__PURE__ */ jsx(Btn, { to: "/scholarship", variant: "secondary", children: "All scholarships" })
-      ] })
-    ] }) : /* @__PURE__ */ jsx("div", { className: "course-grid", children: c.scholarships.map((x) => /* @__PURE__ */ jsxs("article", { className: "panel scholarship-card", children: [
-      /* @__PURE__ */ jsx("span", { className: "category-icon tint-2", children: "✦" }),
-      /* @__PURE__ */ jsx("h3", { children: x.name }),
-      /* @__PURE__ */ jsx("strong", { children: x.amount }),
-      /* @__PURE__ */ jsx("p", { children: x.description }),
-      /* @__PURE__ */ jsx(Btn, { to: "/scholarship/" + x.id, variant: "secondary", children: "View details →" })
-    ] }, x.id)) }) })
+      s ? /* @__PURE__ */ jsxs("div", { className: "detail-layout", children: [
+        /* @__PURE__ */ jsxs("div", { className: "panel", children: [
+          /* @__PURE__ */ jsx("img", { className: "guide-cover", alt: "", src: "/assets/guides/" + s.id + ".jpg" }),
+          /* @__PURE__ */ jsx("h2", { children: s.name }),
+          /* @__PURE__ */ jsx("p", { children: s.description }),
+          /* @__PURE__ */ jsx("h3", { children: "Sample award" }),
+          /* @__PURE__ */ jsx("p", { children: s.amount }),
+          /* @__PURE__ */ jsx("h3", { children: "Eligibility" }),
+          /* @__PURE__ */ jsx("p", { children: s.eligibility }),
+          /* @__PURE__ */ jsx("h3", { children: "Suggested documents" }),
+          /* @__PURE__ */ jsx(Checklist, { id: s.id, items: s.documents }),
+          route.kind !== "scholarship-apply" && /* @__PURE__ */ jsx(Btn, { to: "/scholarship/" + s.id + "/apply", children: "Request details →" })
+        ] }),
+        route.kind === "scholarship-apply" ? /* @__PURE__ */ jsx(
+          ContactForm,
+          {
+            route,
+            topic: s.name,
+            endpoint: "/api/scholarship-apply"
+          }
+        ) : /* @__PURE__ */ jsxs("aside", { className: "panel", children: [
+          /* @__PURE__ */ jsx("h2", { children: "Before applying" }),
+          /* @__PURE__ */ jsx("p", { children: "No grants are offered through this local demo. Verify actual eligibility and funding from official sources." }),
+          /* @__PURE__ */ jsx(Btn, { to: "/scholarship", variant: "secondary", children: "All scholarships" })
+        ] })
+      ] }) : /* @__PURE__ */ jsx("div", { className: "guide-grid scholarships", children: c.scholarships.map((x) => /* @__PURE__ */ jsxs("article", { className: "guide-card", children: [
+        /* @__PURE__ */ jsxs("div", { className: "guide-photo", children: [
+          /* @__PURE__ */ jsx("img", { src: "/assets/guides/" + x.id + ".jpg", width: "960", height: "540", loading: "lazy", alt: "" }),
+          /* @__PURE__ */ jsx("span", { children: "Sample grant" })
+        ] }),
+        /* @__PURE__ */ jsx("h3", { children: x.name }),
+        /* @__PURE__ */ jsx("strong", { children: x.amount }),
+        /* @__PURE__ */ jsx("p", { children: x.description }),
+        /* @__PURE__ */ jsx(Btn, { to: "/scholarship/" + x.id, children: "View details →" })
+      ] }, x.id)) })
+    ] })
   ] });
 }
 const helpFaq = [
@@ -2457,7 +3113,7 @@ const helpFaq = [
   ],
   [
     "Are the institutions and fees real?",
-    "No, the catalogue is fictional. Verify actual admission information with official institutions."
+    "The directory links to real institutions. Practice applications and sample fees are fictional. Confirm fees on the official website."
   ],
   [
     "Will my money be charged?",
@@ -2476,7 +3132,7 @@ const policies = {
     ],
     [
       "Sessions",
-      "A local HTTP-only cookie records authentication. The comparison list is stored in browser local storage."
+      "A local HTTP-only cookie records authentication. This browser remembers student names and mobile numbers for sign-in, plus comparisons and checklist progress. Clear site data to remove these local details."
     ],
     [
       "External services",
@@ -2516,7 +3172,7 @@ const policies = {
   "/image-credits": [
     [
       "Image sources",
-      "Campus and student imagery is generated for this project, not documentation of a real listed institution. Video guides use original text and silent visuals."
+      "Institution profiles link to their original photographs on institute websites. Course and guide photos from Unsplash illustrate subjects. Demo imagery does not identify specific campuses."
     ]
   ]
 };
@@ -2535,8 +3191,11 @@ function Info({ route }) {
       ),
       /* @__PURE__ */ jsxs("aside", { className: "panel", children: [
         /* @__PURE__ */ jsx("h2", { children: "Support information" }),
-        /* @__PURE__ */ jsx("p", { children: "hello@chagans-education.example" }),
-        /* @__PURE__ */ jsx("p", { children: "+91 00000 00000 (dummy)" }),
+        /* @__PURE__ */ jsxs("div", { className: "resource-list", children: [
+          /* @__PURE__ */ jsx(Link, { to: "/user-dashboard/update", children: "Edit your profile" }),
+          /* @__PURE__ */ jsx(Link, { to: "/user-dashboard/change-password", children: "Change password" }),
+          /* @__PURE__ */ jsx(Link, { to: "/user-dashboard/enquiry", children: "My enquiries" })
+        ] }),
         /* @__PURE__ */ jsx("p", { children: "Requests are saved in the local admin panel. No message is sent externally." }),
         /* @__PURE__ */ jsx(Btn, { to: "/help", variant: "secondary", children: "Help centre" })
       ] })
@@ -2646,7 +3305,7 @@ function Apply({ route }) {
           className: "panel form-panel",
           onSubmit: async (e) => {
             e.preventDefault();
-            const values = fields(e.target);
+            const values = fields$1(e.target);
             let r = await f.submit("/api/applications", {
               ...values,
               consent: true,
@@ -2796,7 +3455,7 @@ function Lookup({ route }) {
           className: "panel form-panel",
           onSubmit: async (e) => {
             e.preventDefault();
-            const r = await f.submit("/api/lookup", fields(e.target));
+            const r = await f.submit("/api/lookup", fields$1(e.target));
             if (r) setApp(r.application);
             else setApp(null);
           },
@@ -2840,7 +3499,14 @@ function Lookup({ route }) {
   ] });
 }
 function Auth({ route }) {
-  const { setUser, setSaved } = useData(), nav = useNavigate(), f = useForm(), register = route.kind === "register";
+  const { setUser, setSaved } = useData(), nav = useNavigate(), f = useForm(), register = route.kind === "register", createdPhone = useLocation().state?.createdPhone, [phone, setPhone] = useState(register ? "" : createdPhone || ""), [emailLogin, setEmailLogin] = useState(false), [verified, setVerified] = useState(null);
+  const ready = register || emailLogin || phone.length === 10;
+  const name = !register && !emailLogin ? rememberedName(phone) : "";
+  useEffect(() => {
+    if (!verified) return;
+    const timer = setTimeout(() => nav(verified.redirect, { replace: true }), 950);
+    return () => clearTimeout(timer);
+  }, [verified, nav]);
   return /* @__PURE__ */ jsx("section", { className: "auth-section", children: /* @__PURE__ */ jsxs("div", { className: "wrap auth-grid", children: [
     /* @__PURE__ */ jsxs("div", { className: "auth-image", children: [
       /* @__PURE__ */ jsx("img", { src: "/assets/campus.webp", alt: "Illustrative campus" }),
@@ -2849,14 +3515,15 @@ function Auth({ route }) {
         /* @__PURE__ */ jsx("p", { children: "Discover, compare and keep track of your next steps." })
       ] })
     ] }),
-    /* @__PURE__ */ jsxs(
+    /* @__PURE__ */ jsx(
       "form",
       {
         className: "panel auth-form",
         onSubmit: async (e) => {
           e.preventDefault();
-          let values = fields(e.target);
-          if (register && values.password !== values.confirm) {
+          if (!ready || f.busy || verified) return;
+          const { confirm, ...values } = fields$1(e.currentTarget);
+          if (register && values.password !== confirm) {
             f.setMessage("Passwords do not match.");
             return;
           }
@@ -2864,53 +3531,107 @@ function Auth({ route }) {
             register ? "/api/register" : "/api/login",
             { ...values, consent: register }
           );
+          if (r && register) {
+            rememberStudent(r.profile);
+            setUser(null);
+            setSaved([]);
+            nav("/login", { replace: true, state: { createdPhone: r.profile.phone } });
+            return;
+          }
           if (r) {
             setUser(r.user);
-            request("/api/me").then((x) => setSaved(x.saved || []));
-            nav(r.redirect);
+            setSaved([]);
+            request("/api/me").then((x) => setSaved(x.saved || [])).catch(() => {
+            });
+            setVerified(r);
           }
         },
-        children: [
+        children: verified ? /* @__PURE__ */ jsxs("div", { className: "auth-verified", role: "status", children: [
+          /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: "✓" }),
+          /* @__PURE__ */ jsx("h2", { children: "Password verified" }),
+          /* @__PURE__ */ jsxs("p", { children: [
+            "Welcome, ",
+            verified.user.name
+          ] })
+        ] }) : /* @__PURE__ */ jsxs(Fragment, { children: [
           /* @__PURE__ */ jsx("span", { className: "eyebrow", children: "CHAGAN'S EDUCATION" }),
-          /* @__PURE__ */ jsx("h1", { children: register ? "Create an account" : "Welcome back" }),
-          /* @__PURE__ */ jsx("p", { children: register ? "Create a local test student account." : "Sign in to your student or admin account." }),
+          /* @__PURE__ */ jsx("h1", { children: register ? "Create an account" : createdPhone ? "Sign in" : "Welcome back" }),
+          /* @__PURE__ */ jsx("p", { children: register ? "Your name and mobile number will be remembered on this browser." : createdPhone && !emailLogin && phone === createdPhone ? "Account created. Enter your password to sign in." : emailLogin ? "Sign in with your registered email." : "Enter your registered mobile number." }),
           register && /* @__PURE__ */ jsxs("label", { children: [
             "Full name",
             /* @__PURE__ */ jsx("input", { name: "name", required: true, minLength: "2" })
           ] }),
-          /* @__PURE__ */ jsxs("label", { children: [
+          (register || emailLogin) && /* @__PURE__ */ jsxs("label", { children: [
             "Email address",
-            /* @__PURE__ */ jsx("input", { type: "email", name: "email", required: true, autoComplete: "email" })
+            /* @__PURE__ */ jsx("input", { type: "email", name: "email", required: true, autoComplete: register ? "email" : "username" })
           ] }),
-          register && /* @__PURE__ */ jsxs("label", { children: [
-            "Phone (optional)",
-            /* @__PURE__ */ jsx("input", { type: "tel", name: "phone" })
+          !emailLogin && /* @__PURE__ */ jsxs("label", { children: [
+            "Mobile number",
+            /* @__PURE__ */ jsx(
+              "input",
+              {
+                type: "tel",
+                name: "phone",
+                inputMode: "numeric",
+                required: true,
+                pattern: "[0-9]{10}",
+                title: "Enter your 10-digit mobile number",
+                placeholder: "10-digit mobile number",
+                autoComplete: register ? "tel-national" : "username",
+                readOnly: f.busy,
+                value: phone,
+                onChange: (e) => {
+                  const digits = e.target.value.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
+                  setPhone(digits);
+                  f.setMessage("");
+                }
+              }
+            )
           ] }),
-          /* @__PURE__ */ jsxs("label", { children: [
-            "Password",
+          name && /* @__PURE__ */ jsxs("div", { className: "auth-welcome", role: "status", children: [
+            "Welcome, ",
+            /* @__PURE__ */ jsx("strong", { children: name })
+          ] }),
+          ready && /* @__PURE__ */ jsxs("label", { children: [
+            "Password ",
+            register && "(minimum 6 characters)",
             /* @__PURE__ */ jsx(
               "input",
               {
                 name: "password",
                 type: "password",
-                minLength: register ? 10 : void 0,
+                minLength: 6,
+                maxLength: 128,
                 required: true,
                 autoComplete: register ? "new-password" : "current-password"
               }
             )
-          ] }),
+          ] }, register ? "signup" : emailLogin ? "email" : phone),
           register && /* @__PURE__ */ jsxs(Fragment, { children: [
             /* @__PURE__ */ jsxs("label", { children: [
               "Confirm password",
-              /* @__PURE__ */ jsx("input", { name: "confirm", type: "password", required: true, minLength: "10" })
+              /* @__PURE__ */ jsx("input", { name: "confirm", type: "password", autoComplete: "new-password", required: true, minLength: 6, maxLength: 128 })
             ] }),
             /* @__PURE__ */ jsx(Consent, {})
           ] }),
-          /* @__PURE__ */ jsxs(Btn, { disabled: f.busy, children: [
-            register ? "Create account" : "Sign in",
+          /* @__PURE__ */ jsxs(Btn, { disabled: f.busy || !ready, children: [
+            f.busy ? "Please wait..." : register ? "Create account" : "Sign in",
             " →"
           ] }),
           /* @__PURE__ */ jsx(FormMessage, { state: f }),
+          !register && /* @__PURE__ */ jsx(
+            "button",
+            {
+              type: "button",
+              className: "text-link",
+              disabled: f.busy,
+              onClick: () => {
+                setEmailLogin(!emailLogin);
+                f.setMessage("");
+              },
+              children: emailLogin ? "Use mobile number" : "Use email instead"
+            }
+          ),
           register ? /* @__PURE__ */ jsxs("p", { children: [
             "Already registered? ",
             /* @__PURE__ */ jsx(Link, { to: "/login", children: "Sign in" })
@@ -2921,12 +3642,16 @@ function Auth({ route }) {
               /* @__PURE__ */ jsx(Link, { to: "/register", children: "Create account" })
             ] })
           ] })
-        ]
+        ] })
       }
     )
   ] }) });
 }
 function Advisor() {
+  const [params] = useSearchParams();
+  return params.get("demo") === "1" ? /* @__PURE__ */ jsx(DemoAdvisor, {}) : /* @__PURE__ */ jsx(DirectoryAdvisor, {});
+}
+function DemoAdvisor() {
   const { catalog: c } = useData(), f = useForm(), [step, setStep] = useState(0), [v, setV] = useState({
     level: "",
     category: "",
@@ -3077,6 +3802,122 @@ function Advisor() {
     ] })
   ] });
 }
+async function preparePhoto(file) {
+  if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 8 * 1024 * 1024)
+    throw Error("Choose a PNG, JPG or WebP image up to 8 MB.");
+  const image = await createImageBitmap(file).catch(() => null);
+  if (!image) throw Error("Unable to read this photo. Choose another image.");
+  try {
+    const canvas = document.createElement("canvas");
+    const size = Math.min(image.width, image.height);
+    canvas.width = canvas.height = Math.min(384, size);
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "white";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(
+      image,
+      (image.width - size) / 2,
+      (image.height - size) / 2,
+      size,
+      size,
+      0,
+      0,
+      canvas.width,
+      canvas.height
+    );
+    return canvas.toDataURL("image/jpeg", 0.86);
+  } finally {
+    image.close();
+  }
+}
+function details(user) {
+  const { name, phone, city, avatar } = user;
+  return { name, phone: phone || "", city: city || "", avatar: avatar || "" };
+}
+function ProfileEditor() {
+  const { user, setUser, catalog } = useData();
+  const [draft, setDraft] = useState(() => details(user));
+  const [processing, setProcessing] = useState(false);
+  const [error, setError] = useState("");
+  const picker = useRef(null);
+  const form = useForm();
+  const changed = Object.keys(draft).some((key2) => draft[key2] !== (user[key2] || ""));
+  const busy = processing || form.busy;
+  function update(key2, value) {
+    form.setMessage("");
+    setError("");
+    setDraft((old) => ({ ...old, [key2]: value }));
+  }
+  async function selectPhoto(event) {
+    const file = event.target.files[0];
+    event.target.value = "";
+    if (!file) return;
+    setProcessing(true);
+    form.setMessage("");
+    try {
+      update("avatar", await preparePhoto(file));
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setProcessing(false);
+    }
+  }
+  async function submit(event) {
+    event.preventDefault();
+    if (!changed || busy) return;
+    setError("");
+    const result = await form.submit("/api/profile", draft);
+    if (result) {
+      setUser(result.user);
+      setDraft(details(result.user));
+    }
+  }
+  return /* @__PURE__ */ jsxs("form", { className: "panel profile-editor", onSubmit: submit, children: [
+    /* @__PURE__ */ jsx("h2", { children: "Edit profile" }),
+    /* @__PURE__ */ jsxs("fieldset", { disabled: busy, children: [
+      /* @__PURE__ */ jsxs("div", { className: "profile-photo", children: [
+        /* @__PURE__ */ jsx("div", { className: "avatar-preview", children: draft.avatar ? /* @__PURE__ */ jsx("img", { src: draft.avatar, alt: "Profile preview" }) : (draft.name.trim()[0] || user.name[0]).toUpperCase() }),
+        /* @__PURE__ */ jsxs("div", { children: [
+          /* @__PURE__ */ jsx("input", { hidden: true, ref: picker, type: "file", accept: "image/jpeg,image/png,image/webp", onChange: selectPhoto, "aria-label": "Choose profile photo" }),
+          /* @__PURE__ */ jsx(Btn, { type: "button", variant: "secondary small", onClick: () => picker.current.click(), children: processing ? "Preparing..." : draft.avatar ? "Change photo" : "Upload photo" }),
+          draft.avatar && /* @__PURE__ */ jsx("button", { type: "button", className: "text-link", onClick: () => update("avatar", ""), children: "Remove" }),
+          /* @__PURE__ */ jsx("p", { children: "JPG, PNG or WebP up to 8 MB. Photos are cropped to a square." })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "profile-fields", children: [
+        /* @__PURE__ */ jsxs("label", { children: [
+          "Full name",
+          /* @__PURE__ */ jsx("input", { name: "name", autoComplete: "name", value: draft.name, required: true, minLength: 2, maxLength: 100, onChange: (e) => update("name", e.target.value) })
+        ] }),
+        /* @__PURE__ */ jsxs("label", { children: [
+          "Email address",
+          /* @__PURE__ */ jsx("input", { type: "email", readOnly: true, value: user.email })
+        ] }),
+        /* @__PURE__ */ jsxs("label", { children: [
+          "Mobile number",
+          /* @__PURE__ */ jsx("input", { name: "phone", type: "tel", autoComplete: "tel-national", inputMode: "numeric", pattern: "[0-9]{10}", title: "Enter a 10-digit mobile number", value: draft.phone, required: true, onChange: (e) => update("phone", e.target.value.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "")) }),
+          /* @__PURE__ */ jsx("small", { children: "Use this number to sign in after saving." })
+        ] }),
+        /* @__PURE__ */ jsxs("label", { children: [
+          "City",
+          /* @__PURE__ */ jsx("input", { name: "city", autoComplete: "address-level2", list: "profile-cities", value: draft.city, maxLength: 80, onChange: (e) => update("city", e.target.value), placeholder: "Choose or type your city" }),
+          /* @__PURE__ */ jsx("datalist", { id: "profile-cities", children: catalog.cities.map((city) => /* @__PURE__ */ jsx("option", { value: city.name }, city.id)) })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "profile-actions", children: [
+        /* @__PURE__ */ jsx(Btn, { disabled: !changed || busy, children: form.busy ? "Saving..." : "Save changes" }),
+        /* @__PURE__ */ jsx(Btn, { type: "button", variant: "secondary", disabled: !changed && !error, onClick: () => {
+          setDraft(details(user));
+          setError("");
+          form.setMessage("");
+        }, children: "Cancel" }),
+        changed && !busy && /* @__PURE__ */ jsx("small", { children: "Unsaved changes" })
+      ] })
+    ] }),
+    error && /* @__PURE__ */ jsx("p", { role: "alert", className: "form-message error", children: error }),
+    /* @__PURE__ */ jsx("div", { "aria-live": "polite", children: /* @__PURE__ */ jsx(FormMessage, { state: form }) })
+  ] });
+}
 function useLoad(path, enabled) {
   const [data, setData] = useState(null), [error, setError] = useState("");
   function refresh() {
@@ -3148,7 +3989,7 @@ function NavPortal({ admin, tab, children }) {
   ] });
 }
 function Portal({ route }) {
-  const { catalog: c, user, setUser, setSaved } = useData(), nav = useNavigate(), f = useForm(), s = useLoad("/api/portal", Boolean(user)), d = s.data, t = route.tab, [avatar, setAvatar] = useState(void 0);
+  const { catalog: c, user, setUser, setSaved, saved } = useData(), nav = useNavigate(), f = useForm(), s = useLoad("/api/portal", Boolean(user)), d = s.data, t = route.tab;
   if (!user) return /* @__PURE__ */ jsx(AccountGate, {});
   return /* @__PURE__ */ jsxs(Fragment, { children: [
     /* @__PURE__ */ jsx(
@@ -3164,14 +4005,17 @@ function Portal({ route }) {
       !d && t !== "logout" ? /* @__PURE__ */ jsx("p", { children: "Loading your workspace…" }) : /* @__PURE__ */ jsxs(Fragment, { children: [
         t === "dashboard" && /* @__PURE__ */ jsxs(Fragment, { children: [
           /* @__PURE__ */ jsx("div", { className: "stats-grid panel", children: [
-            [d.applications.length, "Applications"],
-            [d.saved.length, "Saved colleges"],
-            [d.inquiries.length, "Enquiries"],
-            [d.learning.length, "Learning pathways"]
-          ].map(([n, l]) => /* @__PURE__ */ jsxs("div", { children: [
+            [d.applications.length, "Applications", "my-college"],
+            [saved.length, "Saved colleges", "popular-college"],
+            [d.inquiries.length, "Enquiries", "enquiry"],
+            [d.learning.length, "Learning pathways", "learning"]
+          ].map(([n, label, tab]) => /* @__PURE__ */ jsx("div", { children: /* @__PURE__ */ jsxs(Link, { to: "/user-dashboard/" + tab, children: [
             /* @__PURE__ */ jsx("strong", { children: n }),
-            /* @__PURE__ */ jsx("span", { children: l })
-          ] }, l)) }),
+            /* @__PURE__ */ jsxs("span", { children: [
+              label,
+              " →"
+            ] })
+          ] }) }, tab)) }),
           /* @__PURE__ */ jsxs("div", { className: "panel", children: [
             /* @__PURE__ */ jsx("h2", { children: "Recent applications" }),
             /* @__PURE__ */ jsx(
@@ -3226,67 +4070,7 @@ function Portal({ route }) {
           /* @__PURE__ */ jsx(Records, { rows: d.inquiries, columns: basic }),
           /* @__PURE__ */ jsx(Btn, { to: "/contact", children: "New enquiry" })
         ] }),
-        t === "update" && /* @__PURE__ */ jsxs(
-          "form",
-          {
-            className: "panel form-panel",
-            onSubmit: async (e) => {
-              e.preventDefault();
-              let b = fields(e.target);
-              delete b.avatarFile;
-              if (avatar !== void 0) b.avatar = avatar;
-              const r = await f.submit("/api/profile", b);
-              if (r) {
-                setUser(r.user);
-                s.refresh();
-              }
-            },
-            children: [
-              /* @__PURE__ */ jsx("h2", { children: "Edit profile" }),
-              /* @__PURE__ */ jsx("div", { className: "avatar-preview", children: avatar || user.avatar ? /* @__PURE__ */ jsx("img", { src: avatar || user.avatar, alt: "Profile avatar" }) : user.name[0] }),
-              /* @__PURE__ */ jsxs("label", { children: [
-                "Profile photo (PNG, JPG, WEBP; max 240 KB)",
-                /* @__PURE__ */ jsx(
-                  "input",
-                  {
-                    name: "avatarFile",
-                    type: "file",
-                    accept: "image/png,image/jpeg,image/webp",
-                    onChange: (e) => {
-                      let file = e.target.files[0];
-                      if (!file) return;
-                      if (file.size > 24e4) {
-                        f.setMessage("Choose an image smaller than 240 KB.");
-                        return;
-                      }
-                      const reader = new FileReader();
-                      reader.onload = () => setAvatar(reader.result);
-                      reader.readAsDataURL(file);
-                    }
-                  }
-                )
-              ] }),
-              /* @__PURE__ */ jsxs("label", { children: [
-                "Name",
-                /* @__PURE__ */ jsx("input", { name: "name", required: true, defaultValue: user.name })
-              ] }),
-              /* @__PURE__ */ jsxs("label", { children: [
-                "Email",
-                /* @__PURE__ */ jsx("input", { readOnly: true, value: user.email })
-              ] }),
-              /* @__PURE__ */ jsxs("label", { children: [
-                "Phone",
-                /* @__PURE__ */ jsx("input", { name: "phone", defaultValue: user.phone || "" })
-              ] }),
-              /* @__PURE__ */ jsxs("label", { children: [
-                "City",
-                /* @__PURE__ */ jsx("input", { name: "city", defaultValue: user.city || "" })
-              ] }),
-              /* @__PURE__ */ jsx(Btn, { disabled: f.busy, children: "Save changes" }),
-              /* @__PURE__ */ jsx(FormMessage, { state: f })
-            ]
-          }
-        ),
+        t === "update" && /* @__PURE__ */ jsx(ProfileEditor, {}, user.id),
         t === "change-password" && /* @__PURE__ */ jsxs(
           "form",
           {
@@ -3294,7 +4078,7 @@ function Portal({ route }) {
             onSubmit: async (e) => {
               e.preventDefault();
               let form = e.target;
-              if (await f.submit("/api/change-password", fields(form)))
+              if (await f.submit("/api/change-password", fields$1(form)))
                 form.reset();
             },
             children: [
@@ -3310,7 +4094,8 @@ function Portal({ route }) {
                   {
                     name: "password",
                     type: "password",
-                    minLength: "10",
+                    minLength: "6",
+                    maxLength: "128",
                     required: true
                   }
                 )
@@ -3322,7 +4107,8 @@ function Portal({ route }) {
                   {
                     name: "confirm",
                     type: "password",
-                    minLength: "10",
+                    minLength: "6",
+                    maxLength: "128",
                     required: true
                   }
                 )
@@ -3334,19 +4120,16 @@ function Portal({ route }) {
         ),
         t === "popular-college" && /* @__PURE__ */ jsxs(Fragment, { children: [
           /* @__PURE__ */ jsx("h2", { children: "Saved colleges" }),
-          /* @__PURE__ */ jsx(
-            CollegeGrid,
-            {
-              rows: c.colleges.filter((x) => d.saved.includes(x.id))
-            }
-          ),
-          /* @__PURE__ */ jsx("h2", { children: "Popular colleges" }),
-          /* @__PURE__ */ jsx(
-            CollegeGrid,
-            {
-              rows: c.colleges.filter((x) => x.featured).slice(0, 3)
-            }
-          )
+          saved.length === 0 && /* @__PURE__ */ jsx("p", { children: "Save an institution from the directory to return to it here." }),
+          /* @__PURE__ */ jsx(InstituteGrid, { rows: institutes.filter((x) => saved.includes(x.id)) }),
+          c.colleges.some((x) => saved.includes(x.id)) && /* @__PURE__ */ jsxs(Fragment, { children: [
+            /* @__PURE__ */ jsx("h3", { children: "Saved demo profiles" }),
+            /* @__PURE__ */ jsx(CollegeGrid, { rows: c.colleges.filter((x) => saved.includes(x.id)) })
+          ] }),
+          /* @__PURE__ */ jsxs("div", { className: "campus-tools", children: [
+            /* @__PURE__ */ jsx(Btn, { to: "/compare", children: "Compare colleges" }),
+            /* @__PURE__ */ jsx(Btn, { variant: "secondary", to: "/colleges", children: "Browse directory" })
+          ] })
         ] }),
         t === "news-letter" && /* @__PURE__ */ jsxs("div", { className: "panel", children: [
           /* @__PURE__ */ jsx("h2", { children: "Newsletter preferences" }),
@@ -3397,7 +4180,16 @@ function Portal({ route }) {
                   "Pathway",
                   (r) => /* @__PURE__ */ jsx(Link, { to: "/learning/" + r.course, children: c.learning.find((x) => x.id === r.course)?.name || r.course })
                 ],
-                ["Completed lessons", (r) => r.completed.length]
+                ["Progress", (r) => {
+                  const course = c.learning.find((x) => x.id === r.course);
+                  if (!course) return r.completed.length;
+                  const next = course.lessons.findIndex((_, i) => !r.completed.includes(i));
+                  return next === -1 ? "Completed" : /* @__PURE__ */ jsxs(Link, { className: "text-link", to: "/learning/" + r.course + "/lesson/" + next, children: [
+                    "Resume lesson ",
+                    next + 1,
+                    " →"
+                  ] });
+                }]
               ]
             }
           ),
@@ -3619,7 +4411,7 @@ function CatalogForm({ kind, id, catalog: c, state: f, done }) {
       onSubmit: async (e) => {
         e.preventDefault();
         if (await f.submit("/api/admin/catalog", {
-          ...fields(e.target),
+          ...fields$1(e.target),
           kind,
           id: r?.id || ""
         }))
@@ -3754,6 +4546,8 @@ function CatalogForm({ kind, id, catalog: c, state: f, done }) {
 }
 const mapping = {
   home: Home,
+  institute: Campus,
+  destination: Destination,
   directory: Directory,
   cities: Cities,
   listing: Listing,
